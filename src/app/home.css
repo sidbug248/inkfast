@@ -1,0 +1,418 @@
+/* Home as the pass: open receipts hang from a ticket rail, stamped ones go on the spike,
+   and the totals print as the Z report a register spits out at close. */
+.home-side {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.home-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+/* "Waiting on me": who you are, and one line on what's waiting. */
+.home-mine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.5rem 1rem;
+  margin-top: 0.75rem;
+}
+
+.home-mine .field-note {
+  flex: 1 1 16rem;
+  margin: 0;
+}
+
+.kitchen {
+  display: grid;
+  gap: 2.25rem;
+  min-width: 0;
+}
+
+.kitchen-title {
+  font-family: var(--font-figure);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.ticket-rail {
+  position: relative;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.rail-bar {
+  height: 0.8rem;
+  border-radius: 2px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--rail) 72%, white) 0%, var(--rail) 45%, color-mix(in srgb, var(--rail) 65%, black) 100%);
+  box-shadow: 0 2px 3px rgb(0 0 0 / 0.3);
+}
+
+.tickets {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  overflow-x: auto;
+  padding: 0.4rem 0.5rem 1.5rem;
+  margin-top: -0.4rem;
+  scrollbar-width: thin;
+}
+
+.ticket {
+  position: relative;
+  flex: none;
+  width: 10.5rem;
+  display: grid;
+  gap: 0.2rem;
+  padding: 1.1rem 0.8rem 0.9rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  transform: rotate(var(--tilt, 0deg));
+  transform-origin: 50% 0;
+  filter: drop-shadow(0 6px 8px var(--shadow));
+}
+
+/* Torn along the bottom, like something ripped off the roll. */
+.ticket::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--tooth) * -1);
+  height: var(--tooth);
+  background: var(--paper);
+  pointer-events: none;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='9'%3E%3Cpath d='M0 0L3 5L7 1L12 8L17 2L22 6L28 0L33 7L37 3L43 9L48 1L53 6L58 2L64 7L69 0L74 5L80 8L85 2L90 6L95 1L101 7L106 3L111 9L116 1L121 5L127 0L132 7L137 2L142 6L148 1L153 8L158 3L163 7L169 0L174 4L180 0Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='9'%3E%3Cpath d='M0 0L3 5L7 1L12 8L17 2L22 6L28 0L33 7L37 3L43 9L48 1L53 6L58 2L64 7L69 0L74 5L80 8L85 2L90 6L95 1L101 7L106 3L111 9L116 1L121 5L127 0L132 7L137 2L142 6L148 1L153 8L158 3L163 7L169 0L174 4L180 0Z'/%3E%3C/svg%3E");
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  -webkit-mask-size: 180px var(--tooth);
+  mask-size: 180px var(--tooth);
+}
+
+.ticket::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.4 0 0 0 0 0.3 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E");
+  opacity: var(--grain-opacity);
+  mix-blend-mode: var(--grain-blend);
+}
+
+.clip {
+  position: absolute;
+  left: 50%;
+  top: -0.95rem;
+  width: 1.1rem;
+  height: 1.5rem;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--rail) 60%, white), color-mix(in srgb, var(--rail) 75%, black));
+  border-radius: 2px 2px 3px 3px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+  z-index: 2;
+}
+
+.ticket-top {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.ticket-title {
+  font-weight: 700;
+  font-size: var(--text-base);
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+/* The whole ticket is the link, and the focus ring goes round the whole ticket. */
+.ticket-title::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.ticket-title:hover {
+  text-decoration: underline;
+}
+
+.ticket-title:focus-visible {
+  outline: none;
+}
+
+.ticket-title:focus-visible::after {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.ticket-sub,
+.ticket-tier {
+  color: var(--muted);
+}
+
+.ticket-status {
+  margin-top: 0.3rem;
+}
+
+.ticket .line-alert {
+  margin-top: 0.3rem;
+}
+
+.ticket-more {
+  display: grid;
+  gap: 0.2rem;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  font-size: var(--text-base);
+  text-align: left;
+  cursor: pointer;
+}
+
+.ticket-more::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.ticket-more:focus-visible {
+  outline: none;
+}
+
+.ticket-more:focus-visible::after {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.rail-empty {
+  color: var(--muted);
+  padding: 0.5rem 0 1rem;
+}
+
+.mini-seal {
+  position: absolute;
+  right: -0.35rem;
+  bottom: -0.3rem;
+  width: 3.6rem;
+  height: 3.6rem;
+  color: var(--stamp);
+  transform: rotate(-12deg);
+  z-index: 2;
+}
+
+.mini-seal text {
+  fill: currentColor;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 34px;
+}
+
+.mini-seal--landing {
+  animation: mini-press 420ms cubic-bezier(0.32, 0, 0.18, 1) both;
+}
+
+@keyframes mini-press {
+  0% {
+    opacity: 0;
+    transform: rotate(-4deg) scale(2.4);
+  }
+  40% {
+    opacity: 1;
+  }
+  55% {
+    transform: rotate(-12deg) scale(0.92);
+  }
+  72% {
+    transform: rotate(-12.5deg) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-12deg) scale(1);
+  }
+}
+
+.spike-area {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.spike {
+  --strip: 3.6rem;
+  position: relative;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.pin {
+  position: absolute;
+  left: 50%;
+  top: 1.6rem;
+  bottom: 0;
+  width: 4px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--rail) 70%, black), color-mix(in srgb, var(--rail) 45%, white) 45%, var(--rail));
+  border-radius: 2px 2px 0 0;
+}
+
+.pin::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 5.5rem;
+  height: 0.8rem;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, var(--rail), color-mix(in srgb, var(--rail) 50%, black));
+  border-radius: 50%;
+  box-shadow: 0 3px 4px rgb(0 0 0 / 0.4);
+}
+
+/* The spike is a fanned stack: each slip shows its top strip, and the newest sits in front, whole. */
+.spiked {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-inline: 0.5rem;
+  padding: 1.25rem 0 calc(2.25rem + (var(--count, 1) - 1) * var(--strip));
+}
+
+.spiked .ticket {
+  grid-area: 1 / 1;
+  width: auto;
+  min-width: 0;
+  padding-top: 1.4rem;
+  transform: translateY(calc(var(--n, 0) * var(--strip))) rotate(calc((var(--n, 0) - 3) * 0.25deg));
+  z-index: calc(var(--n, 0) + 1);
+  filter: drop-shadow(0 3px 5px var(--shadow));
+}
+
+.spiked .ticket-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.ticket > * {
+  min-width: 0;
+}
+
+.spiked .ticket-title {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spiked .ticket-status {
+  flex: none;
+  margin: 0;
+}
+
+/* On the spike the seal sits inside the slip, so the slip in front covers it like paper would. */
+.ticket:has(.mini-seal) .line-alert {
+  padding-right: 3.75rem;
+}
+
+.spiked .mini-seal {
+  right: 0.5rem;
+  bottom: 0.35rem;
+}
+
+.pinhole {
+  position: absolute;
+  left: 50%;
+  top: 0.5rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: var(--desk-deep);
+  box-shadow: inset 0 1px 1px rgb(0 0 0 / 0.5);
+  z-index: 2;
+}
+
+.ticket--flying {
+  z-index: 50;
+  transition: transform 700ms cubic-bezier(0.4, 0, 0.15, 1), filter 700ms;
+  filter: drop-shadow(0 18px 18px var(--shadow));
+}
+
+.spike--hit {
+  animation: spike-hit 320ms ease-out both;
+}
+
+@keyframes spike-hit {
+  30% {
+    transform: translateY(3px);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+.zreport {
+  padding: 1.25rem 1.25rem 1.5rem;
+  display: grid;
+  gap: 0.125rem;
+  justify-self: start;
+  width: 100%;
+}
+
+.zreport .totals {
+  margin-top: 0.75rem;
+}
+
+.zreport {
+  max-width: 20rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticket--flying {
+    transition: none;
+  }
+  .spike--hit,
+  .mini-seal--landing {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .ticket {
+    border: 1px solid CanvasText;
+    filter: none;
+  }
+  .ticket::before,
+  .ticket::after {
+    display: none;
+  }
+  .rail-bar,
+  .pin,
+  .clip {
+    border: 1px solid CanvasText;
+  }
+}
+
+.withdrawn-list {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.withdrawn-list ul {
+  display: grid;
+  gap: 0.5rem;
+}

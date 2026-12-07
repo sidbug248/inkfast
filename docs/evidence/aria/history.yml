@@ -1,0 +1,257 @@
+- link "Skip to main content":
+  - /url: "#main"
+- region "Sample desk":
+  - paragraph:
+    - strong: Sample desk.
+    - text: Larkmoor Provisions is a made-up company, and nothing here is real. Your own desk isn't touched by anything you do here.
+  - button "Back to your desk"
+- banner:
+  - link "Inkfast, this week":
+    - /url: /
+    - text: Inkfast
+  - navigation "Main":
+    - list:
+      - listitem:
+        - link "This week":
+          - /url: /
+      - listitem:
+        - link "Pilot rescue":
+          - /url: /rescue
+      - listitem:
+        - link "Cost per outcome":
+          - /url: /costs
+      - listitem:
+        - link "Policy":
+          - /url: /policy
+      - listitem:
+        - link "History":
+          - /url: /history
+      - listitem:
+        - link "Setup":
+          - /url: /setup
+  - button "Use dark theme"
+  - button "Keyboard shortcuts"
+- main:
+  - region "32 things happened this week.":
+    - paragraph: Can I see everything that happened this week?
+    - heading "32 things happened this week." [level=1]
+    - paragraph: Week of Nov 2 to Nov 6, 2026. This is the desk's own record of what happened. It can't be changed, and nothing on this page changes anything.
+    - form "Narrow it down":
+      - text: Who
+      - combobox "Who":
+        - option "Everyone" [selected]
+        - option "Ben Aldous"
+        - option "Dele Adeyemi"
+        - option "Grace Lindqvist"
+        - option "Nadia Okafor"
+        - option "Priya Raman"
+        - option "Tomás Herrera"
+      - text: What
+      - combobox "What":
+        - option "Everything" [selected]
+        - option "Made or changed"
+        - option "Signed"
+        - option "Withdrawn"
+        - option "Added after signing"
+        - option "Pilot rescue"
+        - option "People, agents and company"
+        - option "Policy, sharing and backups"
+      - text: Waiting on
+      - combobox "Waiting on":
+        - option "Anyone" [selected]
+        - option "Priya Raman"
+        - option "Grace Lindqvist"
+        - option "Tomás Herrera"
+        - option "Nadia Okafor"
+        - option "Ben Aldous"
+        - option "Dele Adeyemi"
+        - option "Mei Tanaka"
+      - switch "Show test receipts"
+      - text: Show test receipts
+      - button "Show"
+    - paragraph:
+      - link "The week before":
+        - /url: /history?week=2026-10-26
+      - link "Download this as a spreadsheet (CSV)":
+        - /url: /api/desk/history
+  - region "What happened this week":
+    - region "Friday, Nov 6":
+      - heading "Friday, Nov 6" [level=2]
+      - list:
+        - listitem:
+          - time: 9:05 AM
+          - text: Dele Adeyemi made “Allergen FAQ for retail partners”.
+          - 'link "Open it : Allergen FAQ for retail partners"':
+            - /url: /receipts/r-1040
+        - listitem:
+          - time: 8:45 AM
+          - text: Ben Aldous changed “Price-increase letter to wholesale accounts”.
+          - 'link "Open it : Price-increase letter to wholesale accounts"':
+            - /url: /receipts/r-1041
+    - region "Thursday, Nov 5":
+      - heading "Thursday, Nov 5" [level=2]
+      - list:
+        - listitem:
+          - time: 5:05 PM
+          - text: Tomás Herrera attached evidence to the check “Totals tie back to the sales ledger” on “Holiday demand forecast”.
+          - 'link "Open it : Holiday demand forecast"':
+            - /url: /receipts/r-1039
+        - listitem:
+          - time: 4:20 PM
+          - text: Tomás Herrera made “Holiday demand forecast”.
+          - 'link "Open it : Holiday demand forecast"':
+            - /url: /receipts/r-1039
+        - listitem:
+          - time: 2:10 PM
+          - text: Ben Aldous attached evidence to the check “Notice period matches account terms” on “Price-increase letter to wholesale accounts”.
+          - 'link "Open it : Price-increase letter to wholesale accounts"':
+            - /url: /receipts/r-1041
+        - listitem:
+          - time: 11:30 AM
+          - text: Ben Aldous made “Price-increase letter to wholesale accounts”.
+          - 'link "Open it : Price-increase letter to wholesale accounts"':
+            - /url: /receipts/r-1041
+        - listitem:
+          - time: 11:20 AM
+          - text: Grace Lindqvist signed “Cold-chain carrier comparison”.
+          - 'link "Open it : Cold-chain carrier comparison"':
+            - /url: /receipts/r-1034
+        - listitem:
+          - time: 9:15 AM
+          - text: Grace Lindqvist signed “Wholesale proposal for Alder Street Grocers”.
+          - 'link "Open it : Wholesale proposal for Alder Street Grocers"':
+            - /url: /receipts/r-1038
+    - region "Wednesday, Nov 4":
+      - heading "Wednesday, Nov 4" [level=2]
+      - list:
+        - listitem:
+          - time: 5:10 PM
+          - text: Ben Aldous signed “Briefing for Thursday's buyer meeting”.
+          - 'link "Open it : Briefing for Thursday''s buyer meeting"':
+            - /url: /receipts/r-1032
+        - listitem:
+          - time: 5:00 PM
+          - text: Grace Lindqvist signed “Competitor price research”.
+          - 'link "Open it : Competitor price research"':
+            - /url: /receipts/r-1037
+        - listitem:
+          - time: 4:55 PM
+          - text: Ben Aldous attached evidence to the check “Order totals match the sales system” on “Briefing for Thursday's buyer meeting”.
+          - 'link "Open it : Briefing for Thursday''s buyer meeting"':
+            - /url: /receipts/r-1032
+        - listitem:
+          - time: 4:30 PM
+          - text: Ben Aldous made “Briefing for Thursday's buyer meeting”.
+          - 'link "Open it : Briefing for Thursday''s buyer meeting"':
+            - /url: /receipts/r-1032
+        - listitem:
+          - time: 4:05 PM
+          - text: Priya Raman attached evidence to the check “Delivery promises match the coverage map” on “Wholesale proposal for Alder Street Grocers”.
+          - 'link "Open it : Wholesale proposal for Alder Street Grocers"':
+            - /url: /receipts/r-1038
+        - listitem:
+          - time: 3:30 PM
+          - text: Grace Lindqvist attached evidence to the check “Every price matches the approved price list” on “Wholesale proposal for Alder Street Grocers”.
+          - 'link "Open it : Wholesale proposal for Alder Street Grocers"':
+            - /url: /receipts/r-1038
+        - listitem:
+          - time: 2:20 PM
+          - text: Grace Lindqvist attached evidence to the check “Spot check of 20 prices against the catalogs” on “Competitor price research”. Anyone with the verify link can see its name.
+          - 'link "Open it : Competitor price research"':
+            - /url: /receipts/r-1037
+        - listitem:
+          - time: 1:15 PM
+          - text: Dele Adeyemi attached evidence to the check “Quoted rates match each carrier's written quote” on “Cold-chain carrier comparison”.
+          - 'link "Open it : Cold-chain carrier comparison"':
+            - /url: /receipts/r-1034
+        - listitem:
+          - time: 10:30 AM
+          - text: Priya Raman signed “Olive oil supplier contract summary”.
+          - 'link "Open it : Olive oil supplier contract summary"':
+            - /url: /receipts/r-1036
+        - listitem:
+          - time: 10:00 AM
+          - text: Ben Aldous made “Wholesale proposal for Alder Street Grocers”.
+          - 'link "Open it : Wholesale proposal for Alder Street Grocers"':
+            - /url: /receipts/r-1038
+        - listitem:
+          - time: 9:50 AM
+          - text: Priya Raman attached evidence to the check “Each term in the summary checked against its clause” on “Olive oil supplier contract summary”.
+          - 'link "Open it : Olive oil supplier contract summary"':
+            - /url: /receipts/r-1036
+    - region "Tuesday, Nov 3":
+      - heading "Tuesday, Nov 3" [level=2]
+      - list:
+        - listitem:
+          - time: 4:45 PM
+          - text: Grace Lindqvist signed “Q3 freight cost variance analysis”.
+          - 'link "Open it : Q3 freight cost variance analysis"':
+            - /url: /receipts/r-1035
+        - listitem:
+          - time: 3:40 PM
+          - text: Grace Lindqvist attached evidence to the check “Totals tie back to the general ledger” on “Q3 freight cost variance analysis”.
+          - 'link "Open it : Q3 freight cost variance analysis"':
+            - /url: /receipts/r-1035
+        - listitem:
+          - time: 1:25 PM
+          - text: Dele Adeyemi made “Olive oil supplier contract summary”.
+          - 'link "Open it : Olive oil supplier contract summary"':
+            - /url: /receipts/r-1036
+        - listitem:
+          - time: 12:00 PM
+          - text: Ben Aldous signed “November newsletter draft”.
+          - 'link "Open it : November newsletter draft"':
+            - /url: /receipts/r-1033
+        - listitem:
+          - time: 11:40 AM
+          - text: Sharing verify links was turned off.
+          - 'link "Open it : sharing in Setup"':
+            - /url: /setup#sharing-title
+        - listitem:
+          - time: 10:20 AM
+          - text: Ben Aldous attached evidence to the check “Prices and dates match the launch notes” on “November newsletter draft”.
+          - 'link "Open it : November newsletter draft"':
+            - /url: /receipts/r-1033
+        - listitem:
+          - time: 10:15 AM
+          - text: Sharing verify links was turned on.
+          - 'link "Open it : sharing in Setup"':
+            - /url: /setup#sharing-title
+        - listitem:
+          - time: 9:40 AM
+          - text: Ben Aldous made “Competitor price research”.
+          - 'link "Open it : Competitor price research"':
+            - /url: /receipts/r-1037
+        - listitem:
+          - time: 8:50 AM
+          - text: Priya Raman made “Cold-chain carrier comparison”.
+          - 'link "Open it : Cold-chain carrier comparison"':
+            - /url: /receipts/r-1034
+    - region "Monday, Nov 2":
+      - heading "Monday, Nov 2" [level=2]
+      - list:
+        - listitem:
+          - time: 3:00 PM
+          - text: Tomás Herrera made “Q3 freight cost variance analysis”.
+          - 'link "Open it : Q3 freight cost variance analysis"':
+            - /url: /receipts/r-1035
+        - listitem:
+          - time: 2:30 PM
+          - text: Nadia Okafor signed “Holiday gift box social captions”.
+          - 'link "Open it : Holiday gift box social captions"':
+            - /url: /receipts/r-1031
+        - listitem:
+          - time: 10:15 AM
+          - text: Nadia Okafor made “November newsletter draft”.
+          - 'link "Open it : November newsletter draft"':
+            - /url: /receipts/r-1033
+        - listitem:
+          - time: 9:10 AM
+          - text: Nadia Okafor made “Holiday gift box social captions”.
+          - 'link "Open it : Holiday gift box social captions"':
+            - /url: /receipts/r-1031
+- contentinfo:
+  - text: Sample data. Larkmoor Provisions is a made-up company.
+  - button "Reset the sample data"
+  - text: Inkfast is free and open source under the Apache 2.0 license.
+- alert

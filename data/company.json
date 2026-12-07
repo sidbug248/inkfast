@@ -1,0 +1,29 @@
+{
+  "name": "Larkmoor Provisions",
+  "about": "A fictional 140-person food distributor in the Hudson Valley. It exists only to show how Inkfast works.",
+  "time_zone": "America/New_York",
+  "now": "2026-11-06T15:42:00-05:00",
+  "week": { "start": "2026-11-02", "end": "2026-11-06" },
+  "viewer": { "name": "Priya Raman", "role": "Head of Operations", "short": "P. Raman" },
+  "people": [
+    { "name": "Priya Raman", "role": "Head of Operations" },
+    { "name": "Grace Lindqvist", "role": "Chief Financial Officer" },
+    { "name": "Tomás Herrera", "role": "Finance Analyst" },
+    { "name": "Nadia Okafor", "role": "Marketing Lead" },
+    { "name": "Ben Aldous", "role": "Sales Director" },
+    { "name": "Dele Adeyemi", "role": "Operations Coordinator" },
+    { "name": "Mei Tanaka", "role": "Customer Service Lead" }
+  ],
+  "suggested_next": {
+    "r-1039": {
+      "action": "Share the forecast with the buying team and lock holiday orders",
+      "owner": "Tomás Herrera",
+      "by": "2026-11-10"
+    },
+    "r-1040": {
+      "action": "Send the allergen FAQ to all retail partners",
+      "owner": "Mei Tanaka",
+      "by": "2026-11-11"
+    }
+  }
+}

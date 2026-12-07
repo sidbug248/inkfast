@@ -1,0 +1,1235 @@
+[
+  {
+    "spec_version": "0.2",
+    "id": "r-1039",
+    "created_at": "2026-11-05T16:20:00-05:00",
+    "provenance": "live",
+    "status": "waiting",
+    "work": {
+      "title": "Holiday demand forecast",
+      "summary": "A week-by-week forecast of holiday demand for the top 40 products, built to set buying orders.",
+      "kind": "financial_forecast",
+      "team": "Finance",
+      "made_by": {
+        "name": "Tomás Herrera",
+        "role": "Finance Analyst"
+      },
+      "output_url": "https://larkmoor.example/finance/holiday-forecast-2026",
+      "delivered_to": null
+    },
+    "made_with": [
+      {
+        "tool": "Microsoft Copilot in Excel",
+        "used_for": "Built the forecast model"
+      },
+      {
+        "tool": "Claude",
+        "model": "Claude Sonnet 5.5",
+        "used_for": "Reviewed assumptions and wrote the summary"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Holiday sales by product, 2023 to 2025",
+        "url": "https://larkmoor.example/finance/holiday-sales",
+        "checked": true,
+        "checked_by": "Tomás Herrera",
+        "private": false
+      },
+      {
+        "title": "Open purchase orders, November",
+        "url": "https://larkmoor.example/ops/open-pos",
+        "checked": true,
+        "checked_by": "Dele Adeyemi",
+        "private": false
+      },
+      {
+        "title": "Top customer order commitments",
+        "url": "https://larkmoor.example/sales/commitments",
+        "checked": true,
+        "checked_by": "Ben Aldous",
+        "private": true
+      }
+    ],
+    "risk_tier": {
+      "level": "high",
+      "set_by": "policy",
+      "policy": "standard",
+      "rule": "Financial forecasts are high risk."
+    },
+    "checks": [
+      {
+        "name": "Totals tie back to the sales ledger",
+        "result": "passed",
+        "by": "Tomás Herrera",
+        "evidence": [
+          {
+            "name": "Sales ledger tie-out, holiday forecast",
+            "url": "https://larkmoor.example/checks/forecast-tie-out",
+            "by": "Tomás Herrera",
+            "at": "2026-11-05T17:05:00-05:00",
+            "private": true
+          }
+        ]
+      },
+      {
+        "name": "Last year's forecast tested against actual sales",
+        "result": "passed",
+        "by": "Grace Lindqvist",
+        "note": "Within 4 percent on the top 40 products."
+      }
+    ],
+    "approved_by": null,
+    "cost": {
+      "total_usd": 18.6,
+      "tokens": 84000,
+      "tool_fees_usd": 12,
+      "hours": 6,
+      "private": false
+    },
+    "outcome": {
+      "type": "number",
+      "summary": "Forecast of 18,400 cases for the holiday period, up 7 percent on last year.",
+      "private": false
+    },
+    "next": null,
+    "stamp": null
+  },
+  {
+    "spec_version": "0.1",
+    "id": "r-1040",
+    "created_at": "2026-11-06T09:05:00-05:00",
+    "provenance": "live",
+    "status": "waiting",
+    "work": {
+      "title": "Allergen FAQ for retail partners",
+      "summary": "Answers to the 25 allergen questions retail partners ask most, drawn from current product specifications.",
+      "kind": "customer_guidance",
+      "team": "Operations",
+      "made_by": {
+        "name": "Dele Adeyemi",
+        "role": "Operations Coordinator"
+      },
+      "output_url": "https://larkmoor.example/ops/allergen-faq",
+      "delivered_to": null
+    },
+    "made_with": [
+      {
+        "tool": "Claude",
+        "model": "Claude Sonnet 5.5",
+        "used_for": "Drafted answers from the product specifications"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Product specification sheets, fall 2026",
+        "url": "https://larkmoor.example/ops/spec-sheets",
+        "checked": true,
+        "checked_by": "Dele Adeyemi",
+        "private": false
+      },
+      {
+        "title": "Supplier allergen statements",
+        "url": "https://larkmoor.example/ops/allergen-statements",
+        "checked": true,
+        "checked_by": "Mei Tanaka",
+        "private": false
+      }
+    ],
+    "risk_tier": {
+      "level": "high",
+      "set_by": "policy",
+      "policy": "standard",
+      "rule": "Guidance for customers is high risk."
+    },
+    "checks": [
+      {
+        "name": "Each answer matched to its specification sheet",
+        "result": "passed",
+        "by": "Mei Tanaka"
+      },
+      {
+        "name": "Food safety review",
+        "result": "passed",
+        "by": "Dele Adeyemi",
+        "note": "Two answers reworded to match label wording."
+      }
+    ],
+    "approved_by": null,
+    "cost": {
+      "total_usd": 4.1,
+      "tokens": 31000,
+      "hours": 3.5,
+      "private": false
+    },
+    "outcome": {
+      "type": "deliverable",
+      "summary": "A 25-question FAQ ready to send to 60 retail partners.",
+      "private": false
+    },
+    "next": null,
+    "stamp": null
+  },
+  {
+    "spec_version": "0.2",
+    "id": "r-1041",
+    "created_at": "2026-11-05T11:30:00-05:00",
+    "provenance": "live",
+    "status": "needs_fix",
+    "work": {
+      "title": "Price-increase letter to wholesale accounts",
+      "summary": "A letter telling wholesale accounts about January price changes, with a table of new prices.",
+      "kind": "pricing_change",
+      "team": "Sales",
+      "made_by": {
+        "name": "Ben Aldous",
+        "role": "Sales Director"
+      },
+      "output_url": "https://larkmoor.example/sales/price-letter-draft",
+      "delivered_to": null
+    },
+    "made_with": [
+      {
+        "tool": "ChatGPT",
+        "used_for": "Drafted the letter and the price table"
+      }
+    ],
+    "sources": [
+      {
+        "title": "January 2027 price list",
+        "url": "https://larkmoor.example/sales/price-list-2027",
+        "checked": true,
+        "checked_by": "Ben Aldous",
+        "private": false
+      },
+      {
+        "title": "Wholesale account terms",
+        "url": "https://larkmoor.example/sales/account-terms",
+        "checked": true,
+        "checked_by": "Ben Aldous",
+        "private": true
+      }
+    ],
+    "risk_tier": {
+      "level": "high",
+      "set_by": "policy",
+      "policy": "standard",
+      "rule": "Pricing changes are high risk."
+    },
+    "checks": [
+      {
+        "name": "Price table matches the January price list",
+        "result": "failed",
+        "by": "Grace Lindqvist",
+        "note": "Olive oil, 12 pack, shows $84.00. The price list says $88.00."
+      },
+      {
+        "name": "Notice period matches account terms",
+        "result": "passed",
+        "by": "Ben Aldous",
+        "evidence": [
+          {
+            "name": "Account terms, notice periods",
+            "url": "https://larkmoor.example/checks/account-terms",
+            "by": "Ben Aldous",
+            "at": "2026-11-05T14:10:00-05:00",
+            "private": true
+          }
+        ]
+      }
+    ],
+    "approved_by": null,
+    "cost": {
+      "total_usd": 1.75,
+      "tokens": 12000,
+      "hours": 2,
+      "private": false
+    },
+    "outcome": null,
+    "next": {
+      "action": "Correct the olive oil price and ask Grace Lindqvist to run the check again",
+      "owner": "Ben Aldous",
+      "by": "2026-11-09"
+    },
+    "stamp": null
+  },
+  {
+    "spec_version": "0.1",
+    "id": "r-1042",
+    "created_at": "2026-10-27T10:10:00-04:00",
+    "provenance": "live",
+    "status": "needs_fix",
+    "work": {
+      "title": "Vendor scorecard, fall review",
+      "summary": "A scorecard of 14 suppliers on price, on-time delivery and quality claims.",
+      "kind": "vendor_review",
+      "team": "Operations",
+      "made_by": {
+        "name": "Dele Adeyemi",
+        "role": "Operations Coordinator"
+      },
+      "output_url": "https://larkmoor.example/ops/vendor-scorecard",
+      "delivered_to": null
+    },
+    "made_with": [
+      {
+        "tool": "ChatGPT",
+        "used_for": "Scored suppliers from delivery records"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Delivery records, August to October",
+        "url": "https://larkmoor.example/ops/deliveries",
+        "checked": true,
+        "checked_by": "Dele Adeyemi",
+        "private": false
+      },
+      {
+        "title": "Supplier quality claims log",
+        "url": "https://larkmoor.example/ops/quality-log",
+        "checked": false,
+        "private": false
+      }
+    ],
+    "risk_tier": {
+      "level": "medium",
+      "set_by": "policy",
+      "policy": "standard",
+      "rule": "Vendor and contract reviews are medium risk."
+    },
+    "checks": [
+      {
+        "name": "Every score traces to a source",
+        "result": "failed",
+        "by": "Priya Raman",
+        "note": "Quality scores come from a log nobody has checked yet."
+      }
+    ],
+    "approved_by": null,
+    "cost": {
+      "total_usd": 2.3,
+      "tokens": 18000,
+      "hours": 1.5,
+      "private": false
+    },
+    "outcome": null,
+    "next": {
+      "action": "Check the quality claims log and score the three suppliers it changes",
+      "owner": "Dele Adeyemi",
+      "by": "2026-11-10"
+    },
+    "stamp": null
+  },
+  {
+    "spec_version": "0.2",
+    "id": "r-1038",
+    "created_at": "2026-11-04T10:00:00-05:00",
+    "provenance": "live",
+    "status": "stamped",
+    "work": {
+      "title": "Wholesale proposal for Alder Street Grocers",
+      "summary": "A two-year supply proposal covering 220 products across 18 stores.",
+      "kind": "client_deliverable",
+      "team": "Sales",
+      "made_by": {
+        "name": "Ben Aldous",
+        "role": "Sales Director"
+      },
+      "output_url": "https://larkmoor.example/sales/alder-street-proposal",
+      "delivered_to": "Alder Street Grocers"
+    },
+    "made_with": [
+      {
+        "tool": "Claude",
+        "model": "Claude Opus 5.5",
+        "used_for": "Drafted the proposal from the brief"
+      },
+      {
+        "tool": "Microsoft Copilot in Excel",
+        "used_for": "Built the pricing tables"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Alder Street request for proposal",
+        "url": "https://larkmoor.example/sales/alder-street-rfp",
+        "checked": true,
+        "checked_by": "Ben Aldous",
+        "private": false
+      },
+      {
+        "title": "Public product catalog, fall 2026",
+        "url": "https://larkmoor.example/catalog",
+        "checked": true,
+        "checked_by": "Dele Adeyemi",
+        "private": false
+      },
+      {
+        "title": "Delivery coverage map",
+        "url": "https://larkmoor.example/ops/coverage",
+        "checked": true,
+        "checked_by": "Priya Raman",
+        "private": false
+      },
+      {
+        "title": "Margin floor workbook, version 7",
+        "url": "https://larkmoor.example/finance/margin-floor-v7",
+        "checked": true,
+        "checked_by": "Grace Lindqvist",
+        "private": true
+      },
+      {
+        "title": "Alder Street negotiation notes",
+        "url": "https://larkmoor.example/sales/alder-street-notes",
+        "checked": true,
+        "checked_by": "Ben Aldous",
+        "private": true
+      }
+    ],
+    "risk_tier": {
+      "level": "high",
+      "set_by": "policy",
+      "policy": "standard",
+      "rule": "Client deliverables are high risk."
+    },
+    "checks": [
+      {
+        "name": "Every price matches the approved price list",
+        "result": "passed",
+        "by": "Grace Lindqvist",
+        "evidence": [
+          {
+            "name": "Price list check, Alder Street proposal",
+            "url": "https://larkmoor.example/checks/alder-street-prices",
+            "by": "Grace Lindqvist",
+            "at": "2026-11-04T15:30:00-05:00",
+            "private": true
+          }
+        ]
+      },
+      {
+        "name": "Delivery promises match the coverage map",
+        "result": "passed",
+        "by": "Priya Raman",
+        "evidence": [
+          {
+            "name": "Coverage map, Alder Street stores marked",
+            "url": "https://larkmoor.example/checks/coverage-alder-street",
+            "by": "Priya Raman",
+            "at": "2026-11-04T16:05:00-05:00",
+            "private": true
+          }
+        ]
+      },
+      {
+        "name": "Legal review of terms",
+        "result": "passed",
+        "by": "Grace Lindqvist"
+      }
+    ],
+    "approved_by": {
+      "name": "Grace Lindqvist",
+      "role": "Chief Financial Officer",
+      "at": "2026-11-05T09:15:00-05:00"
+    },
+    "cost": {
+      "total_usd": 14.2,
+      "tokens": 62000,
+      "tool_fees_usd": 9,
+      "hours": 8.5,
+      "budget_usd": 200,
+      "private": true
+    },
+    "outcome": {
+      "type": "deliverable",
+      "summary": "Proposal worth an estimated $1.3 million a year, sent for review by the Alder Street buying team.",
+      "private": true
+    },
+    "next": {
+      "action": "Walk the Alder Street buying team through the proposal",
+      "owner": "Ben Aldous",
+      "by": "2026-11-12"
+    },
+    "stamp": {
+      "scheme": "salted-fields-v1",
+      "mark": "G. Lindqvist",
+      "algorithm": "sha-256",
+      "digest": "8ffa1ba2d143992f0d460172349ca1a0c530b49a3dbdae1f149c048173017d4b",
+      "fields": {
+        "header": "dddacad77791657accbaf4682d6f48527fc14efc87e8060642360fdeb56252bd",
+        "work": "78a3f7c35ba7fb68c8775b5956c8c0f04c95093c532b3f7695d1b3f3127d8d53",
+        "made_with": "2174e58e87ad65df9498993b5a68900ce66ffca0a79e46e3171367e66549b3c4",
+        "risk_tier": "1d9ec7cc9ccaacd8104ab7decf5011c970ed41e7c97243da0fe92f322a6c2b1e",
+        "checks": "71145bcbbe22a0006fc3400385d43b7c08af378e36def1ac75e5954e5f082e6b",
+        "approved_by": "c91b9d5efd76903243cd4f0e90856be9bef73a7c2f8c1b2dc46c02f950e4f7f0",
+        "cost": "21b407109a1dab000eab28a053c4c5c6824ae128d815409c5b738b599b093b38",
+        "outcome": "dfdafa06d6adf602779c716ad2790d53d5f93305369fe596dc372a9e881d5a7b",
+        "next": "9924807d30db8593730a6f31f1762e96107f9017024e4f07fdecab06b2b017be",
+        "seal": "5f629ef40c87a7af73c0c362f08b1ae36c369c4881e4e25c7a998351795b4323",
+        "hidden": "de02f4ba12b7ed2f7a3f41ebd5ee65c08682ea94a4ec9537594ee97427c7cb2e",
+        "checks/0.evidence/0": "c52284229693b1cec4a4ba7fed18137831e58158b04a58df368980adcefd076c",
+        "checks/1.evidence/0": "274b8920d9789d0ff16ca88b0d2b0abe0a83db67dc19096bf92aad14543b0838",
+        "sources/0": "50396aea2991c5b37d3240ea8cd02b1dbd7eebbd33b5b5d551f4760540af60cd",
+        "sources/1": "8a99e0e3626b2b77850ae77932ae404df50849dc41422a4bd4c35a97d4e07923",
+        "sources/2": "5fc431a3e21a4c41ce76736793e9a0d752dbab6cb1f7b83b48d088d775ef3a33",
+        "sources/3": "4c3c06236b0ee4df6c1bb9a7e85d2f7193d3cd458fe307b0f15326e1a4ee502d",
+        "sources/4": "6752d5f1afd610731271f0deede5d4de5a1870634802e4edd30040bb3600a70d"
+      },
+      "stamped_at": "2026-11-05T09:15:00-05:00"
+    }
+  },
+  {
+    "spec_version": "0.2",
+    "id": "r-1037",
+    "created_at": "2026-11-03T09:40:00-05:00",
+    "provenance": "live",
+    "status": "stamped",
+    "work": {
+      "title": "Competitor price research",
+      "summary": "An automated research run comparing shelf prices at six competing distributors.",
+      "kind": "market_research",
+      "team": "Sales",
+      "made_by": {
+        "name": "Ben Aldous",
+        "role": "Sales Director"
+      },
+      "delivered_to": null
+    },
+    "made_with": [
+      {
+        "tool": "Claude",
+        "model": "Claude Sonnet 5.5",
+        "used_for": "Ran the research agent and wrote the summary"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Six public competitor catalogs",
+        "url": "https://larkmoor.example/sales/competitor-catalogs",
+        "checked": true,
+        "checked_by": "Ben Aldous",
+        "private": false
+      },
+      {
+        "title": "Regional trade association price survey",
+        "url": "https://larkmoor.example/sales/trade-survey",
+        "checked": true,
+        "checked_by": "Grace Lindqvist",
+        "private": false
+      }
+    ],
+    "risk_tier": {
+      "level": "medium",
+      "set_by": "policy",
+      "policy": "standard",
+      "rule": "Market research is medium risk."
+    },
+    "checks": [
+      {
+        "name": "Spot check of 20 prices against the catalogs",
+        "result": "passed",
+        "by": "Grace Lindqvist",
+        "evidence": [
+          {
+            "name": "Twenty prices checked against the catalogs",
+            "url": "https://larkmoor.example/checks/competitor-spot-check",
+            "by": "Grace Lindqvist",
+            "at": "2026-11-04T14:20:00-05:00",
+            "private": false
+          }
+        ]
+      },
+      {
+        "name": "Prices converted to US dollars",
+        "result": "not_applicable",
+        "by": "Grace Lindqvist",
+        "note": "Every catalog lists its prices in US dollars."
+      }
+    ],
+    "approved_by": {
+      "name": "Grace Lindqvist",
+      "role": "Chief Financial Officer",
+      "at": "2026-11-04T17:00:00-05:00"
+    },
+    "cost": {
+      "total_usd": 238.4,
+      "tokens": 3100000,
+      "hours": 1,
+      "budget_usd": 200,
+      "private": false
+    },
+    "outcome": {
+      "type": "number",
+      "summary": "Larkmoor sits 3 percent under the regional average on staple products.",
+      "private": false
+    },
+    "next": {
+      "action": "Cap the next research run at $100 before it starts",
+      "owner": "Ben Aldous",
+      "by": "2026-11-13"
+    },
+    "stamp": {
+      "scheme": "salted-fields-v1",
+      "mark": "G. Lindqvist",
+      "algorithm": "sha-256",
+      "digest": "0fba45e080e3ad70542383664961f9a923f6e917f1777ac13acd9a5c3ada8270",
+      "fields": {
+        "header": "a4fe6e45d09dcc74e3127726c855c83252784745b59050d0afab5855fca1c2aa",
+        "work": "031142250bff5bd1bb04cbca27e766403fc8a3623d7a767a033b63e7037bb2c7",
+        "made_with": "1dad10ba3059e420ee02d73db7846fbb7f027318faa42f050430b1486d4d8750",
+        "risk_tier": "28f5ebe5f4dbf5295b88efabc9d4ee990de1be72cc6a1e3e03c0c081069ff920",
+        "checks": "1c059665c0c81ba46ccdee7b5dea0815a3282a06ac2ef417ecaed85e384b531e",
+        "approved_by": "0801d13bbea17053ee9c63858f2e830b30501eabbfbb9fca76f4f9b6bf2db646",
+        "cost": "e170806cc685b7f43bc52dc7b0cd5313a244b3da5cdd6c880162bd112fe0b37c",
+        "outcome": "83c85817976bfe339bef17ce045cfb72cd166146ff49a5e7e1e628b86cd582db",
+        "next": "a303c831e5b88be309fd549ba9007fe549dd3f1fbae504b4258f25540f7bd5d9",
+        "seal": "9d36984eb979378dc222f57646e08f7f2006fb997a9725522749befabcf39b86",
+        "hidden": "69dcab0c6976a4f182bed75bf1847da7cc86f18ba5445098a4c96ef17734b054",
+        "sources/0": "a893f5ccb413167904262c9a5fd09f00bf54a5f7d6c8bca6c42343d8b85da3b2",
+        "sources/1": "b7e06b1aea4e86b0cebeb4ccb7ba3c0d1ce858d38de34a833a4db619a21ffc2f"
+      },
+      "stamped_at": "2026-11-04T17:00:00-05:00"
+    }
+  },
+  {
+    "spec_version": "0.2",
+    "id": "r-1036",
+    "created_at": "2026-11-03T13:25:00-05:00",
+    "provenance": "live",
+    "status": "stamped",
+    "work": {
+      "title": "Olive oil supplier contract summary",
+      "summary": "A two-page summary of the renewal terms in a 38-page supply contract.",
+      "kind": "vendor_review",
+      "team": "Operations",
+      "made_by": {
+        "name": "Dele Adeyemi",
+        "role": "Operations Coordinator"
+      },
+      "delivered_to": null
+    },
+    "made_with": [
+      {
+        "tool": "Claude",
+        "model": "Claude Sonnet 5.5",
+        "used_for": "Summarized the contract"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Supply contract, 2027 renewal draft",
+        "url": "https://larkmoor.example/ops/oil-contract",
+        "checked": true,
+        "checked_by": "Priya Raman",
+        "private": true
+      }
+    ],
+    "risk_tier": {
+      "level": "medium",
+      "set_by": "policy",
+      "policy": "standard",
+      "rule": "Vendor and contract reviews are medium risk."
+    },
+    "checks": [
+      {
+        "name": "Each term in the summary checked against its clause",
+        "result": "passed",
+        "by": "Priya Raman",
+        "evidence": [
+          {
+            "name": "Clause-by-clause check of the summary",
+            "url": "https://larkmoor.example/checks/oil-contract-check",
+            "by": "Priya Raman",
+            "at": "2026-11-04T09:50:00-05:00",
+            "private": true
+          }
+        ]
+      }
+    ],
+    "approved_by": {
+      "name": "Priya Raman",
+      "role": "Head of Operations",
+      "at": "2026-11-04T10:30:00-05:00"
+    },
+    "cost": {
+      "total_usd": 0.95,
+      "tokens": 41000,
+      "hours": 1,
+      "budget_usd": 200,
+      "private": false
+    },
+    "outcome": {
+      "type": "decision",
+      "summary": "Renew for one year, not three, because of a new price clause.",
+      "private": false
+    },
+    "next": {
+      "action": "Send the one-year counteroffer to the supplier",
+      "owner": "Priya Raman",
+      "by": "2026-11-11"
+    },
+    "stamp": {
+      "scheme": "salted-fields-v1",
+      "mark": "P. Raman",
+      "algorithm": "sha-256",
+      "digest": "57136c6e45d97ab5792dc583745e55e0e066baa93303f37bfe0e9b110f2c547b",
+      "fields": {
+        "header": "bf121776132a55e48bd4ab1a941a3aeb5f2caa4bd21263938adc45b208f6ee67",
+        "work": "b5cccd344812f43226a3622cf2eb8f2fc19683c275be5a2498733fe621080681",
+        "made_with": "0a5875695d57077f16bbc0ade3b0b5dec9792355dbf766d52493fa41f129ae6b",
+        "risk_tier": "648c810b52930ec3cb92eaa385d5d707017bde61b94255675e16d8fe5d3e43a8",
+        "checks": "a22a428666d7a2bfc72c8523dafb2656e0cc57d1d49b8071d51c1d39f641b063",
+        "approved_by": "a43b7effc3c55ed8eddb2fd9fed55964dc63c9de26c3b8330e1c861d4985fa5f",
+        "cost": "c6dccde59cd0dc238a5afb2150b96d4ddb2fb354d6da2a3d96b07d2f03de363f",
+        "outcome": "1ca6b005832a590cff94dcde05d13363b2c4eb1132b787b8598088f6b60d5408",
+        "next": "bf726ad694a472907efa459694fa708b419c3c46e90d8b4c5bc0d8734ba5fb95",
+        "seal": "1ae0d3beadaad4a90d69997bf2ec8d05ca73baa6a4d80a2224c3c140ae1b1c40",
+        "hidden": "f9b29a00a0433e668007f3a0dff55bddcb0c0a9dcce5d341b33da794bff8177b",
+        "checks/0.evidence/0": "c8544f9d0e693106e68a7d4042e6bf45cdf5a51a1fdb59ef9670f3d81553f664",
+        "sources/0": "ddfdc61b5f17c6c2ddd1659df22537bc7b465f6dea19ca39e6a462eaabf344af"
+      },
+      "stamped_at": "2026-11-04T10:30:00-05:00"
+    }
+  },
+  {
+    "spec_version": "0.2",
+    "id": "r-1035",
+    "created_at": "2026-11-02T15:00:00-05:00",
+    "provenance": "live",
+    "status": "stamped",
+    "work": {
+      "title": "Q3 freight cost variance analysis",
+      "summary": "Why freight ran $41,000 over plan in the third quarter, broken down by lane and carrier.",
+      "kind": "internal_analysis",
+      "team": "Finance",
+      "made_by": {
+        "name": "Tomás Herrera",
+        "role": "Finance Analyst"
+      },
+      "delivered_to": null
+    },
+    "made_with": [
+      {
+        "tool": "Microsoft Copilot in Excel",
+        "used_for": "Grouped invoices by lane and carrier"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Q3 carrier invoices",
+        "url": "https://larkmoor.example/finance/q3-invoices",
+        "checked": true,
+        "checked_by": "Tomás Herrera",
+        "private": false
+      },
+      {
+        "title": "Q3 freight plan",
+        "url": "https://larkmoor.example/finance/q3-plan",
+        "checked": true,
+        "checked_by": "Grace Lindqvist",
+        "private": false
+      }
+    ],
+    "risk_tier": {
+      "level": "medium",
+      "set_by": "policy",
+      "policy": "standard",
+      "rule": "Internal analysis is medium risk."
+    },
+    "checks": [
+      {
+        "name": "Totals tie back to the general ledger",
+        "result": "passed",
+        "by": "Grace Lindqvist",
+        "evidence": [
+          {
+            "name": "General ledger tie-out, Q3 freight",
+            "url": "https://larkmoor.example/checks/freight-tie-out",
+            "by": "Grace Lindqvist",
+            "at": "2026-11-03T15:40:00-05:00",
+            "private": true
+          }
+        ]
+      }
+    ],
+    "approved_by": {
+      "name": "Grace Lindqvist",
+      "role": "Chief Financial Officer",
+      "at": "2026-11-03T16:45:00-05:00"
+    },
+    "cost": {
+      "total_usd": 3.2,
+      "tokens": 26000,
+      "tool_fees_usd": 2,
+      "hours": 4,
+      "budget_usd": 200,
+      "private": false
+    },
+    "outcome": {
+      "type": "number",
+      "summary": "Two lanes explain 70 percent of the $41,000 overrun.",
+      "private": false
+    },
+    "next": {
+      "action": "Reprice the two lanes in the carrier comparison",
+      "owner": "Priya Raman",
+      "by": "2026-11-06"
+    },
+    "stamp": {
+      "scheme": "salted-fields-v1",
+      "mark": "G. Lindqvist",
+      "algorithm": "sha-256",
+      "digest": "6cf3a27839e3cb259cdbe3e57d6eb03770ec60d5fe0cfaef859ce5409345d9b6",
+      "fields": {
+        "header": "fc51a19ad87179e7798d24619d32d216f39b35741fdcf9f32876906d490daffd",
+        "work": "6f4289d3218497be032f14a3518b11c076f201d01c93a13abbcb748898402b3b",
+        "made_with": "405a6af415c937df65d6266357444eafec82ba725b71245371138c2d5b0b40fb",
+        "risk_tier": "21417ccc9d336ae5a3d3fba3ddd2c4c8d60cf4064b06d1e988fd66fb8c448a41",
+        "checks": "714b9be22750b63956574612bad2ef6ea186880a968af92e20e6be82de668324",
+        "approved_by": "cfa244033ea98d1bd8ba7373875676772b108a6cbdba3427fbb3437d3e373332",
+        "cost": "28435d63fd9d9020fe496a794313226eec1b56977a7321b8d92a149191803218",
+        "outcome": "8dd6c6cb062316728e621f720edca5e715b01c8dc9675e7168441ea9bf545bd6",
+        "next": "5034475c25d054450abe538a60894797807bc555e39e5cbf2781ac784783ef50",
+        "seal": "1c9e31f64d41961981d97c9a401a4839d3e2ff6b1f405866d60070af5fe54ec3",
+        "hidden": "81ebe61f1d3ea751907cde14154353598e5574a704d2002deecd385fede58af9",
+        "checks/0.evidence/0": "91e524c0878e133cd7e0c6a386e25c26acf4df1df8017de42cab9f1f86170bfc",
+        "sources/0": "cd64353e6064df125faeec563ea928200abbaed2d898945566b474bfcf1124ee",
+        "sources/1": "1c6f0e349d4e3637cfb3d6918a8b1c02b461213c2f2c0e1fbec0eeb4046e4ddd"
+      },
+      "stamped_at": "2026-11-03T16:45:00-05:00"
+    }
+  },
+  {
+    "spec_version": "0.2",
+    "id": "r-1034",
+    "created_at": "2026-11-03T08:50:00-05:00",
+    "provenance": "live",
+    "status": "stamped",
+    "work": {
+      "title": "Cold-chain carrier comparison",
+      "summary": "Three refrigerated carriers compared on price, coverage and spoilage claims.",
+      "kind": "vendor_review",
+      "team": "Operations",
+      "made_by": {
+        "name": "Priya Raman",
+        "role": "Head of Operations"
+      },
+      "delivered_to": null
+    },
+    "made_with": [
+      {
+        "tool": "ChatGPT",
+        "used_for": "Built the comparison table"
+      },
+      {
+        "tool": "Claude",
+        "model": "Claude Sonnet 5.5",
+        "used_for": "Read the carrier contracts"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Three carrier quotes, October",
+        "url": "https://larkmoor.example/ops/carrier-quotes",
+        "checked": true,
+        "checked_by": "Priya Raman",
+        "private": true
+      },
+      {
+        "title": "Spoilage claims, last 12 months",
+        "url": "https://larkmoor.example/ops/spoilage",
+        "checked": true,
+        "checked_by": "Dele Adeyemi",
+        "private": false
+      }
+    ],
+    "risk_tier": {
+      "level": "medium",
+      "set_by": "policy",
+      "policy": "standard",
+      "rule": "Vendor and contract reviews are medium risk."
+    },
+    "checks": [
+      {
+        "name": "Quoted rates match each carrier's written quote",
+        "result": "passed",
+        "by": "Dele Adeyemi",
+        "evidence": [
+          {
+            "name": "Carrier quotes side by side",
+            "url": "https://larkmoor.example/checks/carrier-quotes",
+            "by": "Dele Adeyemi",
+            "at": "2026-11-04T13:15:00-05:00",
+            "private": true
+          }
+        ]
+      }
+    ],
+    "approved_by": {
+      "name": "Grace Lindqvist",
+      "role": "Chief Financial Officer",
+      "at": "2026-11-05T11:20:00-05:00"
+    },
+    "cost": {
+      "total_usd": 2.85,
+      "tokens": 23000,
+      "hours": 3,
+      "budget_usd": 200,
+      "private": false
+    },
+    "outcome": {
+      "type": "decision",
+      "summary": "Move two routes to a new carrier, saving about $1,800 a month.",
+      "private": false
+    },
+    "next": {
+      "action": "Sign the carrier agreement and start the two routes",
+      "owner": "Priya Raman",
+      "by": "2026-11-20"
+    },
+    "stamp": {
+      "scheme": "salted-fields-v1",
+      "mark": "G. Lindqvist",
+      "algorithm": "sha-256",
+      "digest": "ace054586733f1e5a5401c5db8672a4598b78f54e4233fda875177af5cb195fa",
+      "fields": {
+        "header": "6aab3e05f863f5be357d33fcb76c766d0ccd073314d599d2726d84ca0a942423",
+        "work": "51d2720c1023f045f7cd57c581bb1e18baf9d8941ee794a52749e12d5505f489",
+        "made_with": "5fdb10c8b5fc5690bc50e7f03ffabbd77eb33d3b56aa0a96db2b532094de9d8c",
+        "risk_tier": "90c260ef6e469d80043ffd4d6742ab5f58e9ec71b1d8a29c1d1dd209d72b3d63",
+        "checks": "a01774a80120500771210c68f01e362dcbef24d794681d5857632272ebd350a0",
+        "approved_by": "6406a8b6e084c75e8c73bfe01d1e08e7dd24565ef3ffac8fb94e4eb00ec7d694",
+        "cost": "c48dcbfc53a3904d55951f54ddce1ef47afea2ac89c6b53d26199773a0b66908",
+        "outcome": "0d1bf6cbd8ffc39064453b66e2ad83c10a92f68aef778b2ec68f1717f9559819",
+        "next": "26262780d2a868265ace416ae5e4cbcbf426e4d451f91f0038a6e4ecd099e883",
+        "seal": "0c0a3bc5c2a37da4f0971d12a5f5d7bde07766fcff49f78395f8dba88dc9b3cc",
+        "hidden": "7141eb4b5ba5222b9ef3eb99232b316409b341fb78b312e71cfa167610fde8cc",
+        "checks/0.evidence/0": "ed700b0ab896b138f6ef81651f5f7947bc450a48705901be9d6832589c37e844",
+        "sources/0": "150d5209bdb9f59b016263c4bba6e6c475272eb960da7316a842200fbd5d68dd",
+        "sources/1": "aee96e648f96174e3bc13ddfe11c81fbb278e8ae5a753f911c99f7420a55c839"
+      },
+      "stamped_at": "2026-11-05T11:20:00-05:00"
+    }
+  },
+  {
+    "spec_version": "0.2",
+    "id": "r-1033",
+    "created_at": "2026-11-02T10:15:00-05:00",
+    "provenance": "live",
+    "status": "stamped",
+    "work": {
+      "title": "November newsletter draft",
+      "summary": "The monthly newsletter to 2,400 customers, featuring new holiday products.",
+      "kind": "customer_newsletter",
+      "team": "Marketing",
+      "made_by": {
+        "name": "Nadia Okafor",
+        "role": "Marketing Lead"
+      },
+      "delivered_to": "2,400 newsletter subscribers"
+    },
+    "made_with": [
+      {
+        "tool": "Claude",
+        "model": "Claude Sonnet 5.5",
+        "used_for": "Drafted the articles"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Holiday product launch notes",
+        "url": "https://larkmoor.example/marketing/holiday-launch",
+        "checked": true,
+        "checked_by": "Nadia Okafor",
+        "private": false
+      },
+      {
+        "title": "Larkmoor brand guide",
+        "url": "https://larkmoor.example/marketing/brand-guide",
+        "checked": true,
+        "checked_by": "Nadia Okafor",
+        "private": false
+      }
+    ],
+    "risk_tier": {
+      "level": "medium",
+      "set_by": "policy",
+      "policy": "standard",
+      "rule": "Customer newsletters are medium risk."
+    },
+    "checks": [
+      {
+        "name": "Prices and dates match the launch notes",
+        "result": "passed",
+        "by": "Ben Aldous",
+        "evidence": [
+          {
+            "name": "Launch notes, prices and dates marked",
+            "url": "https://larkmoor.example/checks/launch-notes-check",
+            "by": "Ben Aldous",
+            "at": "2026-11-03T10:20:00-05:00",
+            "private": true
+          }
+        ]
+      }
+    ],
+    "approved_by": {
+      "name": "Ben Aldous",
+      "role": "Sales Director",
+      "at": "2026-11-03T12:00:00-05:00"
+    },
+    "cost": {
+      "total_usd": 0.62,
+      "tokens": 9000,
+      "hours": 1.5,
+      "budget_usd": 200,
+      "private": false
+    },
+    "outcome": {
+      "type": "deliverable",
+      "summary": "Sent on November 4, with a 41 percent open rate so far.",
+      "private": false
+    },
+    "next": {
+      "action": "Report clicks on the holiday products",
+      "owner": "Nadia Okafor",
+      "by": "2026-11-13"
+    },
+    "stamp": {
+      "scheme": "salted-fields-v1",
+      "mark": "B. Aldous",
+      "algorithm": "sha-256",
+      "digest": "22f83005c79654d2e5f119d6999ad84512368848a460fed7b584462da36da29a",
+      "fields": {
+        "header": "bc0f3d37b8e24e28e78cfe1e7b058038d92cafb96e187a68051f5bb9f5cc1466",
+        "work": "ab5af347946aa7080dd7af8264474a401ea07383f3316fc927cba9a6b5913c08",
+        "made_with": "340e6ddd708e5c1b0e35e1872825dfaa945a556cb40916b593f818955f5f4545",
+        "risk_tier": "45be458b80af426d64d8aa717f7efb99a06852f3224b20ec0d4cc099fbdbf0d3",
+        "checks": "50124ccdf3f4dbf384b5ad50049a8f0c5981db51795c902979097030c90e9d27",
+        "approved_by": "9e80f0e6d8388d3466e70a165a819e84ad10e6cd87e2ad797869d9091f4d7ab2",
+        "cost": "6d33ab64d396abb7038d17b6e0a8aa0bb2d2f22406f5095a6c727e18b03b3112",
+        "outcome": "f91dfca7d1152faa06a5694b411e4930df920cde541321091730e27135d0d1fa",
+        "next": "c8ec2837c27fb5122354a923e01901989e3d23620966ef4ab8c2af7d30f66ec2",
+        "seal": "e6db9234eba074fec86b625cedcf7fce7a66552b44360e5baece751b944d827f",
+        "hidden": "71ccfda96ac7c9697b16bf9c5d6484416ab5e59d34827e4b27b44f6851e5615b",
+        "checks/0.evidence/0": "338786b2067956ea9139ea79620e827fa9130733368a8b7753ecd704231f5cf4",
+        "sources/0": "b2acb39923d5aef66303c06531aa8e4ec821fd9f0b128869c420297f8d0f9d9f",
+        "sources/1": "c8d1c2a534df00dbc0267958dfb8341d32e56d92859218e9933063358f7066e1"
+      },
+      "stamped_at": "2026-11-03T12:00:00-05:00"
+    }
+  },
+  {
+    "spec_version": "0.2",
+    "id": "r-1032",
+    "created_at": "2026-11-04T16:30:00-05:00",
+    "provenance": "live",
+    "status": "stamped",
+    "work": {
+      "title": "Briefing for Thursday's buyer meeting",
+      "summary": "One page on a regional buyer's recent orders, open issues and likely questions.",
+      "kind": "internal_briefing",
+      "team": "Sales",
+      "made_by": {
+        "name": "Ben Aldous",
+        "role": "Sales Director"
+      },
+      "delivered_to": null
+    },
+    "made_with": [
+      {
+        "tool": "ChatGPT",
+        "used_for": "Summarized order history and support tickets"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Order history, last 12 months",
+        "url": "https://larkmoor.example/sales/order-history",
+        "checked": true,
+        "checked_by": "Ben Aldous",
+        "private": false
+      },
+      {
+        "title": "Open support tickets",
+        "url": "https://larkmoor.example/service/tickets",
+        "checked": true,
+        "checked_by": "Mei Tanaka",
+        "private": false
+      }
+    ],
+    "risk_tier": {
+      "level": "low",
+      "set_by": "policy",
+      "policy": "standard",
+      "rule": "Internal briefings are low risk."
+    },
+    "checks": [
+      {
+        "name": "Order totals match the sales system",
+        "result": "passed",
+        "by": "Ben Aldous",
+        "evidence": [
+          {
+            "name": "Order totals from the sales system",
+            "url": "https://larkmoor.example/checks/order-totals",
+            "by": "Ben Aldous",
+            "at": "2026-11-04T16:55:00-05:00",
+            "private": true
+          }
+        ]
+      }
+    ],
+    "approved_by": {
+      "name": "Ben Aldous",
+      "role": "Sales Director",
+      "at": "2026-11-04T17:10:00-05:00"
+    },
+    "cost": {
+      "total_usd": 0.28,
+      "tokens": 5000,
+      "hours": 0.5,
+      "budget_usd": 200,
+      "private": false
+    },
+    "outcome": {
+      "type": "deliverable",
+      "summary": "Used in the meeting. The buyer's late-delivery issue was closed.",
+      "private": false
+    },
+    "next": {
+      "action": "Send the meeting notes to the buyer",
+      "owner": "Ben Aldous",
+      "by": "2026-11-09"
+    },
+    "stamp": {
+      "scheme": "salted-fields-v1",
+      "mark": "B. Aldous",
+      "algorithm": "sha-256",
+      "digest": "c7aa541d1513f7aa02466dc2670948cc668bbc4e25731d6cc9d19fa2316fca4b",
+      "fields": {
+        "header": "d59e1f10861dec5f11a94fee7ac471d3d35008545ae2d1882445f01d2bf62723",
+        "work": "63fc763c2dda39cacb70a34a39ac5ebb7f10a644aa19479e8efbf7fdb490af3a",
+        "made_with": "8850917380acb8ee8d50ef3b966565ac7a5183df871bafca5375a019f8cc9034",
+        "risk_tier": "0faacac6f82f7e6c81d68e7edc25741936faf720d999f0c0ba8fc821c13af6f3",
+        "checks": "12a89b7a331614d02b528006412d8939be87f7a51c4a03244ae11b3e3a94e05b",
+        "approved_by": "f0452ee07988a14b53ab61d55dfc46e82aedea99f8a7238a81bce8791d574549",
+        "cost": "776717bb9373808bb14fb13776a66d6a5106c3ddab7aee9299d28deb3d0e1413",
+        "outcome": "7e2029f89fcf94ae985ca025efb32351a8f6c7ccf7d80226b9263d1857f8ed72",
+        "next": "48fad63e80928aea019f530317c7ab3e2f9b30c5fc5e3ae8b11ea36cbc00b53f",
+        "seal": "d3b23005907e8d4ba7f826664613e3f3ebae6f72bdd32001d2e6d7b82aea540a",
+        "hidden": "f7e11d0d90dbb12ddc3201dbf9bb6026ba2e275e9c70d657f6aa2db65f1ee21e",
+        "checks/0.evidence/0": "ccb9409cb35b3ba6e0da1112d328456cff7cd0c8c7a4a532c7189db02961e0bb",
+        "sources/0": "1198cec2acbbf9f32505a4f980deb18fbe80b57f7be2bc8f1cd1c4729e2b4548",
+        "sources/1": "67f191e2218b63a534238f6bea7d97512c997ff566267533d8b2a7d3932184f8"
+      },
+      "stamped_at": "2026-11-04T17:10:00-05:00"
+    }
+  },
+  {
+    "spec_version": "0.2",
+    "id": "r-1031",
+    "created_at": "2026-11-02T09:10:00-05:00",
+    "provenance": "live",
+    "status": "stamped",
+    "work": {
+      "title": "Holiday gift box social captions",
+      "summary": "Twelve captions for the holiday gift box launch across three social channels.",
+      "kind": "social_copy",
+      "team": "Marketing",
+      "made_by": {
+        "name": "Nadia Okafor",
+        "role": "Marketing Lead"
+      },
+      "delivered_to": null
+    },
+    "made_with": [
+      {
+        "tool": "Claude",
+        "model": "Claude Sonnet 5.5",
+        "used_for": "Drafted caption options"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Gift box product sheet",
+        "url": "https://larkmoor.example/marketing/gift-box",
+        "checked": true,
+        "checked_by": "Nadia Okafor",
+        "private": false
+      },
+      {
+        "title": "Larkmoor brand guide",
+        "url": "https://larkmoor.example/marketing/brand-guide",
+        "checked": true,
+        "checked_by": "Nadia Okafor",
+        "private": false
+      }
+    ],
+    "risk_tier": {
+      "level": "low",
+      "set_by": "policy",
+      "policy": "standard",
+      "rule": "Social media copy is low risk."
+    },
+    "checks": [
+      {
+        "name": "Prices match the product sheet",
+        "result": "passed",
+        "by": "Nadia Okafor"
+      }
+    ],
+    "approved_by": {
+      "name": "Nadia Okafor",
+      "role": "Marketing Lead",
+      "at": "2026-11-02T14:30:00-05:00",
+      "exceptions": [
+        {
+          "check": "Prices match the product sheet",
+          "reason": "The product sheet is being reprinted this week. Nadia checked the prices against the online shop instead.",
+          "until": "2027-01-29"
+        }
+      ]
+    },
+    "cost": {
+      "total_usd": 0.38,
+      "tokens": 4000,
+      "hours": 0.5,
+      "budget_usd": 200,
+      "private": false
+    },
+    "outcome": {
+      "type": "deliverable",
+      "summary": "Twelve captions scheduled for the November 9 launch.",
+      "private": false
+    },
+    "next": {
+      "action": "Post the captions and report reach after one week",
+      "owner": "Nadia Okafor",
+      "by": "2026-11-16"
+    },
+    "stamp": {
+      "scheme": "salted-fields-v1",
+      "mark": "N. Okafor",
+      "algorithm": "sha-256",
+      "digest": "680fe86158795466e65f8e6d47f40264123c2c3775078ab1beeb5cc976e9514b",
+      "fields": {
+        "header": "3283dc9688d369c1685c4468137f7716a9c43d4be9e518f24e0f9b87db2f9714",
+        "work": "0f591dd8398fc8cd02e680aa825bf5e169ede2a0889feb3b2e76a7b570cbdd3d",
+        "made_with": "996520fa2c58cd9bf6b5a5f96d9479f08376550962fd805d7496b091a240f6dd",
+        "risk_tier": "3500a61372194d74e5c25b74dda6ca231fefa15bfddc6ea8ee97f4b4b881457a",
+        "checks": "0702d22aca4133371fac7e7e21472823c9bb12630a83e5b7b605e92bced0f15c",
+        "approved_by": "8be5527868bed46e9972ff824277b62851b4c332e82ee0adaed730276c171ee9",
+        "cost": "490711bf6551ededae297eafcbfc87179929ed589d7a6b1197c7e3c0c7949a31",
+        "outcome": "acc7fb547bd7d7e9c337e4e075c96a9095536b7779d04bf4667a68c127417ef0",
+        "next": "995c01b70dac5f330144a2a07e296221e3b914cbdf0af6a192a360758be7baab",
+        "seal": "580c07e1cd6a39b46775ef46a3aac310f2d8055cf9c711847327d7ed0e9e3f6c",
+        "hidden": "962cf37af1a645c89fa877f06843813ce3adb2352c2fd759809e410f82a703dc",
+        "sources/0": "3afa7fff903a22333454133792804c55cd8d10871fd7b90d3d7e48c85dfd44a0",
+        "sources/1": "5fa8ea997d453b2dfc28600b1d4cbc229210e18c50cff6f52cc0a10322a3079e"
+      },
+      "stamped_at": "2026-11-02T14:30:00-05:00"
+    }
+  }
+]

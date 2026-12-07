@@ -1,0 +1,41 @@
+{
+  "name": "inkfast",
+  "version": "0.3.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "A free, open-source governance desk for business AI work. Every piece of AI work gets a receipt.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node scripts/start.mjs",
+    "dev": "node scripts/next.mjs dev --hostname 127.0.0.1",
+    "build": "node scripts/next.mjs build",
+    "serve": "node scripts/next.mjs start --hostname 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "stamp:data": "node scripts/stamp-sample-data.mjs",
+    "validate": "node scripts/validate-data.mjs",
+    "test": "playwright test",
+    "screenshots": "node scripts/screenshots.mjs",
+    "backup": "node scripts/backup.mjs",
+    "check-proof": "node scripts/check-proof.mjs",
+    "test:browsers": "node scripts/install-test-browsers.mjs"
+  },
+  "dependencies": {
+    "next": "16.4.5",
+    "pdf-lib": "1.17.1",
+    "qrcode-generator": "1.4.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@playwright/test": "1.65.0",
+    "@types/node": "26.6.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "typescript": "7.0.2"
+  }
+}

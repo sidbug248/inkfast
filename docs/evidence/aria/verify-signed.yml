@@ -1,0 +1,93 @@
+- link "Skip to main content":
+  - /url: "#main"
+- banner:
+  - text: Inkfast
+  - button "Use dark theme"
+- main:
+  - region "Yes. A named person signed it.":
+    - paragraph: Sample data. Larkmoor Provisions is a made-up company.
+    - paragraph: Can I rely on this work?
+    - heading "Yes. A named person signed it." [level=1]
+    - paragraph: Larkmoor Provisions shared this receipt with you. You don't need an account to check it.
+    - switch "Plain language"
+    - text: Plain language
+    - list:
+      - listitem: Signed by Grace Lindqvist, Chief Financial Officer, on Nov 5, 2026 at 9:15 AM.
+      - listitem: Rechecked just now. What's stored matches its stamp, including the 6 private details hidden here. This link doesn't carry a fingerprint, so it can't tell if the whole receipt was rewritten.
+      - listitem: Inkfast records the name chosen at the desk. It can't yet prove who was at the keyboard.
+      - listitem: Their policy rates this work as high risk. No AI tool can change that.
+      - listitem: "Checks: 2 pass, 1 unknown."
+      - listitem: A check shows as a pass only with evidence attached. Without it, it shows as unknown.
+    - button "Hold it to the light"
+    - status
+    - paragraph:
+      - link "Check it yourself":
+        - /url: /verify/r-1038/proof.json
+  - article "Wholesale proposal for Alder Street Grocers":
+    - paragraph: Larkmoor Provisions
+    - heading "Wholesale proposal for Alder Street Grocers" [level=2]
+    - paragraph: Receipt R-1038. Opened Nov 4, 2026.
+    - term: Work
+    - definition:
+      - text: A two-year supply proposal covering 220 products across 18 stores.
+      - paragraph: Sales. Made by Ben Aldous.
+      - paragraph:
+        - link "Open the work itself":
+          - /url: https://larkmoor.example/sales/alder-street-proposal
+      - paragraph: Sent to Alder Street Grocers.
+    - term: Made with
+    - definition:
+      - list:
+        - listitem:
+          - text: Claude Opus 5.5
+          - paragraph: Drafted the proposal from the brief
+        - listitem:
+          - text: Microsoft Copilot in Excel
+          - paragraph: Built the pricing tables
+    - term: Sources
+    - definition:
+      - list:
+        - listitem:
+          - link "Alder Street request for proposal":
+            - /url: https://larkmoor.example/sales/alder-street-rfp
+          - text: Checked by Ben Aldous.
+        - listitem:
+          - link "Public product catalog, fall 2026":
+            - /url: https://larkmoor.example/catalog
+          - text: Checked by Dele Adeyemi.
+        - listitem:
+          - link "Delivery coverage map":
+            - /url: https://larkmoor.example/ops/coverage
+          - text: Checked by Priya Raman.
+      - paragraph: 2 private sources hidden by Larkmoor Provisions. All were checked.
+    - term: Risk tier
+    - definition:
+      - text: High
+      - paragraph: Client deliverables are high risk. Set by the Standard policy. No AI tool can change it.
+    - term: Checks
+    - definition:
+      - list:
+        - listitem: "Pass: Every price matches the approved price list Checked by Grace Lindqvist. Evidence is attached. Evidence attached (private). Attached by Grace Lindqvist, Nov 4, 2026."
+        - listitem: "Pass: Delivery promises match the coverage map Checked by Priya Raman. Evidence is attached. Evidence attached (private). Attached by Priya Raman, Nov 4, 2026."
+        - listitem: "Unknown: Legal review of terms It's marked passed, but no evidence is attached, so it counts as unknown. Checked by Grace Lindqvist."
+    - term: Approved by
+    - definition:
+      - text: Grace Lindqvist
+      - paragraph: Chief Financial Officer. Nov 5, 2026 at 9:15 AM.
+    - term: Cost
+    - definition:
+      - paragraph: Hidden by Larkmoor Provisions.
+    - term: Outcome
+    - definition:
+      - paragraph: Hidden by Larkmoor Provisions.
+    - term: Next
+    - definition:
+      - text: Walk the Alder Street buying team through the proposal
+      - paragraph: Ben Aldous owns this. Due Nov 12, 2026.
+    - term: Stamp
+    - definition:
+      - 'img "Stamp: signed by G. Lindqvist on Nov 5, 2026"': Signed G. Lindqvist Nov 5, 2026
+      - paragraph: "Tamper-evident fingerprint: 8ffa1ba2 d143992f 0d460172"
+- contentinfo:
+  - paragraph: Questions about this work? Ask Larkmoor Provisions. Inkfast is free and open source under the Apache 2.0 license.
+- alert

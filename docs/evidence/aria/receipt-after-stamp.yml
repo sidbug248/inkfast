@@ -1,0 +1,141 @@
+- link "Skip to main content":
+  - /url: "#main"
+- region "Sample desk":
+  - paragraph:
+    - strong: Sample desk.
+    - text: Larkmoor Provisions is a made-up company, and nothing here is real. Your own desk isn't touched by anything you do here.
+  - button "Back to your desk"
+- banner:
+  - link "Inkfast, this week":
+    - /url: /
+    - text: Inkfast
+  - navigation "Main":
+    - list:
+      - listitem:
+        - link "This week":
+          - /url: /
+      - listitem:
+        - link "Pilot rescue":
+          - /url: /rescue
+      - listitem:
+        - link "Cost per outcome":
+          - /url: /costs
+      - listitem:
+        - link "Policy":
+          - /url: /policy
+      - listitem:
+        - link "History":
+          - /url: /history
+      - listitem:
+        - link "Setup":
+          - /url: /setup
+  - button "Use dark theme"
+  - button "Keyboard shortcuts"
+- main:
+  - link "Back to this week":
+    - /url: /
+  - switch "Plain language"
+  - text: Plain language
+  - article "Holiday demand forecast":
+    - paragraph: Larkmoor Provisions
+    - heading "Holiday demand forecast" [level=1]
+    - paragraph: Receipt R-1039. Opened Nov 5, 2026.
+    - term: Work
+    - definition:
+      - text: A week-by-week forecast of holiday demand for the top 40 products, built to set buying orders.
+      - paragraph: Finance. Made by Tomás Herrera.
+      - paragraph:
+        - link "Open the work itself":
+          - /url: https://larkmoor.example/finance/holiday-forecast-2026
+    - term: Made with
+    - definition:
+      - list:
+        - listitem:
+          - text: Microsoft Copilot in Excel
+          - paragraph: Built the forecast model
+        - listitem:
+          - text: Claude Sonnet 5.5
+          - paragraph: Reviewed assumptions and wrote the summary
+    - term: Sources
+    - definition:
+      - list:
+        - listitem:
+          - link "Holiday sales by product, 2023 to 2025":
+            - /url: https://larkmoor.example/finance/holiday-sales
+          - text: Checked by Tomás Herrera.
+        - listitem:
+          - link "Open purchase orders, November":
+            - /url: https://larkmoor.example/ops/open-pos
+          - text: Checked by Dele Adeyemi.
+        - listitem:
+          - link "Top customer order commitments":
+            - /url: https://larkmoor.example/sales/commitments
+          - text: "Checked by Ben Aldous. Private: hidden on verify links."
+    - term: Risk tier
+    - definition:
+      - text: High
+      - paragraph: Financial forecasts are high risk. Set by the Standard policy. No AI tool can change it.
+    - term: Checks
+    - definition:
+      - list:
+        - listitem:
+          - text: "Pass: Totals tie back to the sales ledger Checked by Tomás Herrera. Evidence is attached. Evidence:"
+          - link "Sales ledger tie-out, holiday forecast":
+            - /url: https://larkmoor.example/checks/forecast-tie-out
+          - text: ". Attached by Tomás Herrera, Nov 5, 2026. Private: the verify link only says it's attached."
+        - listitem: "Unknown: Last year's forecast tested against actual sales Within 4 percent on the top 40 products. It's marked passed, but no evidence is attached, so it counts as unknown. Checked by Grace Lindqvist."
+    - term: Approved by
+    - definition:
+      - text: Priya Raman
+      - paragraph: Head of Operations. Nov 6, 2026 at 3:42 PM.
+    - term: Cost
+    - definition:
+      - text: $18.60
+      - paragraph: 84,000 tokens, $12 in tool fees, 6 hours of people's time. People's hours aren't in the dollars.
+    - term: Outcome
+    - definition: Forecast of 18,400 cases for the holiday period, up 7 percent on last year.
+    - term: Next
+    - definition:
+      - text: Share the forecast with the buying team and lock holiday orders
+      - paragraph: Tomás Herrera owns this. Due Nov 10, 2026.
+    - term: Stamp
+    - definition:
+      - 'img "Stamp: signed by P. Raman on Nov 6, 2026"': Signed P. Raman Nov 6, 2026
+      - paragraph: "Tamper-evident fingerprint: 380d2d0b 9d01d24a 37ac6c5a"
+  - complementary "What to do with this receipt":
+    - status: "Stamped. Approved by Priya Raman on Nov 6, 2026 at 3:42 PM. Next: Share the forecast with the buying team and lock holiday orders. Tomás Herrera owns this, due Nov 10, 2026."
+    - heading "Stamped by Priya Raman" [level=2]
+    - paragraph: What happens next
+    - paragraph: Share the forecast with the buying team and lock holiday orders
+    - paragraph: Tomás Herrera owns this. Due Nov 10, 2026.
+    - button "Mark it done"
+    - link "Open the verify page":
+      - /url: /verify/r-1039?fp=380d2d0b9d01d24a37ac6c5acee0f60ce69cd3564b1dbb2a5aa8e44db06ff5e7
+    - button "Copy the verify link"
+    - paragraph: This link opens on this computer. To share it with people on your network, turn on sharing in Setup.
+    - 'link "Next: Allergen FAQ for retail partners"':
+      - /url: /receipts/r-1040
+    - status
+    - button "Add an update"
+    - button "Stamp it onto a PDF or an email"
+    - button "Withdraw it"
+  - region "What happened to this receipt":
+    - heading "What happened to this receipt" [level=2]
+    - list:
+      - listitem:
+        - time: Nov 5, 2026, 4:20 PM
+        - text: Tomás Herrera made it.
+      - listitem:
+        - time: Nov 5, 2026, 5:05 PM
+        - text: Tomás Herrera attached evidence to the check “Totals tie back to the sales ledger” on it.
+      - listitem:
+        - time: Nov 6, 2026, 3:42 PM
+        - text: Priya Raman signed it.
+    - paragraph:
+      - link "See everything that happened on the desk":
+        - /url: /history
+- contentinfo:
+  - text: Sample data. Larkmoor Provisions is a made-up company.
+  - button "Reset the sample data"
+  - text: Inkfast is free and open source under the Apache 2.0 license.
+- alert

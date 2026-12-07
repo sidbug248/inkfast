@@ -1,0 +1,7 @@
+Date,What was made,Kind of work,Tool,Who,Sources,Checks,Approved by,Risk,Cost,Outcome,Next step,Owner's comments,Files
+08/04/2026,Prompt set for invoice coding,AP coding,ChatGPT,Jordan Lee,AP coding guide 2025.pdf,,,low,340,Prompt set used for both batches,,first try,coding-prompts.txt
+08/18/2026,First 200 coded invoices,AP coding,ChatGPT,Jordan Lee,July invoice batch.xlsx,"Spot check of 40 against the controller's coding, 34 right",Dana Okafor,low,"$1,250.00",,,,July coded.xlsx
+09/02/2026,"Second batch, 640 invoices",AP coding,ChatGPT; Copilot,Jordan Lee,,,,,1900,,,,
+09/15/2026,Status update for the CFO,forecast,,Jordan Lee,Spend to date.xlsx,,,,TBD,,,,
+,,,,,,,,,,,,,
+10/02/2026,Last run,vendor review,ChatGPT,Jordan Lee,,,,,690,,Decide whether to keep going,,

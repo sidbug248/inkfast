@@ -1,0 +1,379 @@
+Tab order recorded by the automated keyboard walk.
+home (/): 29 stops
+  1. a: Skip to main content
+  2. button: Back to your desk
+  3. a: Inkfast, this week
+  4. a: This week
+  5. a: Pilot rescue
+  6. a: Cost per outcome
+  7. a: Policy
+  8. a: History
+  9. a: Setup
+  10. button: Use dark theme
+  11. button: Keyboard shortcuts
+  12. a: Pilot rescue
+  13. a: Start with the holiday demand forecast
+  14. a: New receipt
+  15. input: View as list off
+  16. input: Only what's waiting on me off
+  17. a: Holiday demand forecast
+  18. a: Allergen FAQ for retail partners
+  19. a: Price-increase letter to wholesale accounts
+  20. a: Vendor scorecard, fall review
+  21. a: Holiday gift box social captions
+  22. a: November newsletter draft
+  23. a: Q3 freight cost variance analysis
+  24. a: Olive oil supplier contract summary
+  25. a: Competitor price research
+  26. a: Briefing for Thursday's buyer meeting
+  27. a: Wholesale proposal for Alder Street Grocers
+  28. a: Cold-chain carrier comparison
+  29. button: Reset the sample data
+
+receipt-waiting (/receipts/r-1039): 34 stops
+  1. a: Skip to main content
+  2. button: Back to your desk
+  3. a: Inkfast, this week
+  4. a: This week
+  5. a: Pilot rescue
+  6. a: Cost per outcome
+  7. a: Policy
+  8. a: History
+  9. a: Setup
+  10. button: Use dark theme
+  11. button: Keyboard shortcuts
+  12. a: Back to this week
+  13. input: Plain language off
+  14. a: Open the work itself
+  15. a: Holiday sales by product, 2023 to 2025
+  16. a: Open purchase orders, November
+  17. a: Top customer order commitments
+  18. a: Sales ledger tie-out, holiday forecast
+  19. button: Make it public: evidence on Totals tie back to the sales ledger, as To
+  20. button: Attach evidence
+  21. button: Attach evidence
+  22. input: Approve “Last year's forecast tested against actual sales” as an excep
+  23. select: Who is signing
+  24. input: Something happens next
+  25. textarea: What happens
+  26. select: Who owns it
+  27. input: By when, if there's a date
+  28. input: By when, if there's a date
+  29. button: Approve and stamp
+  30. input: Stamp sound off
+  31. a: Change this receipt
+  32. button: Withdraw it
+  33. a: See everything that happened on the desk
+  34. button: Reset the sample data
+
+receipt-needs-fix (/receipts/r-1041): 25 stops
+  1. a: Skip to main content
+  2. button: Back to your desk
+  3. a: Inkfast, this week
+  4. a: This week
+  5. a: Pilot rescue
+  6. a: Cost per outcome
+  7. a: Policy
+  8. a: History
+  9. a: Setup
+  10. button: Use dark theme
+  11. button: Keyboard shortcuts
+  12. a: Back to this week
+  13. input: Plain language off
+  14. a: Open the work itself
+  15. a: January 2027 price list
+  16. a: Wholesale account terms
+  17. button: Attach evidence
+  18. a: Account terms, notice periods
+  19. button: Make it public: evidence on Notice period matches account terms, as Be
+  20. button: Attach evidence
+  21. button: Sign it with an exception
+  22. a: Change this receipt
+  23. button: Withdraw it
+  24. a: See everything that happened on the desk
+  25. button: Reset the sample data
+
+receipt-stamped (/receipts/r-1038): 30 stops
+  1. a: Skip to main content
+  2. button: Back to your desk
+  3. a: Inkfast, this week
+  4. a: This week
+  5. a: Pilot rescue
+  6. a: Cost per outcome
+  7. a: Policy
+  8. a: History
+  9. a: Setup
+  10. button: Use dark theme
+  11. button: Keyboard shortcuts
+  12. a: Back to this week
+  13. input: Plain language off
+  14. a: Open the work itself
+  15. a: Alder Street request for proposal
+  16. a: Public product catalog, fall 2026
+  17. a: Delivery coverage map
+  18. a: Margin floor workbook, version 7
+  19. a: Alder Street negotiation notes
+  20. a: Price list check, Alder Street proposal
+  21. a: Coverage map, Alder Street stores marked
+  22. button: Mark it done
+  23. a: Open the verify page
+  24. button: Copy the verify link
+  25. a: Next: Holiday demand forecast
+  26. button: Add an update
+  27. button: Stamp it onto a PDF or an email
+  28. button: Withdraw it
+  29. a: See everything that happened on the desk
+  30. button: Reset the sample data
+
+receipt-over-budget (/receipts/r-1037): 26 stops
+  1. a: Skip to main content
+  2. button: Back to your desk
+  3. a: Inkfast, this week
+  4. a: This week
+  5. a: Pilot rescue
+  6. a: Cost per outcome
+  7. a: Policy
+  8. a: History
+  9. a: Setup
+  10. button: Use dark theme
+  11. button: Keyboard shortcuts
+  12. a: Back to this week
+  13. input: Plain language off
+  14. a: Six public competitor catalogs
+  15. a: Regional trade association price survey
+  16. a: Twenty prices checked against the catalogs
+  17. button: Mark it done
+  18. a: Open the verify page
+  19. button: Copy the verify link
+  20. a: Next: Holiday demand forecast
+  21. button: Add an update
+  22. button: Stamp it onto a PDF or an email
+  23. button: Add to the cost
+  24. button: Withdraw it
+  25. a: See everything that happened on the desk
+  26. button: Reset the sample data
+
+receipt-rebuilt (/receipts/rb-203): 16 stops
+  1. a: Skip to main content
+  2. button: Back to your desk
+  3. a: Inkfast, this week
+  4. a: This week
+  5. a: Pilot rescue
+  6. a: Cost per outcome
+  7. a: Policy
+  8. a: History
+  9. a: Setup
+  10. button: Use dark theme
+  11. button: Keyboard shortcuts
+  12. a: Back to the rescue report
+  13. input: Plain language off
+  14. a: See the four-week plan
+  15. a: See everything that happened on the desk
+  16. button: Reset the sample data
+
+rescue (/rescue): 22 stops
+  1. a: Skip to main content
+  2. button: Back to your desk
+  3. a: Inkfast, this week
+  4. a: This week
+  5. a: Pilot rescue
+  6. a: Cost per outcome
+  7. a: Policy
+  8. a: History
+  9. a: Setup
+  10. button: Use dark theme
+  11. button: Keyboard shortcuts
+  12. button: Start the rescue
+  13. a: See the receipt for this break, RB-205
+  14. a: See the receipt for this break, RB-203
+  15. a: See the receipt for this break, RB-202
+  16. a: See the receipt for this break, RB-204
+  17. a: Pilot kickoff: prompt library for credit memos
+  18. a: First 90 draft credit memos
+  19. a: Second batch of 124 draft credit memos
+  20. a: Pilot progress update for leadership
+  21. a: Last recorded run
+  22. button: Reset the sample data
+
+policy (/policy): 13 stops
+  1. a: Skip to main content
+  2. button: Back to your desk
+  3. a: Inkfast, this week
+  4. a: This week
+  5. a: Pilot rescue
+  6. a: Cost per outcome
+  7. a: Policy
+  8. a: History
+  9. a: Setup
+  10. button: Use dark theme
+  11. button: Keyboard shortcuts
+  12. input: Standard Your policy now A good default. Client work and financial for
+  13. button: Reset the sample data
+
+costs (/costs): 21 stops
+  1. a: Skip to main content
+  2. button: Back to your desk
+  3. a: Inkfast, this week
+  4. a: This week
+  5. a: Pilot rescue
+  6. a: Cost per outcome
+  7. a: Policy
+  8. a: History
+  9. a: Setup
+  10. button: Use dark theme
+  11. button: Keyboard shortcuts
+  12. select: Over what time
+  13. button: By outcome
+  14. button: By team
+  15. button: By kind of work
+  16. button: By AI agent
+  17. button: By tool
+  18. summary: Numbers
+  19. summary: Deliverables
+  20. summary: Decisions
+  21. button: Reset the sample data
+
+history (/history): 51 stops
+  1. a: Skip to main content
+  2. button: Back to your desk
+  3. a: Inkfast, this week
+  4. a: This week
+  5. a: Pilot rescue
+  6. a: Cost per outcome
+  7. a: Policy
+  8. a: History
+  9. a: Setup
+  10. button: Use dark theme
+  11. button: Keyboard shortcuts
+  12. select: Who
+  13. select: What
+  14. select: Waiting on
+  15. input: Show test receipts
+  16. button: Show
+  17. a: The week before
+  18. a: Download this as a spreadsheet (CSV)
+  19. a: Open it : Allergen FAQ for retail partners
+  20. a: Open it : Price-increase letter to wholesale accounts
+  21. a: Open it : Holiday demand forecast
+  22. a: Open it : Holiday demand forecast
+  23. a: Open it : Price-increase letter to wholesale accounts
+  24. a: Open it : Price-increase letter to wholesale accounts
+  25. a: Open it : Cold-chain carrier comparison
+  26. a: Open it : Wholesale proposal for Alder Street Grocers
+  27. a: Open it : Briefing for Thursday's buyer meeting
+  28. a: Open it : Competitor price research
+  29. a: Open it : Briefing for Thursday's buyer meeting
+  30. a: Open it : Briefing for Thursday's buyer meeting
+  31. a: Open it : Wholesale proposal for Alder Street Grocers
+  32. a: Open it : Wholesale proposal for Alder Street Grocers
+  33. a: Open it : Competitor price research
+  34. a: Open it : Cold-chain carrier comparison
+  35. a: Open it : Olive oil supplier contract summary
+  36. a: Open it : Wholesale proposal for Alder Street Grocers
+  37. a: Open it : Olive oil supplier contract summary
+  38. a: Open it : Q3 freight cost variance analysis
+  39. a: Open it : Q3 freight cost variance analysis
+  40. a: Open it : Olive oil supplier contract summary
+  41. a: Open it : November newsletter draft
+  42. a: Open it : sharing in Setup
+  43. a: Open it : November newsletter draft
+  44. a: Open it : sharing in Setup
+  45. a: Open it : Competitor price research
+  46. a: Open it : Cold-chain carrier comparison
+  47. a: Open it : Q3 freight cost variance analysis
+  48. a: Open it : Holiday gift box social captions
+  49. a: Open it : November newsletter draft
+  50. a: Open it : Holiday gift box social captions
+  51. button: Reset the sample data
+
+setup (/setup): 26 stops
+  1. a: Skip to main content
+  2. button: Back to your desk
+  3. a: Inkfast, this week
+  4. a: This week
+  5. a: Pilot rescue
+  6. a: Cost per outcome
+  7. a: Policy
+  8. a: History
+  9. a: Setup
+  10. button: Use dark theme
+  11. button: Keyboard shortcuts
+  12. input: Company name
+  13. select: Time zone
+  14. button: Save company
+  15. input: Priya Raman is a named approver
+  16. input: Grace Lindqvist is a named approver
+  17. input: Tomás Herrera is a named approver
+  18. input: Nadia Okafor is a named approver
+  19. input: Ben Aldous is a named approver
+  20. input: Dele Adeyemi is a named approver
+  21. input: Mei Tanaka is a named approver
+  22. button: Add someone
+  23. input: Standard Your policy now A good default. Client work and financial for
+  24. a: See exactly what each one asks for
+  25. input: Share verify links off
+  26. button: Reset the sample data
+
+new-receipt (/receipts/new): 43 stops
+  1. a: Skip to main content
+  2. button: Back to your desk
+  3. a: Inkfast, this week
+  4. a: This week
+  5. a: Pilot rescue
+  6. a: Cost per outcome
+  7. a: Policy
+  8. a: History
+  9. a: Setup
+  10. button: Use dark theme
+  11. button: Keyboard shortcuts
+  12. input: What did AI make?
+  13. textarea: In a sentence or two
+  14. select: Kind of work
+  15. select: Made by
+  16. input: Team
+  17. textarea: The work itself. Paste it here, or drop a file here.
+  18. input: Choose a file instead
+  19. input: Or a link to it
+  20. input: Who has it been sent to? Leave this empty if it hasn't gone out.
+  21. input: Keep the work itself private on
+  22. input: AI tool
+  23. input: Used for
+  24. button: Add another tool
+  25. input: Source, or drop a file
+  26. input: Choose a file for source without a name yet
+  27. input: Checked off
+  28. input: Private off
+  29. button: Add another source
+  30. input: What was checked
+  31. select: Result
+  32. select: Checked by
+  33. button: Add another check
+  34. input: Total, in dollars
+  35. input: People's hours
+  36. input: Tokens, if you track them
+  37. input: Tool fees, if you track them
+  38. input: These are rough numbers off
+  39. input: Private off
+  40. select: What it produced
+  41. input: In a sentence
+  42. button: Save this receipt
+  43. button: Reset the sample data
+
+verify-signed (/verify/r-1038): 9 stops
+  1. a: Skip to main content
+  2. button: Use dark theme
+  3. input: Plain language off
+  4. button: Hold it to the light
+  5. a: Check it yourself
+  6. a: Open the work itself
+  7. a: Alder Street request for proposal
+  8. a: Public product catalog, fall 2026
+  9. a: Delivery coverage map
+
+verify-unsigned (/verify/r-1039): 6 stops
+  1. a: Skip to main content
+  2. button: Use dark theme
+  3. input: Plain language off
+  4. a: Open the work itself
+  5. a: Holiday sales by product, 2023 to 2025
+  6. a: Open purchase orders, November

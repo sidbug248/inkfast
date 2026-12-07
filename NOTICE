@@ -1,0 +1,13 @@
+© 2026 Eternity Flux Solutions LLC
+
+Inkfast™ is a trademark of Eternity Flux Solutions LLC. The Apache-2.0 license does not grant permission to use the name or logo.
+
+Third-party notes
+
+This repository holds Inkfast's own source only. The packages below are not copied into it. npm downloads them, unmodified, when you install, and each comes with its own license:
+
+- axe-core and @axe-core/playwright (MPL-2.0). Used only by the tests, to check accessibility.
+- libvips, inside sharp's @img/sharp-libvips-* and @img/sharp-win32-* packages (LGPL-3.0-or-later). An optional image library that Next.js installs for itself.
+- caniuse-lite (CC-BY-4.0). Browser support data from the Can I Use project by Alexis Deveria, used by Next.js when it builds.
+
+Every other package is under a permissive license (MIT, Apache-2.0, ISC, BSD-3-Clause, 0BSD or Zlib). The full list is in package-lock.json.

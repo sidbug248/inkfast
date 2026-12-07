@@ -1,0 +1,1 @@
+You code supplier invoices. Sample prompt.

@@ -1,0 +1,300 @@
+/* The new receipt form, setup and their parts. Controls stay ink on paper. Nothing here is a new color. */
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+}
+
+.receipt-form {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+  min-width: 0;
+}
+
+.form-stack {
+  display: grid;
+  gap: 0.625rem;
+  min-width: 0;
+}
+
+.form-inline {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+}
+
+.form-row {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.625rem 0;
+  border-top: 1px dashed var(--rule);
+}
+
+.form-row:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.form-drop {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.875rem;
+  border: 2px dashed var(--rule);
+  border-radius: 3px;
+}
+
+.form-drop[data-over="true"] {
+  border-color: var(--ink);
+  border-style: solid;
+}
+
+.field-group--small label {
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* The form's one question is the page's heading, in the plain voice of a label. */
+.receipt-head h1.form-title {
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: normal;
+}
+
+.input--title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.input--money {
+  font-family: var(--font-figure);
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+.file-button {
+  cursor: pointer;
+}
+
+.file-button:focus-within {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.rail-split {
+  border-top: 1px dashed var(--rule);
+  padding-top: 1rem;
+}
+
+.added-after + .added-after,
+.field-note + .added-after {
+  margin-top: 0.5rem;
+}
+
+.setup {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+  min-width: 0;
+}
+
+.setup-side {
+  gap: 2rem;
+}
+
+.setup-add {
+  padding-top: 0.75rem;
+}
+
+.setup-policy-why {
+  padding-bottom: 1rem;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  /* Inside a grid or flex card, a scroll box would otherwise grow to its table's width and push the page sideways. */
+  min-width: 0;
+  max-width: 100%;
+  /* Screen-reader-only labels in the table are placed against this box, so they're clipped with the table. */
+  position: relative;
+  padding-top: 0.75rem;
+}
+
+.backup-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem 1rem;
+  padding: 0.625rem 0;
+  border-top: 1px dashed var(--rule);
+  align-items: baseline;
+}
+
+.backup-confirm {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem 0 0.25rem;
+}
+
+.figure-note {
+  font-family: var(--font-figure);
+  overflow-wrap: anywhere;
+}
+
+.backup-count {
+  padding-top: 0.75rem;
+}
+
+@media (min-width: 60rem) {
+  .receipt-form {
+    grid-template-columns: minmax(0, 40rem) minmax(18rem, 24rem);
+    gap: 3rem;
+  }
+
+  .setup {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 38rem);
+    gap: 3rem;
+  }
+}
+
+/* The tape: cost per outcome, printed like the end of a register roll. */
+.cost-period {
+  max-width: 16rem;
+}
+
+.tape-range {
+  padding-bottom: 0.75rem;
+}
+
+.tape-groups {
+  padding-bottom: 0.25rem;
+}
+
+.tape-groups button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.tape {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tape th,
+.tape td {
+  padding: 0.625rem 0.5rem 0.625rem 0;
+  border-top: 1px dashed var(--rule);
+  text-align: right;
+  vertical-align: top;
+  font-weight: 400;
+}
+
+.tape th:first-child,
+.tape td:first-child {
+  text-align: left;
+}
+
+.tape thead th {
+  border-top: 0;
+  color: var(--muted);
+  font-family: var(--font-figure);
+  font-size: var(--text-sm);
+}
+
+.tape tbody th {
+  font-weight: 700;
+}
+
+.tape tfoot th,
+.tape tfoot td {
+  border-top: 2px solid var(--ink);
+  font-weight: 700;
+}
+
+.tape-group summary {
+  cursor: pointer;
+}
+
+.tape-items {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.375rem 0 0.125rem;
+  font-weight: 400;
+  font-size: var(--text-sm);
+}
+
+.tape-items li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: 11rem;
+}
+
+.tape-empty {
+  padding-top: 0.75rem;
+}
+
+.tape-notes {
+  padding-top: 1rem;
+}
+
+/* A deliberate choice between two things, with room for one to open up. */
+.choice-list {
+  display: grid;
+  gap: 0.5rem;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.choice-list legend {
+  font-weight: 700;
+  padding: 0 0 0.375rem;
+}
+
+.choice {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.5rem;
+  align-items: start;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.choice:has(input:checked) {
+  border: 2px solid var(--ink);
+  padding: calc(0.625rem - 1px) calc(0.75rem - 1px);
+}
+
+.choice input {
+  accent-color: var(--ink);
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: 0.15rem;
+}
+
+.choice-more {
+  padding-block: 0.25rem;
+}
+
+/* Every problem, in one place above the Save button, each one a link to its field. */
+.error-summary {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+}
+
+.error-summary ul {
+  display: grid;
+  gap: 0.375rem;
+}

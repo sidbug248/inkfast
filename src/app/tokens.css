@@ -1,0 +1,83 @@
+/* Till Roll. Ink on paper, on a desk. The only saturated colour in the product is the stamp.
+   Colours come from the EF Solutions palette (Canva: "Verified Color & Document Reference" and
+   "Complete Color Atlas", Oct 2026). Light is the verified core set; dark is the brand's blue-black,
+   which is what carbon paper actually is. Each token names its brand source. */
+
+:root {
+  color-scheme: light;
+  --desk: #dedbd3; /* Line */
+  --desk-deep: #c8c3b8; /* Strong Line */
+  --paper: #fbfaf7; /* Paper */
+  --paper-lit: #ffffff; /* White */
+  --ink: #111317; /* Ink */
+  --muted: #4f5c64; /* Board Muted. Darker than the reference's Muted so it still reads on the desk. */
+  --rule: #786048; /* Bronze */
+  --stamp: #355f9c; /* EF Blue. The most saturated colour on any screen. */
+  --stamp-halo: #6090cc; /* Clear azure reflection */
+  --watermark: #b08a4d; /* Gold. The one sparse premium detail: seen only when held to the light. */
+  --on-ink: #fbfaf7; /* Paper */
+  --shadow: rgb(12 36 60 / 0.28); /* Night Blue */
+  --glow: rgb(252 228 180 / 0.6); /* Illuminated ivory */
+  --tape: rgb(240 216 192); /* Terminal Ivory. Opaque, so the torn words under a fix never show through. */
+  --rail: #a87854; /* Copper */
+  --grain-opacity: 0.14;
+  --grain-blend: multiply;
+
+  --font-display: var(--font-bricolage), var(--font-sans), "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font-body: var(--font-sans), "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font-figure: var(--font-mono), ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* Type scale, a perfect fourth from 17px. The verdict sentence is the one thing allowed to be huge. */
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.3125rem;
+  --text-xl: 1.75rem;
+  --text-2xl: clamp(2.6rem, 1.6rem + 3.6vw, 4.6rem);
+
+  --tooth: 9px;
+}
+
+/* Carbon paper: a blue-black sheet on the brand's institutional dark, with the same grain and shadow. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --desk: #090a0d; /* Dark */
+    --desk-deep: #040407; /* Obsidian shadow */
+    --paper: #102333; /* Board Raised Ink */
+    --paper-lit: #304050; /* Architectural Slate */
+    --ink: #fbfaf7; /* Paper */
+    --muted: #b7c9d1; /* Retained Brand Kit pale steel */
+    --rule: #8798a5; /* Board Steel */
+    --stamp: #8fb8ff; /* Board Dark Accent */
+    --stamp-halo: #6c9cc0; /* Frosted azure */
+    --watermark: #c09c78; /* Sandstone */
+    --on-ink: #090a0d; /* Dark */
+    --shadow: rgb(0 0 0 / 0.6);
+    --glow: rgb(252 228 180 / 0.28); /* Illuminated ivory */
+    --tape: rgb(96 72 60); /* Walnut umber */
+    --rail: #786048; /* Bronze */
+    --grain-opacity: 0.1;
+    --grain-blend: soft-light;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --desk: #090a0d;
+  --desk-deep: #040407;
+  --paper: #102333;
+  --paper-lit: #304050;
+  --ink: #fbfaf7;
+  --muted: #b7c9d1;
+  --rule: #8798a5;
+  --stamp: #8fb8ff;
+  --stamp-halo: #6c9cc0;
+  --watermark: #c09c78;
+  --on-ink: #090a0d;
+  --shadow: rgb(0 0 0 / 0.6);
+  --glow: rgb(252 228 180 / 0.28);
+  --tape: rgb(96 72 60);
+  --rail: #786048;
+  --grain-opacity: 0.1;
+  --grain-blend: soft-light;
+}

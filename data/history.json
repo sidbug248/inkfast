@@ -1,0 +1,27 @@
+{
+  "about": "Made-up history for Larkmoor Provisions, so the sample's History screen shows what a desk's log looks like. The made and signed events come from the receipts themselves; these are the rest.",
+  "events": [
+    { "at": "2026-10-26T09:00:00-04:00", "actor": "Priya Raman", "type": "company_saved" },
+    { "at": "2026-10-26T09:04:00-04:00", "actor": "Priya Raman", "type": "person_saved", "detail": { "name": "Priya Raman", "can_sign": true } },
+    { "at": "2026-10-26T09:05:00-04:00", "actor": "Priya Raman", "type": "person_saved", "detail": { "name": "Grace Lindqvist", "can_sign": true } },
+    { "at": "2026-10-26T09:06:00-04:00", "actor": "Priya Raman", "type": "person_saved", "detail": { "name": "Tomás Herrera", "can_sign": false } },
+    { "at": "2026-10-26T09:07:00-04:00", "actor": "Priya Raman", "type": "person_saved", "detail": { "name": "Nadia Okafor", "can_sign": false } },
+    { "at": "2026-10-26T09:08:00-04:00", "actor": "Priya Raman", "type": "person_saved", "detail": { "name": "Ben Aldous", "can_sign": false } },
+    { "at": "2026-10-26T09:09:00-04:00", "actor": "Priya Raman", "type": "person_saved", "detail": { "name": "Dele Adeyemi", "can_sign": false } },
+    { "at": "2026-10-26T09:10:00-04:00", "actor": "Priya Raman", "type": "person_saved", "detail": { "name": "Mei Tanaka", "can_sign": false } },
+    { "at": "2026-10-26T09:15:00-04:00", "actor": "Priya Raman", "type": "policy_changed", "detail": { "from": "light", "to": "standard" } },
+    { "at": "2026-11-03T10:15:00-05:00", "actor": "Priya Raman", "type": "sharing_on", "detail": {} },
+    { "at": "2026-11-03T10:20:00-05:00", "actor": "Ben Aldous", "type": "evidence_attached", "receipt_id": "r-1033", "detail": { "check": "Prices and dates match the launch notes", "claimed": false, "kind": "link", "private": true } },
+    { "at": "2026-11-03T11:40:00-05:00", "actor": "Priya Raman", "type": "sharing_off", "detail": {} },
+    { "at": "2026-11-03T15:40:00-05:00", "actor": "Grace Lindqvist", "type": "evidence_attached", "receipt_id": "r-1035", "detail": { "check": "Totals tie back to the general ledger", "claimed": false, "kind": "link", "private": true } },
+    { "at": "2026-11-04T09:50:00-05:00", "actor": "Priya Raman", "type": "evidence_attached", "receipt_id": "r-1036", "detail": { "check": "Each term in the summary checked against its clause", "claimed": false, "kind": "link", "private": true } },
+    { "at": "2026-11-04T13:15:00-05:00", "actor": "Dele Adeyemi", "type": "evidence_attached", "receipt_id": "r-1034", "detail": { "check": "Quoted rates match each carrier's written quote", "claimed": false, "kind": "link", "private": true } },
+    { "at": "2026-11-04T14:20:00-05:00", "actor": "Grace Lindqvist", "type": "evidence_attached", "receipt_id": "r-1037", "detail": { "check": "Spot check of 20 prices against the catalogs", "claimed": false, "kind": "link", "private": false } },
+    { "at": "2026-11-04T15:30:00-05:00", "actor": "Grace Lindqvist", "type": "evidence_attached", "receipt_id": "r-1038", "detail": { "check": "Every price matches the approved price list", "claimed": false, "kind": "link", "private": true } },
+    { "at": "2026-11-04T16:05:00-05:00", "actor": "Priya Raman", "type": "evidence_attached", "receipt_id": "r-1038", "detail": { "check": "Delivery promises match the coverage map", "claimed": false, "kind": "link", "private": true } },
+    { "at": "2026-11-04T16:55:00-05:00", "actor": "Ben Aldous", "type": "evidence_attached", "receipt_id": "r-1032", "detail": { "check": "Order totals match the sales system", "claimed": false, "kind": "link", "private": true } },
+    { "at": "2026-11-05T14:10:00-05:00", "actor": "Ben Aldous", "type": "evidence_attached", "receipt_id": "r-1041", "detail": { "check": "Notice period matches account terms", "claimed": false, "kind": "link", "private": true } },
+    { "at": "2026-11-05T17:05:00-05:00", "actor": "Tomás Herrera", "type": "evidence_attached", "receipt_id": "r-1039", "detail": { "check": "Totals tie back to the sales ledger", "claimed": false, "kind": "link", "private": true } },
+    { "at": "2026-11-06T08:45:00-05:00", "actor": "Ben Aldous", "type": "edited", "receipt_id": "r-1041" }
+  ]
+}

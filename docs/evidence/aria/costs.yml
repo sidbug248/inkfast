@@ -1,0 +1,102 @@
+- link "Skip to main content":
+  - /url: "#main"
+- region "Sample desk":
+  - paragraph:
+    - strong: Sample desk.
+    - text: Larkmoor Provisions is a made-up company, and nothing here is real. Your own desk isn't touched by anything you do here.
+  - button "Back to your desk"
+- banner:
+  - link "Inkfast, this week":
+    - /url: /
+    - text: Inkfast
+  - navigation "Main":
+    - list:
+      - listitem:
+        - link "This week":
+          - /url: /
+      - listitem:
+        - link "Pilot rescue":
+          - /url: /rescue
+      - listitem:
+        - link "Cost per outcome":
+          - /url: /costs
+      - listitem:
+        - link "Policy":
+          - /url: /policy
+      - listitem:
+        - link "History":
+          - /url: /history
+      - listitem:
+        - link "Setup":
+          - /url: /setup
+  - button "Use dark theme"
+  - button "Keyboard shortcuts"
+- main:
+  - region "$32.61 for each thing it produced.":
+    - paragraph: What did AI work cost, and what did it buy?
+    - heading "$32.61 for each thing it produced." [level=1]
+    - paragraph: $260.88 bought 8 signed outcomes. One receipt, Competitor price research, was $238.40 of that, and the typical outcome cost $1.90.
+    - text: Over what time
+    - combobox "Over what time":
+      - option "This week" [selected]
+      - option "Last 30 days"
+      - option "All time"
+  - region "Cost per outcome":
+    - heading "Cost per outcome" [level=2]
+    - paragraph: Larkmoor Provisions. Nov 2 to Nov 5, 2026.
+    - group "Group the tape by":
+      - button "By outcome" [pressed]
+      - button "By team"
+      - button "By kind of work"
+      - button "By AI agent"
+      - button "By tool"
+    - table:
+      - rowgroup:
+        - row "Signed work Count Spent Each":
+          - columnheader "Signed work"
+          - columnheader "Count"
+          - columnheader "Spent"
+          - columnheader "Each"
+      - rowgroup:
+        - row "2 $241.60 $120.80":
+          - rowheader:
+            - group: Numbers
+          - cell "2"
+          - cell "$241.60"
+          - cell "$120.80":
+            - strong: $120.80
+        - row "4 $15.48 $3.87":
+          - rowheader:
+            - group: Deliverables
+          - cell "4"
+          - cell "$15.48"
+          - cell "$3.87":
+            - strong: $3.87
+        - row "2 $3.80 $1.90":
+          - rowheader:
+            - group: Decisions
+          - cell "2"
+          - cell "$3.80"
+          - cell "$1.90":
+            - strong: $1.90
+      - rowgroup:
+        - row "All signed outcomes 8 $260.88 $32.61":
+          - rowheader "All signed outcomes"
+          - cell "8"
+          - cell "$260.88"
+          - cell "$32.61"
+    - term: Still open
+    - definition: $26.75 across 4 receipts. It counts once someone signs it.
+    - term: No outcome yet
+    - definition: Nothing. Signed work with no outcome would be listed here, so spend with nothing to show can't hide.
+    - term: Cost unknown
+    - definition: Nothing. A missing cost shows here, and never counts as $0.
+    - term: AI agents
+    - definition: No AI agent filed work this week. Work an agent files over MCP or the drop folder shows here.
+    - term: People's time
+    - definition: 20 hours on signed work. Shown on its own, and never turned into dollars.
+- contentinfo:
+  - text: Sample data. Larkmoor Provisions is a made-up company.
+  - button "Reset the sample data"
+  - text: Inkfast is free and open source under the Apache 2.0 license.
+- alert

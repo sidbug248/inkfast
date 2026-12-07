@@ -1,0 +1,112 @@
+- link "Skip to main content":
+  - /url: "#main"
+- region "Sample desk":
+  - paragraph:
+    - strong: Sample desk.
+    - text: Larkmoor Provisions is a made-up company, and nothing here is real. Your own desk isn't touched by anything you do here.
+  - button "Back to your desk"
+- banner:
+  - link "Inkfast, this week":
+    - /url: /
+    - text: Inkfast
+  - navigation "Main":
+    - list:
+      - listitem:
+        - link "This week":
+          - /url: /
+      - listitem:
+        - link "Pilot rescue":
+          - /url: /rescue
+      - listitem:
+        - link "Cost per outcome":
+          - /url: /costs
+      - listitem:
+        - link "Policy":
+          - /url: /policy
+      - listitem:
+        - link "History":
+          - /url: /history
+      - listitem:
+        - link "Setup":
+          - /url: /setup
+  - button "Use dark theme"
+  - button "Keyboard shortcuts"
+- main:
+  - region "Your policy is Standard.":
+    - paragraph: How much checking does your work need?
+    - heading "Your policy is Standard." [level=1]
+    - paragraph: Policy sets every risk tier. No AI tool can change a tier, or lower its own.
+    - group "Choose a policy":
+      - text: Choose a policy
+      - radio "Light"
+      - text: Light For small teams starting out. Only high-risk work needs a named approver. Flags a stalled pilot after 14 days and spend over $500.
+      - radio "Standard Your policy now" [checked]
+      - text: Standard Your policy now A good default. Client work and financial forecasts always get a named approver. Flags a stalled pilot after 7 days and spend over $200.
+      - radio "Strict"
+      - text: Strict For regulated work. Nothing goes out on the maker's word alone. Flags a stalled pilot after 3 days and spend over $50.
+  - region "What Standard asks for":
+    - heading "What Standard asks for" [level=2]
+    - table "What each tier needs":
+      - caption: What each tier needs
+      - rowgroup:
+        - row "Tier Before work is done":
+          - columnheader "Tier"
+          - columnheader "Before work is done"
+      - rowgroup:
+        - row "Low The maker signs.":
+          - rowheader "Low"
+          - cell "The maker signs."
+        - row "Medium Someone other than the maker signs.":
+          - rowheader "Medium"
+          - cell "Someone other than the maker signs."
+        - row "High A named approver signs, and every source is checked first.":
+          - rowheader "High"
+          - cell "A named approver signs, and every source is checked first."
+    - table "Which work sits in which tier":
+      - caption: Which work sits in which tier
+      - rowgroup:
+        - row "Kind of work Tier":
+          - columnheader "Kind of work"
+          - columnheader "Tier"
+      - rowgroup:
+        - row "Internal briefings Low":
+          - rowheader "Internal briefings"
+          - cell "Low"
+        - row "Social media copy Low":
+          - rowheader "Social media copy"
+          - cell "Low"
+        - row "Customer newsletters Medium":
+          - rowheader "Customer newsletters"
+          - cell "Medium"
+        - row "Internal analysis Medium":
+          - rowheader "Internal analysis"
+          - cell "Medium"
+        - row "Market research Medium":
+          - rowheader "Market research"
+          - cell "Medium"
+        - row "Vendor and contract reviews Medium":
+          - rowheader "Vendor and contract reviews"
+          - cell "Medium"
+        - row "Financial forecasts High":
+          - rowheader "Financial forecasts"
+          - cell "High"
+        - row "Guidance for customers High":
+          - rowheader "Guidance for customers"
+          - cell "High"
+        - row "Client deliverables High":
+          - rowheader "Client deliverables"
+          - cell "High"
+        - row "Pricing changes High":
+          - rowheader "Pricing changes"
+          - cell "High"
+        - row "Go or no-go decisions High":
+          - rowheader "Go or no-go decisions"
+          - cell "High"
+        - row "Test Low":
+          - rowheader "Test"
+          - cell "Low"
+- contentinfo:
+  - text: Sample data. Larkmoor Provisions is a made-up company.
+  - button "Reset the sample data"
+  - text: Inkfast is free and open source under the Apache 2.0 license.
+- alert

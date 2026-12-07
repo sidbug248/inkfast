@@ -1,0 +1,121 @@
+{
+  "_note": "Hand-written plain versions for plain-language mode, aimed at about an eighth-grade reading level. This file is sample data for the app and is not part of the receipt format.",
+  "labels": {
+    "work": "What was made",
+    "made_with": "Tools used",
+    "sources": "Where it came from",
+    "risk_tier": "How careful to be",
+    "checks": "What we tested",
+    "approved_by": "Who said yes",
+    "cost": "What it cost",
+    "outcome": "What it led to",
+    "next": "What happens next",
+    "stamp": "Seal"
+  },
+  "receipts": {
+    "r-1039": {
+      "summary": "A guess at how much of our top 40 products people will buy over the holidays. We use it to decide how much to order.",
+      "tier": "Money plans need the most care.",
+      "checks": ["The totals match our sales records.", "We tried it on last year and it was close: only 4 percent off."],
+      "outcome": "We expect to sell 18,400 cases. That is 7 percent more than last year."
+    },
+    "r-1040": {
+      "summary": "Answers to the 25 questions stores ask most about allergens. The answers come from our product sheets.",
+      "tier": "Anything we tell customers needs the most care.",
+      "checks": ["Each answer was matched to its product sheet.", "A food safety review changed two answers so they match our labels."],
+      "outcome": "The list of 25 answers is ready to send to 60 stores."
+    },
+    "r-1041": {
+      "summary": "A letter that tells our big customers about new prices in January. It has a table of the new prices.",
+      "tier": "Price changes need the most care.",
+      "checks": ["The table has a wrong price. The 12 pack of olive oil says $84, but it should be $88.", "The notice we give customers is long enough."],
+      "next": "Fix the olive oil price. Then ask Grace to check it again."
+    },
+    "r-1042": {
+      "summary": "A report card for 14 of our suppliers. It rates price, on-time delivery and quality.",
+      "tier": "Supplier reviews need some care.",
+      "checks": ["The quality scores come from a list nobody has checked yet."],
+      "next": "Check the quality list. Then redo the three scores it changes."
+    },
+    "r-1038": {
+      "summary": "Our offer to supply 220 products to 18 Alder Street stores for two years.",
+      "tier": "Work for a client needs the most care.",
+      "checks": ["All prices match our price list.", "Our delivery promises match where we can deliver.", "The terms had a legal review."],
+      "outcome": "The offer is worth about $1.3 million a year. Their buying team has it now.",
+      "next": "Take Alder Street's buying team through the offer."
+    },
+    "r-1037": {
+      "summary": "An AI tool looked up prices at six other food suppliers. It cost more than we planned.",
+      "tier": "Market research needs some care.",
+      "checks": ["We spot checked 20 prices against the catalogs. They were right.", "No prices needed changing to dollars. Every catalog was in dollars."],
+      "outcome": "Our prices are 3 percent lower than most other suppliers near us.",
+      "next": "Set a $100 limit before the next run starts."
+    },
+    "r-1036": {
+      "summary": "A short two-page version of a long 38-page supply contract.",
+      "tier": "Contract reviews need some care.",
+      "checks": ["Each point in the short version was checked against the contract."],
+      "outcome": "We will renew for one year, not three, because of a new price rule.",
+      "next": "Send the supplier our one-year offer."
+    },
+    "r-1035": {
+      "summary": "Why shipping cost $41,000 more than planned last quarter.",
+      "tier": "Internal reports need some care.",
+      "checks": ["The totals match our main books."],
+      "outcome": "Two routes caused 70 percent of the extra cost.",
+      "next": "Get new prices for those two routes."
+    },
+    "r-1034": {
+      "summary": "We compared three cold trucking companies on price, where they go and how much food spoils.",
+      "tier": "Supplier reviews need some care.",
+      "checks": ["The rates match what each company wrote in its quote."],
+      "outcome": "We will move two routes to a new company and save about $1,800 a month.",
+      "next": "Sign the deal and start the two routes."
+    },
+    "r-1033": {
+      "summary": "Our monthly email to 2,400 customers about new holiday products.",
+      "tier": "Emails to customers need some care.",
+      "checks": ["The prices and dates match our launch notes."],
+      "outcome": "We sent it on November 4. So far, 41 percent of people have opened it.",
+      "next": "Report how many people clicked on the holiday products."
+    },
+    "r-1032": {
+      "summary": "One page about a buyer: recent orders, open problems and what they may ask.",
+      "tier": "Notes for our own team need less care.",
+      "checks": ["The order totals match our sales system."],
+      "outcome": "We used it in the meeting and fixed the buyer's late delivery problem.",
+      "next": "Send the meeting notes to the buyer."
+    },
+    "r-1031": {
+      "summary": "Twelve short social posts for the holiday gift box.",
+      "tier": "Social posts need less care.",
+      "checks": ["The prices were checked against the online shop, not the product sheet. Nadia said yes anyway, until January 29, while the sheet is reprinted."],
+      "outcome": "All twelve posts are set to go out on November 9.",
+      "next": "Share the posts, then report how many people saw them after a week."
+    },
+    "rb-201": {
+      "summary": "The first set of AI prompts for credit memos. They were based on old memos.",
+      "tier": "Nobody decided how careful to be.",
+      "checks": [],
+      "outcome": "We wrote 112 prompts. By September we still used 18."
+    },
+    "rb-202": {
+      "summary": "The first 90 credit memos drafted by AI. Two agents read them in August.",
+      "tier": "Nobody decided how careful to be. These memos change what people pay, so they need the most care.",
+      "checks": ["Agents compared the drafts with the final memos. 74 of 90 were close, with small edits."]
+    },
+    "rb-203": {
+      "summary": "A bigger batch of 124 draft memos. It used a rules file we can't find now.",
+      "tier": "Nobody decided how careful to be."
+    },
+    "rb-204": {
+      "summary": "Slides telling leaders about the pilot. They said what was done, not what it achieved.",
+      "tier": "Nobody decided how careful to be.",
+      "checks": []
+    },
+    "rb-205": {
+      "summary": "The last test batch, eight days after the sponsor left. Nothing has happened since.",
+      "tier": "Nobody decided how careful to be."
+    }
+  }
+}

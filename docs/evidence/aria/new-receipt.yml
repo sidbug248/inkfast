@@ -1,0 +1,164 @@
+- link "Skip to main content":
+  - /url: "#main"
+- region "Sample desk":
+  - paragraph:
+    - strong: Sample desk.
+    - text: Larkmoor Provisions is a made-up company, and nothing here is real. Your own desk isn't touched by anything you do here.
+  - button "Back to your desk"
+- banner:
+  - link "Inkfast, this week":
+    - /url: /
+    - text: Inkfast
+  - navigation "Main":
+    - list:
+      - listitem:
+        - link "This week":
+          - /url: /
+      - listitem:
+        - link "Pilot rescue":
+          - /url: /rescue
+      - listitem:
+        - link "Cost per outcome":
+          - /url: /costs
+      - listitem:
+        - link "Policy":
+          - /url: /policy
+      - listitem:
+        - link "History":
+          - /url: /history
+      - listitem:
+        - link "Setup":
+          - /url: /setup
+  - button "Use dark theme"
+  - button "Keyboard shortcuts"
+- main:
+  - article "What did AI make?":
+    - paragraph: Larkmoor Provisions
+    - heading "What did AI make?" [level=1]
+    - textbox "What did AI make?"
+    - term: Work
+    - definition:
+      - text: In a sentence or two
+      - textbox "In a sentence or two"
+      - text: Kind of work
+      - combobox "Kind of work":
+        - option "Pick one" [selected]
+        - option "Not sure yet"
+        - option "Internal briefings"
+        - option "Social media copy"
+        - option "Customer newsletters"
+        - option "Internal analysis"
+        - option "Market research"
+        - option "Vendor and contract reviews"
+        - option "Financial forecasts"
+        - option "Guidance for customers"
+        - option "Client deliverables"
+        - option "Pricing changes"
+        - option "Test"
+      - text: Made by
+      - combobox "Made by":
+        - option "Not recorded"
+        - option "Priya Raman" [selected]
+        - option "Grace Lindqvist"
+        - option "Tomás Herrera"
+        - option "Nadia Okafor"
+        - option "Ben Aldous"
+        - option "Dele Adeyemi"
+        - option "Mei Tanaka"
+      - text: Team
+      - textbox "Team"
+      - text: The work itself. Paste it here, or drop a file here.
+      - textbox "The work itself. Paste it here, or drop a file here.":
+        - /placeholder: Paste the output
+      - text: Choose a file instead
+      - button "Choose a file instead"
+      - status: The contents stay on your desk. A hash proves which contents were signed.
+      - text: Or a link to it
+      - textbox "Or a link to it":
+        - /placeholder: https://
+      - text: Who has it been sent to? Leave this empty if it hasn't gone out.
+      - textbox "Who has it been sent to? Leave this empty if it hasn't gone out."
+      - switch "Keep the work itself private" [checked]
+      - text: Keep the work itself private
+    - term: Made with
+    - definition:
+      - text: AI tool
+      - textbox "AI tool"
+      - text: Used for
+      - textbox "Used for"
+      - button "Add another tool"
+    - term: Sources
+    - definition:
+      - text: Source, or drop a file
+      - textbox "Source, or drop a file"
+      - text: Choose a file
+      - button "Choose a file for source without a name yet"
+      - switch "Checked"
+      - text: Checked
+      - switch "Private"
+      - text: Private
+      - button "Add another source"
+    - term: Risk tier
+    - definition: Pick the kind of work, and your Standard policy sets this.
+    - term: Checks
+    - definition:
+      - text: What was checked
+      - textbox "What was checked"
+      - text: Result
+      - combobox "Result":
+        - option "Not run yet" [selected]
+        - option "Passed"
+        - option "Failed"
+        - option "Not applicable"
+      - text: Checked by
+      - combobox "Checked by":
+        - option "Priya Raman" [selected]
+        - option "Grace Lindqvist"
+        - option "Tomás Herrera"
+        - option "Nadia Okafor"
+        - option "Ben Aldous"
+        - option "Dele Adeyemi"
+        - option "Mei Tanaka"
+      - paragraph: A check shows as a pass only once evidence is attached to it, on the saved receipt. Until then it shows as unknown.
+      - button "Add another check"
+    - term: Approved by
+    - definition: Not signed yet
+    - term: Cost
+    - definition:
+      - paragraph: Fill in what you know. Leave the rest blank.
+      - text: Total, in dollars
+      - textbox "Total, in dollars"
+      - text: People's hours
+      - textbox "People's hours"
+      - text: Tokens, if you track them
+      - textbox "Tokens, if you track them"
+      - text: Tool fees, if you track them
+      - textbox "Tool fees, if you track them"
+      - switch "These are rough numbers"
+      - text: These are rough numbers
+      - switch "Private"
+      - text: Private
+    - term: Outcome
+    - definition:
+      - text: What it produced
+      - combobox "What it produced":
+        - option "Not known yet" [selected]
+        - option "A number"
+        - option "A decision"
+        - option "A deliverable"
+      - text: In a sentence
+      - textbox "In a sentence"
+    - term: Next
+    - definition: Whoever signs sets this.
+    - term: Stamp
+    - definition: Not stamped yet.
+  - complementary "What happens when you save":
+    - heading "Pick the kind of work first" [level=2]
+    - paragraph: Your Standard policy decides how much checking this needs.
+    - button "Save this receipt"
+    - paragraph: Drop works with a mouse. "Choose a file" is the keyboard way to do the same thing.
+- contentinfo:
+  - text: Sample data. Larkmoor Provisions is a made-up company.
+  - button "Reset the sample data"
+  - text: Inkfast is free and open source under the Apache 2.0 license.
+- alert

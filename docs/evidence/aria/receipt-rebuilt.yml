@@ -1,0 +1,100 @@
+- link "Skip to main content":
+  - /url: "#main"
+- region "Sample desk":
+  - paragraph:
+    - strong: Sample desk.
+    - text: Larkmoor Provisions is a made-up company, and nothing here is real. Your own desk isn't touched by anything you do here.
+  - button "Back to your desk"
+- banner:
+  - link "Inkfast, this week":
+    - /url: /
+    - text: Inkfast
+  - navigation "Main":
+    - list:
+      - listitem:
+        - link "This week":
+          - /url: /
+      - listitem:
+        - link "Pilot rescue":
+          - /url: /rescue
+      - listitem:
+        - link "Cost per outcome":
+          - /url: /costs
+      - listitem:
+        - link "Policy":
+          - /url: /policy
+      - listitem:
+        - link "History":
+          - /url: /history
+      - listitem:
+        - link "Setup":
+          - /url: /setup
+  - button "Use dark theme"
+  - button "Keyboard shortcuts"
+- main:
+  - link "Back to the rescue report":
+    - /url: /rescue
+  - switch "Plain language"
+  - text: Plain language
+  - article "Second batch of 124 draft credit memos":
+    - paragraph: Larkmoor Provisions
+    - paragraph: Rebuilt copy
+    - heading "Second batch of 124 draft credit memos" [level=1]
+    - paragraph: Receipt RB-203. Rebuilt from records dated Aug 24, 2026.
+    - term: Work
+    - definition:
+      - text: A larger run that pulled credit rules from a policy document.
+      - paragraph: Customer Service.
+    - term: Made with
+    - definition:
+      - list:
+        - listitem:
+          - text: ChatGPT
+          - paragraph: Drafted memos
+    - term: Sources
+    - definition:
+      - paragraph: Missing Prompts point to a credit policy file nobody can find now.
+    - term: Risk tier
+    - definition:
+      - text: High
+      - paragraph: Guidance for customers are high risk. Worked out today by the Standard policy. No AI tool can change it.
+      - paragraph: Missing when it ran No tier was set.
+    - term: Checks
+    - definition:
+      - paragraph: Missing No record of any check on this batch.
+    - term: Approved by
+    - definition:
+      - paragraph: Missing No record of anyone signing this.
+    - term: Cost
+    - definition:
+      - text: $4,800
+      - paragraph: "$3,200 in tool fees, 30 hours of people's time. People's hours aren't in the dollars. Not recorded: tokens."
+    - term: Outcome
+    - definition:
+      - paragraph: Missing No record of how many drafts were used.
+    - term: Next
+    - definition:
+      - paragraph: Missing No next step was written down.
+    - term: Stamp
+    - definition: Not stamped yet.
+  - complementary "What to do with this receipt":
+    - status
+    - heading "Rebuilt, with gaps" [level=2]
+    - paragraph: Inkfast rebuilt this from what the pilot left behind. Anything it couldn't find is marked missing, not guessed.
+    - paragraph:
+      - link "See the four-week plan":
+        - /url: /rescue#plan-title
+  - region "What happened to this receipt":
+    - heading "What happened to this receipt" [level=2]
+    - list:
+      - listitem:
+        - time: Aug 24, 2026, 9:30 AM
+        - text: It was made during the pilot, before it came to this desk. Inkfast rebuilt the receipt from what the pilot left behind.
+    - paragraph:
+      - link "See everything that happened on the desk":
+        - /url: /history
+- contentinfo:
+  - text: Sample data. Larkmoor Provisions is a made-up company.
+  - button "Reset the sample data"
+  - text: Inkfast is free and open source under the Apache 2.0 license.
+- alert

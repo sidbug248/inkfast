@@ -1,0 +1,97 @@
+{
+  "active": "standard",
+  "kinds": [
+    { "id": "internal_briefing", "label": "Internal briefings" },
+    { "id": "social_copy", "label": "Social media copy" },
+    { "id": "customer_newsletter", "label": "Customer newsletters" },
+    { "id": "internal_analysis", "label": "Internal analysis" },
+    { "id": "market_research", "label": "Market research" },
+    { "id": "vendor_review", "label": "Vendor and contract reviews" },
+    { "id": "financial_forecast", "label": "Financial forecasts" },
+    { "id": "customer_guidance", "label": "Guidance for customers" },
+    { "id": "client_deliverable", "label": "Client deliverables" },
+    { "id": "pricing_change", "label": "Pricing changes" },
+    { "id": "go_no_go", "label": "Go or no-go decisions" },
+    { "id": "test", "label": "Test" }
+  ],
+  "presets": [
+    {
+      "id": "light",
+      "name": "Light",
+      "summary": "For small teams starting out. Only high-risk work needs a named approver.",
+      "stall_days": 14,
+      "spend_budget_usd": 500,
+      "tiers": {
+        "low": { "rule": "No signature needed. The work is recorded.", "signature": "none", "sources_checked": false },
+        "medium": { "rule": "Anyone on the team signs.", "signature": "anyone", "sources_checked": false },
+        "high": { "rule": "A named approver signs.", "signature": "named", "sources_checked": false }
+      },
+      "kinds": {
+        "internal_briefing": "low",
+        "social_copy": "low",
+        "customer_newsletter": "low",
+        "internal_analysis": "low",
+        "market_research": "low",
+        "vendor_review": "low",
+        "financial_forecast": "medium",
+        "customer_guidance": "medium",
+        "client_deliverable": "high",
+        "pricing_change": "high",
+        "go_no_go": "high",
+        "test": "low"
+      }
+    },
+    {
+      "id": "standard",
+      "name": "Standard",
+      "summary": "A good default. Client work and financial forecasts always get a named approver.",
+      "stall_days": 7,
+      "spend_budget_usd": 200,
+      "tiers": {
+        "low": { "rule": "The maker signs.", "signature": "maker", "sources_checked": false },
+        "medium": { "rule": "Someone other than the maker signs.", "signature": "other", "sources_checked": false },
+        "high": { "rule": "A named approver signs, and every source is checked first.", "signature": "named", "sources_checked": true }
+      },
+      "kinds": {
+        "internal_briefing": "low",
+        "social_copy": "low",
+        "customer_newsletter": "medium",
+        "internal_analysis": "medium",
+        "market_research": "medium",
+        "vendor_review": "medium",
+        "financial_forecast": "high",
+        "customer_guidance": "high",
+        "client_deliverable": "high",
+        "pricing_change": "high",
+        "go_no_go": "high",
+        "test": "low"
+      }
+    },
+    {
+      "id": "strict",
+      "name": "Strict",
+      "summary": "For regulated work. Nothing goes out on the maker's word alone.",
+      "stall_days": 3,
+      "spend_budget_usd": 50,
+      "tiers": {
+        "low": { "rule": "Someone other than the maker signs.", "signature": "other", "sources_checked": false },
+        "medium": { "rule": "A named approver signs, and every source is checked first.", "signature": "named", "sources_checked": true },
+        "high": { "rule": "A named approver signs, and every source is checked first.", "signature": "named", "sources_checked": true }
+      },
+      "kinds": {
+        "internal_briefing": "low",
+        "social_copy": "medium",
+        "customer_newsletter": "medium",
+        "internal_analysis": "medium",
+        "market_research": "medium",
+        "vendor_review": "high",
+        "financial_forecast": "high",
+        "customer_guidance": "high",
+        "client_deliverable": "high",
+        "pricing_change": "high",
+        "go_no_go": "high",
+        "test": "low"
+      }
+    }
+  ]
+}

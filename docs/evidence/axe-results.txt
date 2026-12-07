@@ -1,0 +1,477 @@
+home, light: 0 violations, 48 rules passed, 1 needing review
+  review: color-contrast on 68 node(s)
+  contrast: 74 nodes measured and passed, 0 failed, 23 not measurable
+    not measurable: li[data-ticket="r-1031"] > .ticket-sub: bgOverlap
+    not measurable: li[data-ticket="r-1031"] > .ticket-tier > .mark: bgOverlap
+    not measurable: li[data-ticket="r-1031"] > .mini-seal[viewBox="0 0 160 160"][data-testid="mini-seal"] > text: bgOverlap
+    not measurable: li[data-ticket="r-1033"] > .ticket-sub: bgOverlap
+    not measurable: li[data-ticket="r-1033"] > .ticket-tier > .mark: bgOverlap
+    not measurable: li[data-ticket="r-1033"] > .mini-seal[viewBox="0 0 160 160"][data-testid="mini-seal"] > text: bgOverlap
+    not measurable: li[data-ticket="r-1035"] > .ticket-sub: bgOverlap
+    not measurable: li[data-ticket="r-1035"] > .ticket-tier > .mark: bgOverlap
+    not measurable: li[data-ticket="r-1035"] > .mini-seal[viewBox="0 0 160 160"][data-testid="mini-seal"] > text: bgOverlap
+    not measurable: li[data-ticket="r-1036"] > .ticket-sub: bgOverlap
+    not measurable: li[data-ticket="r-1036"] > .ticket-tier > .mark: bgOverlap
+    not measurable: li[data-ticket="r-1036"] > .mini-seal[viewBox="0 0 160 160"][data-testid="mini-seal"] > text: bgOverlap
+    not measurable: li[data-ticket="r-1037"] > .ticket-sub: bgOverlap
+    not measurable: li[data-ticket="r-1037"] > .ticket-tier > .mark: bgOverlap
+    not measurable: li[data-ticket="r-1037"] > .line-alert > span: bgOverlap
+    not measurable: li[data-ticket="r-1037"] > .mini-seal[viewBox="0 0 160 160"][data-testid="mini-seal"] > text: bgOverlap
+    not measurable: li[data-ticket="r-1032"] > .ticket-sub: bgOverlap
+    not measurable: li[data-ticket="r-1032"] > .ticket-tier > .mark: bgOverlap
+    not measurable: li[data-ticket="r-1032"] > .mini-seal[viewBox="0 0 160 160"][data-testid="mini-seal"] > text: bgOverlap
+    not measurable: li[data-ticket="r-1038"] > .ticket-sub: bgOverlap
+    not measurable: li[data-ticket="r-1038"] > .ticket-tier > .mark: bgOverlap
+    not measurable: li[data-ticket="r-1038"] > .mini-seal[viewBox="0 0 160 160"][data-testid="mini-seal"] > text: bgOverlap
+    not measurable: li[data-ticket="r-1034"] > .mini-seal[viewBox="0 0 160 160"][data-testid="mini-seal"] > text: bgOverlap
+receipt-waiting, light: 0 violations, 47 rules passed, 1 needing review
+  review: color-contrast on 55 node(s)
+  contrast: 97 nodes measured and passed, 0 failed, 0 not measurable
+receipt-needs-fix, light: 0 violations, 46 rules passed, 1 needing review
+  review: color-contrast on 53 node(s)
+  contrast: 81 nodes measured and passed, 0 failed, 0 not measurable
+receipt-stamped, light: 0 violations, 47 rules passed, 1 needing review
+  review: color-contrast on 71 node(s)
+  contrast: 98 nodes measured and passed, 0 failed, 3 not measurable
+    not measurable: text[y="62"]: bgOverlap
+    not measurable: .seal__name: bgOverlap
+    not measurable: text[y="102"]: bgOverlap
+receipt-over-budget, light: 0 violations, 47 rules passed, 1 needing review
+  review: color-contrast on 55 node(s)
+  contrast: 83 nodes measured and passed, 0 failed, 3 not measurable
+    not measurable: text[y="62"]: bgOverlap
+    not measurable: .seal__name: bgOverlap
+    not measurable: text[y="102"]: bgOverlap
+receipt-rebuilt, light: 0 violations, 45 rules passed, 1 needing review
+  review: color-contrast on 40 node(s)
+  contrast: 61 nodes measured and passed, 0 failed, 0 not measurable
+rescue, light: 0 violations, 43 rules passed, 1 needing review
+  review: color-contrast on 83 node(s)
+  contrast: 105 nodes measured and passed, 0 failed, 0 not measurable
+policy, light: 0 violations, 48 rules passed, 1 needing review
+  review: color-contrast on 37 node(s)
+  contrast: 66 nodes measured and passed, 0 failed, 0 not measurable
+costs, light: 0 violations, 51 rules passed, 1 needing review
+  review: color-contrast on 37 node(s)
+  contrast: 57 nodes measured and passed, 0 failed, 0 not measurable
+history, light: 0 violations, 45 rules passed, 1 needing review
+  review: color-contrast on 101 node(s)
+  contrast: 129 nodes measured and passed, 0 failed, 0 not measurable
+setup, light: 0 violations, 49 rules passed, 1 needing review
+  review: color-contrast on 50 node(s)
+  contrast: 68 nodes measured and passed, 0 failed, 0 not measurable
+new-receipt, light: 0 violations, 46 rules passed, 1 needing review
+  review: color-contrast on 71 node(s)
+  contrast: 94 nodes measured and passed, 0 failed, 0 not measurable
+verify-signed, light: 0 violations, 46 rules passed, 1 needing review
+  review: color-contrast on 54 node(s)
+  contrast: 70 nodes measured and passed, 0 failed, 3 not measurable
+    not measurable: text[y="62"]: bgOverlap
+    not measurable: .seal__name: bgOverlap
+    not measurable: text[y="102"]: bgOverlap
+verify-unsigned, light: 0 violations, 44 rules passed, 1 needing review
+  review: color-contrast on 43 node(s)
+  contrast: 57 nodes measured and passed, 0 failed, 0 not measurable
+receipt just stamped, light: 0 violations, 47 rules passed, 1 needing review
+  review: color-contrast on 59 node(s)
+  contrast: 86 nodes measured and passed, 0 failed, 3 not measurable
+    not measurable: text[y="62"]: bgOverlap
+    not measurable: .seal__name: bgOverlap
+    not measurable: text[y="102"]: bgOverlap
+rescue, patches on, light: 0 violations, 43 rules passed, 1 needing review
+  review: color-contrast on 87 node(s)
+  contrast: 102 nodes measured and passed, 0 failed, 8 not measurable
+    not measurable: div[data-break="owner"] > dd > .hole-label: bgOverlap
+    not measurable: div[data-break="owner"] > dd > .patch: elmPartiallyObscuring
+    not measurable: div[data-break="sources"] > dd > .hole-label: bgOverlap
+    not measurable: div[data-break="sources"] > dd > .patch: elmPartiallyObscuring
+    not measurable: div[data-break="tier"] > dd > .hole-label: bgOverlap
+    not measurable: div[data-break="tier"] > dd > .patch: elmPartiallyObscuring
+    not measurable: div[data-break="outcome"] > dd > .hole-label: bgOverlap
+    not measurable: div[data-break="outcome"] > dd > .patch: elmPartiallyObscuring
+verify held to the light, light: 0 violations, 46 rules passed, 1 needing review
+  review: color-contrast on 55 node(s)
+  contrast: 18 nodes measured and passed, 0 failed, 55 not measurable
+    not measurable: .button--quiet: bgOverlap
+    not measurable: .receipt-meta:nth-child(1): bgOverlap
+    not measurable: #receipt-title: bgOverlap
+    not measurable: .receipt-meta:nth-child(3): bgOverlap
+    not measurable: .receipt-meta:nth-child(3) > .figure: bgOverlap
+    not measurable: div[data-field="work"] > dt: bgOverlap
+    not measurable: div[data-field="work"] > dd: bgOverlap
+    not measurable: .field-note:nth-child(1): bgOverlap
+    not measurable: .field-note:nth-child(2) > a: bgOverlap
+    not measurable: .field-note:nth-child(3): bgOverlap
+    not measurable: div[data-field="made_with"] > dt: bgOverlap
+    not measurable: .stack > li:nth-child(1) > .field-main: bgOverlap
+    not measurable: li:nth-child(1) > .field-note: bgOverlap
+    not measurable: li:nth-child(2) > .field-main: bgOverlap
+    not measurable: li:nth-child(2) > .field-note: bgOverlap
+    not measurable: div[data-field="sources"] > dt: bgOverlap
+    not measurable: li:nth-child(1) > span > a: bgOverlap
+    not measurable: div[data-field="sources"] > dd > .line-list > li:nth-child(1) > span > .block.field-note: bgOverlap
+    not measurable: li:nth-child(2) > span > a: bgOverlap
+    not measurable: div[data-field="sources"] > dd > .line-list > li:nth-child(2) > span > .block.field-note: bgOverlap
+    not measurable: li:nth-child(3) > span > a: bgOverlap
+    not measurable: div[data-field="sources"] > dd > .line-list > li:nth-child(3) > span > .block.field-note: bgOverlap
+    not measurable: div[data-field="sources"] > dd > .hidden-note > span: bgOverlap
+    not measurable: div[data-field="risk_tier"] > dt: bgOverlap
+    not measurable: .mark: bgOverlap
+    not measurable: div[data-field="risk_tier"] > dd > .field-note: bgOverlap
+    not measurable: div[data-field="checks"] > dt: bgOverlap
+    not measurable: li[data-outcome="pass"]:nth-child(1) > span: bgOverlap
+    not measurable: li[data-outcome="pass"]:nth-child(1) > span > .field-main[data-testid="check-outcome"]: bgOverlap
+    not measurable: li[data-outcome="pass"]:nth-child(1) > span > .block.field-note > span[data-testid="check-standing"]: bgOverlap
+    not measurable: li[data-outcome="pass"]:nth-child(1) > span > .block.field-note > .block > span[data-testid="check-evidence"]: bgOverlap
+    not measurable: li[data-outcome="pass"]:nth-child(2) > span: bgOverlap
+    not measurable: li[data-outcome="pass"]:nth-child(2) > span > .field-main[data-testid="check-outcome"]: bgOverlap
+    not measurable: li[data-outcome="pass"]:nth-child(2) > span > .block.field-note > span[data-testid="check-standing"]: bgOverlap
+    not measurable: li[data-outcome="pass"]:nth-child(2) > span > .block.field-note > .block > span[data-testid="check-evidence"]: bgOverlap
+    not measurable: li[data-outcome="unknown"] > span: bgOverlap
+    not measurable: li[data-outcome="unknown"] > span > .field-main[data-testid="check-outcome"]: bgOverlap
+    not measurable: span[data-testid="outcome-why"]: bgOverlap
+    not measurable: li[data-outcome="unknown"] > span > .block.field-note > span[data-testid="check-standing"]: bgOverlap
+    not measurable: div[data-field="approved_by"] > dt: bgOverlap
+    not measurable: div[data-field="approved_by"] > dd > .field-main: bgOverlap
+    not measurable: div[data-field="approved_by"] > dd > .field-note: bgOverlap
+    not measurable: div[data-field="cost"] > dt: bgOverlap
+    not measurable: div[data-field="cost"] > dd > .hidden-note > span: bgOverlap
+    not measurable: div[data-field="outcome"] > dt: bgOverlap
+    not measurable: div[data-field="outcome"] > dd > .hidden-note > span: bgOverlap
+    not measurable: div[data-field="next"] > dt: bgOverlap
+    not measurable: div[data-field="next"] > dd > .field-main: bgOverlap
+    not measurable: div[data-field="next"] > dd > .field-note: bgOverlap
+    not measurable: .stamp-row > dt: imgNode
+    not measurable: text[y="62"]: bgOverlap
+    not measurable: .seal__name: bgOverlap
+    not measurable: text[y="102"]: bgOverlap
+    not measurable: .stamp-row > dd > .field-note: imgNode
+    not measurable: .field-note > .figure: imgNode
+verify after stamping, light: 0 violations, 46 rules passed, 1 needing review
+  review: color-contrast on 49 node(s)
+  contrast: 65 nodes measured and passed, 0 failed, 3 not measurable
+    not measurable: text[y="62"]: bgOverlap
+    not measurable: .seal__name: bgOverlap
+    not measurable: text[y="102"]: bgOverlap
+approve form errors, light: 0 violations, 47 rules passed, 1 needing review
+  review: color-contrast on 55 node(s)
+  contrast: 98 nodes measured and passed, 0 failed, 0 not measurable
+plain language on, light: 0 violations, 46 rules passed, 1 needing review
+  review: color-contrast on 52 node(s)
+  contrast: 80 nodes measured and passed, 0 failed, 0 not measurable
+waiting on me, light: 0 violations, 48 rules passed, 1 needing review
+  review: color-contrast on 18 node(s)
+  contrast: 51 nodes measured and passed, 0 failed, 0 not measurable
+history waiting on, light: 0 violations, 45 rules passed, 1 needing review
+  review: color-contrast on 43 node(s)
+  contrast: 73 nodes measured and passed, 0 failed, 0 not measurable
+next step mark open, light: 0 violations, 48 rules passed, 1 needing review
+  review: color-contrast on 49 node(s)
+  contrast: 82 nodes measured and passed, 0 failed, 3 not measurable
+    not measurable: text[y="62"]: bgOverlap
+    not measurable: .seal__name: bgOverlap
+    not measurable: text[y="102"]: bgOverlap
+next step marked done, light: 0 violations, 47 rules passed, 1 needing review
+  review: color-contrast on 53 node(s)
+  contrast: 83 nodes measured and passed, 0 failed, 3 not measurable
+    not measurable: text[y="62"]: bgOverlap
+    not measurable: .seal__name: bgOverlap
+    not measurable: text[y="102"]: bgOverlap
+verify page, next step done, light: 0 violations, 46 rules passed, 1 needing review
+  review: color-contrast on 42 node(s)
+  contrast: 60 nodes measured and passed, 0 failed, 3 not measurable
+    not measurable: text[y="62"]: bgOverlap
+    not measurable: .seal__name: bgOverlap
+    not measurable: text[y="102"]: bgOverlap
+shortcut list open, light: 0 violations, 27 rules passed, 1 needing review
+  review: color-contrast on 2 node(s)
+  contrast: 20 nodes measured and passed, 0 failed, 2 not measurable
+    not measurable: .shortcut-body > label > span > .toggle-state[aria-hidden="true"]: bgOverlap
+    not measurable: div:nth-child(9) > dd: bgOverlap
+policy preview, light: 0 violations, 48 rules passed, 1 needing review
+  review: color-contrast on 37 node(s)
+  contrast: 68 nodes measured and passed, 0 failed, 0 not measurable
+policy result, light: 0 violations, 48 rules passed, 1 needing review
+  review: color-contrast on 37 node(s)
+  contrast: 69 nodes measured and passed, 0 failed, 0 not measurable
+not found, light: 0 violations, 27 rules passed, 1 needing review
+  review: color-contrast on 3 node(s)
+  contrast: 3 nodes measured and passed, 0 failed, 0 not measurable
+home, dark: 0 violations, 48 rules passed, 1 needing review
+  review: color-contrast on 68 node(s)
+  contrast: 74 nodes measured and passed, 0 failed, 23 not measurable
+    not measurable: li[data-ticket="r-1031"] > .ticket-sub: bgOverlap
+    not measurable: li[data-ticket="r-1031"] > .ticket-tier > .mark: bgOverlap
+    not measurable: li[data-ticket="r-1031"] > .mini-seal[viewBox="0 0 160 160"][data-testid="mini-seal"] > text: bgOverlap
+    not measurable: li[data-ticket="r-1033"] > .ticket-sub: bgOverlap
+    not measurable: li[data-ticket="r-1033"] > .ticket-tier > .mark: bgOverlap
+    not measurable: li[data-ticket="r-1033"] > .mini-seal[viewBox="0 0 160 160"][data-testid="mini-seal"] > text: bgOverlap
+    not measurable: li[data-ticket="r-1035"] > .ticket-sub: bgOverlap
+    not measurable: li[data-ticket="r-1035"] > .ticket-tier > .mark: bgOverlap
+    not measurable: li[data-ticket="r-1035"] > .mini-seal[viewBox="0 0 160 160"][data-testid="mini-seal"] > text: bgOverlap
+    not measurable: li[data-ticket="r-1036"] > .ticket-sub: bgOverlap
+    not measurable: li[data-ticket="r-1036"] > .ticket-tier > .mark: bgOverlap
+    not measurable: li[data-ticket="r-1036"] > .mini-seal[viewBox="0 0 160 160"][data-testid="mini-seal"] > text: bgOverlap
+    not measurable: li[data-ticket="r-1037"] > .ticket-sub: bgOverlap
+    not measurable: li[data-ticket="r-1037"] > .ticket-tier > .mark: bgOverlap
+    not measurable: li[data-ticket="r-1037"] > .line-alert > span: bgOverlap
+    not measurable: li[data-ticket="r-1037"] > .mini-seal[viewBox="0 0 160 160"][data-testid="mini-seal"] > text: bgOverlap
+    not measurable: li[data-ticket="r-1032"] > .ticket-sub: bgOverlap
+    not measurable: li[data-ticket="r-1032"] > .ticket-tier > .mark: bgOverlap
+    not measurable: li[data-ticket="r-1032"] > .mini-seal[viewBox="0 0 160 160"][data-testid="mini-seal"] > text: bgOverlap
+    not measurable: li[data-ticket="r-1038"] > .ticket-sub: bgOverlap
+    not measurable: li[data-ticket="r-1038"] > .ticket-tier > .mark: bgOverlap
+    not measurable: li[data-ticket="r-1038"] > .mini-seal[viewBox="0 0 160 160"][data-testid="mini-seal"] > text: bgOverlap
+    not measurable: li[data-ticket="r-1034"] > .mini-seal[viewBox="0 0 160 160"][data-testid="mini-seal"] > text: bgOverlap
+receipt-waiting, dark: 0 violations, 47 rules passed, 1 needing review
+  review: color-contrast on 55 node(s)
+  contrast: 97 nodes measured and passed, 0 failed, 0 not measurable
+receipt-needs-fix, dark: 0 violations, 46 rules passed, 1 needing review
+  review: color-contrast on 53 node(s)
+  contrast: 81 nodes measured and passed, 0 failed, 0 not measurable
+receipt-stamped, dark: 0 violations, 47 rules passed, 1 needing review
+  review: color-contrast on 71 node(s)
+  contrast: 98 nodes measured and passed, 0 failed, 3 not measurable
+    not measurable: text[y="62"]: bgOverlap
+    not measurable: .seal__name: bgOverlap
+    not measurable: text[y="102"]: bgOverlap
+receipt-over-budget, dark: 0 violations, 47 rules passed, 1 needing review
+  review: color-contrast on 55 node(s)
+  contrast: 83 nodes measured and passed, 0 failed, 3 not measurable
+    not measurable: text[y="62"]: bgOverlap
+    not measurable: .seal__name: bgOverlap
+    not measurable: text[y="102"]: bgOverlap
+receipt-rebuilt, dark: 0 violations, 45 rules passed, 1 needing review
+  review: color-contrast on 40 node(s)
+  contrast: 61 nodes measured and passed, 0 failed, 0 not measurable
+rescue, dark: 0 violations, 43 rules passed, 1 needing review
+  review: color-contrast on 83 node(s)
+  contrast: 105 nodes measured and passed, 0 failed, 0 not measurable
+policy, dark: 0 violations, 48 rules passed, 1 needing review
+  review: color-contrast on 37 node(s)
+  contrast: 66 nodes measured and passed, 0 failed, 0 not measurable
+costs, dark: 0 violations, 51 rules passed, 1 needing review
+  review: color-contrast on 37 node(s)
+  contrast: 57 nodes measured and passed, 0 failed, 0 not measurable
+history, dark: 0 violations, 45 rules passed, 1 needing review
+  review: color-contrast on 101 node(s)
+  contrast: 129 nodes measured and passed, 0 failed, 0 not measurable
+setup, dark: 0 violations, 49 rules passed, 1 needing review
+  review: color-contrast on 50 node(s)
+  contrast: 68 nodes measured and passed, 0 failed, 0 not measurable
+new-receipt, dark: 0 violations, 46 rules passed, 1 needing review
+  review: color-contrast on 69 node(s)
+  contrast: 94 nodes measured and passed, 0 failed, 0 not measurable
+verify-signed, dark: 0 violations, 46 rules passed, 1 needing review
+  review: color-contrast on 54 node(s)
+  contrast: 70 nodes measured and passed, 0 failed, 3 not measurable
+    not measurable: text[y="62"]: bgOverlap
+    not measurable: .seal__name: bgOverlap
+    not measurable: text[y="102"]: bgOverlap
+verify-unsigned, dark: 0 violations, 44 rules passed, 1 needing review
+  review: color-contrast on 43 node(s)
+  contrast: 57 nodes measured and passed, 0 failed, 0 not measurable
+receipt just stamped, dark: 0 violations, 47 rules passed, 1 needing review
+  review: color-contrast on 59 node(s)
+  contrast: 86 nodes measured and passed, 0 failed, 3 not measurable
+    not measurable: text[y="62"]: bgOverlap
+    not measurable: .seal__name: bgOverlap
+    not measurable: text[y="102"]: bgOverlap
+rescue, patches on, dark: 0 violations, 43 rules passed, 1 needing review
+  review: color-contrast on 87 node(s)
+  contrast: 102 nodes measured and passed, 0 failed, 8 not measurable
+    not measurable: div[data-break="owner"] > dd > .hole-label: bgOverlap
+    not measurable: div[data-break="owner"] > dd > .patch: elmPartiallyObscuring
+    not measurable: div[data-break="sources"] > dd > .hole-label: bgOverlap
+    not measurable: div[data-break="sources"] > dd > .patch: elmPartiallyObscuring
+    not measurable: div[data-break="tier"] > dd > .hole-label: bgOverlap
+    not measurable: div[data-break="tier"] > dd > .patch: elmPartiallyObscuring
+    not measurable: div[data-break="outcome"] > dd > .hole-label: bgOverlap
+    not measurable: div[data-break="outcome"] > dd > .patch: elmPartiallyObscuring
+verify held to the light, dark: 0 violations, 46 rules passed, 1 needing review
+  review: color-contrast on 55 node(s)
+  contrast: 18 nodes measured and passed, 0 failed, 55 not measurable
+    not measurable: .button--quiet: bgOverlap
+    not measurable: .receipt-meta:nth-child(1): bgOverlap
+    not measurable: #receipt-title: bgOverlap
+    not measurable: .receipt-meta:nth-child(3): bgOverlap
+    not measurable: .receipt-meta:nth-child(3) > .figure: bgOverlap
+    not measurable: div[data-field="work"] > dt: bgOverlap
+    not measurable: div[data-field="work"] > dd: bgOverlap
+    not measurable: .field-note:nth-child(1): bgOverlap
+    not measurable: .field-note:nth-child(2) > a: bgOverlap
+    not measurable: .field-note:nth-child(3): bgOverlap
+    not measurable: div[data-field="made_with"] > dt: bgOverlap
+    not measurable: .stack > li:nth-child(1) > .field-main: bgOverlap
+    not measurable: li:nth-child(1) > .field-note: bgOverlap
+    not measurable: li:nth-child(2) > .field-main: bgOverlap
+    not measurable: li:nth-child(2) > .field-note: bgOverlap
+    not measurable: div[data-field="sources"] > dt: bgOverlap
+    not measurable: li:nth-child(1) > span > a: bgOverlap
+    not measurable: div[data-field="sources"] > dd > .line-list > li:nth-child(1) > span > .block.field-note: bgOverlap
+    not measurable: li:nth-child(2) > span > a: bgOverlap
+    not measurable: div[data-field="sources"] > dd > .line-list > li:nth-child(2) > span > .block.field-note: bgOverlap
+    not measurable: li:nth-child(3) > span > a: bgOverlap
+    not measurable: div[data-field="sources"] > dd > .line-list > li:nth-child(3) > span > .block.field-note: bgOverlap
+    not measurable: div[data-field="sources"] > dd > .hidden-note > span: bgOverlap
+    not measurable: div[data-field="risk_tier"] > dt: bgOverlap
+    not measurable: .mark: bgOverlap
+    not measurable: div[data-field="risk_tier"] > dd > .field-note: bgOverlap
+    not measurable: div[data-field="checks"] > dt: bgOverlap
+    not measurable: li[data-outcome="pass"]:nth-child(1) > span: bgOverlap
+    not measurable: li[data-outcome="pass"]:nth-child(1) > span > .field-main[data-testid="check-outcome"]: bgOverlap
+    not measurable: li[data-outcome="pass"]:nth-child(1) > span > .block.field-note > span[data-testid="check-standing"]: bgOverlap
+    not measurable: li[data-outcome="pass"]:nth-child(1) > span > .block.field-note > .block > span[data-testid="check-evidence"]: bgOverlap
+    not measurable: li[data-outcome="pass"]:nth-child(2) > span: bgOverlap
+    not measurable: li[data-outcome="pass"]:nth-child(2) > span > .field-main[data-testid="check-outcome"]: bgOverlap
+    not measurable: li[data-outcome="pass"]:nth-child(2) > span > .block.field-note > span[data-testid="check-standing"]: bgOverlap
+    not measurable: li[data-outcome="pass"]:nth-child(2) > span > .block.field-note > .block > span[data-testid="check-evidence"]: bgOverlap
+    not measurable: li[data-outcome="unknown"] > span: bgOverlap
+    not measurable: li[data-outcome="unknown"] > span > .field-main[data-testid="check-outcome"]: bgOverlap
+    not measurable: span[data-testid="outcome-why"]: bgOverlap
+    not measurable: li[data-outcome="unknown"] > span > .block.field-note > span[data-testid="check-standing"]: bgOverlap
+    not measurable: div[data-field="approved_by"] > dt: bgOverlap
+    not measurable: div[data-field="approved_by"] > dd > .field-main: bgOverlap
+    not measurable: div[data-field="approved_by"] > dd > .field-note: bgOverlap
+    not measurable: div[data-field="cost"] > dt: bgOverlap
+    not measurable: div[data-field="cost"] > dd > .hidden-note > span: bgOverlap
+    not measurable: div[data-field="outcome"] > dt: bgOverlap
+    not measurable: div[data-field="outcome"] > dd > .hidden-note > span: bgOverlap
+    not measurable: div[data-field="next"] > dt: bgOverlap
+    not measurable: div[data-field="next"] > dd > .field-main: bgOverlap
+    not measurable: div[data-field="next"] > dd > .field-note: bgOverlap
+    not measurable: .stamp-row > dt: imgNode
+    not measurable: text[y="62"]: bgOverlap
+    not measurable: .seal__name: bgOverlap
+    not measurable: text[y="102"]: bgOverlap
+    not measurable: .stamp-row > dd > .field-note: imgNode
+    not measurable: .field-note > .figure: imgNode
+verify after stamping, dark: 0 violations, 46 rules passed, 1 needing review
+  review: color-contrast on 49 node(s)
+  contrast: 65 nodes measured and passed, 0 failed, 3 not measurable
+    not measurable: text[y="62"]: bgOverlap
+    not measurable: .seal__name: bgOverlap
+    not measurable: text[y="102"]: bgOverlap
+approve form errors, dark: 0 violations, 47 rules passed, 1 needing review
+  review: color-contrast on 55 node(s)
+  contrast: 98 nodes measured and passed, 0 failed, 0 not measurable
+plain language on, dark: 0 violations, 46 rules passed, 1 needing review
+  review: color-contrast on 52 node(s)
+  contrast: 80 nodes measured and passed, 0 failed, 0 not measurable
+waiting on me, dark: 0 violations, 48 rules passed, 1 needing review
+  review: color-contrast on 18 node(s)
+  contrast: 51 nodes measured and passed, 0 failed, 0 not measurable
+history waiting on, dark: 0 violations, 45 rules passed, 1 needing review
+  review: color-contrast on 43 node(s)
+  contrast: 73 nodes measured and passed, 0 failed, 0 not measurable
+next step mark open, dark: 0 violations, 48 rules passed, 1 needing review
+  review: color-contrast on 49 node(s)
+  contrast: 82 nodes measured and passed, 0 failed, 3 not measurable
+    not measurable: text[y="62"]: bgOverlap
+    not measurable: .seal__name: bgOverlap
+    not measurable: text[y="102"]: bgOverlap
+next step marked done, dark: 0 violations, 47 rules passed, 1 needing review
+  review: color-contrast on 53 node(s)
+  contrast: 83 nodes measured and passed, 0 failed, 3 not measurable
+    not measurable: text[y="62"]: bgOverlap
+    not measurable: .seal__name: bgOverlap
+    not measurable: text[y="102"]: bgOverlap
+verify page, next step done, dark: 0 violations, 46 rules passed, 1 needing review
+  review: color-contrast on 42 node(s)
+  contrast: 60 nodes measured and passed, 0 failed, 3 not measurable
+    not measurable: text[y="62"]: bgOverlap
+    not measurable: .seal__name: bgOverlap
+    not measurable: text[y="102"]: bgOverlap
+shortcut list open, dark: 0 violations, 27 rules passed, 1 needing review
+  review: color-contrast on 2 node(s)
+  contrast: 20 nodes measured and passed, 0 failed, 2 not measurable
+    not measurable: .shortcut-body > label > span > .toggle-state[aria-hidden="true"]: bgOverlap
+    not measurable: div:nth-child(9) > dd: bgOverlap
+policy preview, dark: 0 violations, 48 rules passed, 1 needing review
+  review: color-contrast on 37 node(s)
+  contrast: 68 nodes measured and passed, 0 failed, 0 not measurable
+policy result, dark: 0 violations, 48 rules passed, 1 needing review
+  review: color-contrast on 37 node(s)
+  contrast: 69 nodes measured and passed, 0 failed, 0 not measurable
+not found, dark: 0 violations, 27 rules passed, 1 needing review
+  review: color-contrast on 3 node(s)
+  contrast: 3 nodes measured and passed, 0 failed, 0 not measurable
+home, 320px: 0 violations, 48 rules passed, 1 needing review
+  review: color-contrast on 68 node(s)
+  contrast: 74 nodes measured and passed, 0 failed, 23 not measurable
+    not measurable: li[data-ticket="r-1031"] > .ticket-sub: bgOverlap
+    not measurable: li[data-ticket="r-1031"] > .ticket-tier > .mark: bgOverlap
+    not measurable: li[data-ticket="r-1031"] > .mini-seal[viewBox="0 0 160 160"][data-testid="mini-seal"] > text: bgOverlap
+    not measurable: li[data-ticket="r-1033"] > .ticket-sub: bgOverlap
+    not measurable: li[data-ticket="r-1033"] > .ticket-tier > .mark: bgOverlap
+    not measurable: li[data-ticket="r-1033"] > .mini-seal[viewBox="0 0 160 160"][data-testid="mini-seal"] > text: bgOverlap
+    not measurable: li[data-ticket="r-1035"] > .ticket-sub: bgOverlap
+    not measurable: li[data-ticket="r-1035"] > .ticket-tier > .mark: bgOverlap
+    not measurable: li[data-ticket="r-1035"] > .mini-seal[viewBox="0 0 160 160"][data-testid="mini-seal"] > text: bgOverlap
+    not measurable: li[data-ticket="r-1036"] > .ticket-sub: bgOverlap
+    not measurable: li[data-ticket="r-1036"] > .ticket-tier > .mark: bgOverlap
+    not measurable: li[data-ticket="r-1036"] > .mini-seal[viewBox="0 0 160 160"][data-testid="mini-seal"] > text: bgOverlap
+    not measurable: li[data-ticket="r-1037"] > .ticket-sub: bgOverlap
+    not measurable: li[data-ticket="r-1037"] > .ticket-tier > .mark: bgOverlap
+    not measurable: li[data-ticket="r-1037"] > .line-alert > span: bgOverlap
+    not measurable: li[data-ticket="r-1037"] > .mini-seal[viewBox="0 0 160 160"][data-testid="mini-seal"] > text: bgOverlap
+    not measurable: li[data-ticket="r-1032"] > .ticket-sub: bgOverlap
+    not measurable: li[data-ticket="r-1032"] > .ticket-tier > .mark: bgOverlap
+    not measurable: li[data-ticket="r-1032"] > .mini-seal[viewBox="0 0 160 160"][data-testid="mini-seal"] > text: bgOverlap
+    not measurable: li[data-ticket="r-1038"] > .ticket-sub: bgOverlap
+    not measurable: li[data-ticket="r-1038"] > .ticket-tier > .mark: bgOverlap
+    not measurable: li[data-ticket="r-1038"] > .mini-seal[viewBox="0 0 160 160"][data-testid="mini-seal"] > text: bgOverlap
+    not measurable: li[data-ticket="r-1034"] > .mini-seal[viewBox="0 0 160 160"][data-testid="mini-seal"] > text: bgOverlap
+receipt-waiting, 320px: 0 violations, 47 rules passed, 1 needing review
+  review: color-contrast on 55 node(s)
+  contrast: 97 nodes measured and passed, 0 failed, 0 not measurable
+receipt-needs-fix, 320px: 0 violations, 46 rules passed, 1 needing review
+  review: color-contrast on 53 node(s)
+  contrast: 81 nodes measured and passed, 0 failed, 0 not measurable
+receipt-stamped, 320px: 0 violations, 47 rules passed, 1 needing review
+  review: color-contrast on 71 node(s)
+  contrast: 98 nodes measured and passed, 0 failed, 3 not measurable
+    not measurable: text[y="62"]: bgOverlap
+    not measurable: .seal__name: bgOverlap
+    not measurable: text[y="102"]: bgOverlap
+receipt-over-budget, 320px: 0 violations, 47 rules passed, 1 needing review
+  review: color-contrast on 55 node(s)
+  contrast: 83 nodes measured and passed, 0 failed, 3 not measurable
+    not measurable: text[y="62"]: bgOverlap
+    not measurable: .seal__name: bgOverlap
+    not measurable: text[y="102"]: bgOverlap
+receipt-rebuilt, 320px: 0 violations, 45 rules passed, 1 needing review
+  review: color-contrast on 40 node(s)
+  contrast: 61 nodes measured and passed, 0 failed, 0 not measurable
+rescue, 320px: 0 violations, 43 rules passed, 1 needing review
+  review: color-contrast on 83 node(s)
+  contrast: 105 nodes measured and passed, 0 failed, 0 not measurable
+policy, 320px: 0 violations, 48 rules passed, 1 needing review
+  review: color-contrast on 37 node(s)
+  contrast: 66 nodes measured and passed, 0 failed, 0 not measurable
+costs, 320px: 0 violations, 52 rules passed, 1 needing review
+  review: color-contrast on 37 node(s)
+  contrast: 52 nodes measured and passed, 0 failed, 5 not measurable
+    not measurable: th[scope="col"]:nth-child(4): elmPartiallyObscured
+    not measurable: tr[data-group="Numbers"] > td:nth-child(4) > strong: elmPartiallyObscured
+    not measurable: tr[data-group="Deliverables"] > td:nth-child(4) > strong: elmPartiallyObscured
+    not measurable: tr[data-group="Decisions"] > td:nth-child(4) > strong: elmPartiallyObscured
+    not measurable: tfoot > tr > td:nth-child(4): elmPartiallyObscured
+history, 320px: 0 violations, 45 rules passed, 1 needing review
+  review: color-contrast on 101 node(s)
+  contrast: 129 nodes measured and passed, 0 failed, 0 not measurable
+setup, 320px: 0 violations, 49 rules passed, 1 needing review
+  review: color-contrast on 50 node(s)
+  contrast: 68 nodes measured and passed, 0 failed, 0 not measurable
+new-receipt, 320px: 0 violations, 46 rules passed, 1 needing review
+  review: color-contrast on 69 node(s)
+  contrast: 94 nodes measured and passed, 0 failed, 0 not measurable
+verify-signed, 320px: 0 violations, 45 rules passed, 1 needing review
+  review: color-contrast on 54 node(s)
+  contrast: 70 nodes measured and passed, 0 failed, 3 not measurable
+    not measurable: text[y="62"]: bgOverlap
+    not measurable: .seal__name: bgOverlap
+    not measurable: text[y="102"]: bgOverlap
+verify-unsigned, 320px: 0 violations, 44 rules passed, 1 needing review
+  review: color-contrast on 43 node(s)
+  contrast: 57 nodes measured and passed, 0 failed, 0 not measurable

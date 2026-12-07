@@ -1,0 +1,136 @@
+- link "Skip to main content":
+  - /url: "#main"
+- region "Sample desk":
+  - paragraph:
+    - strong: Sample desk.
+    - text: Larkmoor Provisions is a made-up company, and nothing here is real. Your own desk isn't touched by anything you do here.
+  - button "Back to your desk"
+- banner:
+  - link "Inkfast, this week":
+    - /url: /
+    - text: Inkfast
+  - navigation "Main":
+    - list:
+      - listitem:
+        - link "This week":
+          - /url: /
+      - listitem:
+        - link "Pilot rescue":
+          - /url: /rescue
+      - listitem:
+        - link "Cost per outcome":
+          - /url: /costs
+      - listitem:
+        - link "Policy":
+          - /url: /policy
+      - listitem:
+        - link "History":
+          - /url: /history
+      - listitem:
+        - link "Setup":
+          - /url: /setup
+  - button "Use dark theme"
+  - button "Keyboard shortcuts"
+- main:
+  - link "Back to this week":
+    - /url: /
+  - switch "Plain language"
+  - text: Plain language
+  - article "Price-increase letter to wholesale accounts":
+    - paragraph: Larkmoor Provisions
+    - heading "Price-increase letter to wholesale accounts" [level=1]
+    - paragraph: Receipt R-1041. Opened Nov 5, 2026.
+    - term: Work
+    - definition:
+      - text: A letter telling wholesale accounts about January price changes, with a table of new prices.
+      - paragraph: Sales. Made by Ben Aldous.
+      - paragraph:
+        - link "Open the work itself":
+          - /url: https://larkmoor.example/sales/price-letter-draft
+    - term: Made with
+    - definition:
+      - list:
+        - listitem:
+          - text: ChatGPT
+          - paragraph: Drafted the letter and the price table
+    - term: Sources
+    - definition:
+      - list:
+        - listitem:
+          - link "January 2027 price list":
+            - /url: https://larkmoor.example/sales/price-list-2027
+          - text: Checked by Ben Aldous.
+        - listitem:
+          - link "Wholesale account terms":
+            - /url: https://larkmoor.example/sales/account-terms
+          - text: "Checked by Ben Aldous. Private: hidden on verify links."
+    - term: Risk tier
+    - definition:
+      - text: High
+      - paragraph: Pricing changes are high risk. Set by the Standard policy. No AI tool can change it.
+    - term: Checks
+    - definition:
+      - list:
+        - listitem:
+          - text: "Fail: Price table matches the January price list Olive oil, 12 pack, shows $84.00. The price list says $88.00. Checked by Grace Lindqvist."
+          - button "Attach evidence"
+          - status
+        - listitem:
+          - text: "Pass: Notice period matches account terms Checked by Ben Aldous. Evidence is attached. Evidence:"
+          - link "Account terms, notice periods":
+            - /url: https://larkmoor.example/checks/account-terms
+          - text: ". Attached by Ben Aldous, Nov 5, 2026. Private: the verify link only says it's attached."
+          - 'button "Make it public: evidence on Notice period matches account terms, as Ben Aldous, who attached it"': Make it public
+          - text: Only Ben Aldous, who attached it, decides this.
+          - status
+          - button "Attach evidence"
+          - status
+    - term: Approved by
+    - definition: Not signed yet
+    - term: Cost
+    - definition:
+      - text: $1.75
+      - paragraph: "12,000 tokens, 2 hours of people's time. People's hours aren't in the dollars. Not recorded: tool fees."
+    - term: Outcome
+    - definition: Not known yet.
+    - term: Next
+    - definition:
+      - text: Correct the olive oil price and ask Grace Lindqvist to run the check again
+      - paragraph: Ben Aldous owns this. Due Nov 9, 2026.
+    - term: Stamp
+    - definition: Not stamped yet.
+  - complementary "What to do with this receipt":
+    - status
+    - heading "This can't be stamped yet" [level=2]
+    - list:
+      - listitem: Olive oil, 12 pack, shows $84.00. The price list says $88.00.
+    - paragraph: "If this check stays as it is, someone who can sign this can still approve it, with the check approved as an exception: a reason and a last day, sealed with the signature."
+    - paragraph:
+      - button "Sign it with an exception"
+    - paragraph: What happens next
+    - paragraph: Correct the olive oil price and ask Grace Lindqvist to run the check again
+    - paragraph: Ben Aldous owns this. Due Nov 9, 2026.
+    - paragraph: Nothing has left the building.
+    - link "Change this receipt":
+      - /url: /receipts/r-1041/edit
+    - button "Withdraw it"
+  - region "What happened to this receipt":
+    - heading "What happened to this receipt" [level=2]
+    - list:
+      - listitem:
+        - time: Nov 5, 2026, 11:30 AM
+        - text: Ben Aldous made it.
+      - listitem:
+        - time: Nov 5, 2026, 2:10 PM
+        - text: Ben Aldous attached evidence to the check “Notice period matches account terms” on it.
+      - listitem:
+        - time: Nov 6, 2026, 8:45 AM
+        - text: Ben Aldous changed it.
+    - paragraph:
+      - link "See everything that happened on the desk":
+        - /url: /history
+- contentinfo:
+  - text: Sample data. Larkmoor Provisions is a made-up company.
+  - button "Reset the sample data"
+  - text: Inkfast is free and open source under the Apache 2.0 license.
+- alert

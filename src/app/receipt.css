@@ -1,0 +1,713 @@
+/* The paper. Thermal white with a faint grain, torn at both ends, lying flat on the desk with a shadow. */
+.paper {
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 1.75rem 1.5rem 2rem;
+  margin-block: var(--tooth);
+  max-width: 40rem;
+  filter: drop-shadow(0 10px 14px var(--shadow)) drop-shadow(0 1px 1px rgb(0 0 0 / 0.12));
+  container-type: inline-size;
+}
+
+/* The torn ends. One pseudo-element reaches above and below the paper; a mask leaves only irregular teeth. */
+.paper::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--tooth) * -1);
+  bottom: calc(var(--tooth) * -1);
+  background: var(--paper);
+  pointer-events: none;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='9'%3E%3Cpath d='M0 9L3 4L7 8L12 1L17 7L22 3L28 9L33 2L37 6L43 0L48 8L53 3L58 7L64 2L69 9L74 4L80 1L85 7L90 3L95 8L101 2L106 6L111 0L116 8L121 4L127 9L132 2L137 7L142 3L148 8L153 1L158 6L163 2L169 9L174 5L180 9Z'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='9'%3E%3Cpath d='M0 0L3 5L7 1L12 8L17 2L22 6L28 0L33 7L37 3L43 9L48 1L53 6L58 2L64 7L69 0L74 5L80 8L85 2L90 6L95 1L101 7L106 3L111 9L116 1L121 5L127 0L132 7L137 2L142 6L148 1L153 8L158 3L163 7L169 0L174 4L180 0Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='9'%3E%3Cpath d='M0 9L3 4L7 8L12 1L17 7L22 3L28 9L33 2L37 6L43 0L48 8L53 3L58 7L64 2L69 9L74 4L80 1L85 7L90 3L95 8L101 2L106 6L111 0L116 8L121 4L127 9L132 2L137 7L142 3L148 8L153 1L158 6L163 2L169 9L174 5L180 9Z'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='9'%3E%3Cpath d='M0 0L3 5L7 1L12 8L17 2L22 6L28 0L33 7L37 3L43 9L48 1L53 6L58 2L64 7L69 0L74 5L80 8L85 2L90 6L95 1L101 7L106 3L111 9L116 1L121 5L127 0L132 7L137 2L142 6L148 1L153 8L158 3L163 7L169 0L174 4L180 0Z'/%3E%3C/svg%3E");
+  -webkit-mask-repeat: repeat-x, repeat-x;
+  mask-repeat: repeat-x, repeat-x;
+  -webkit-mask-position: 0 0, 0 100%;
+  mask-position: 0 0, 0 100%;
+  -webkit-mask-size: 180px var(--tooth), 180px var(--tooth);
+  mask-size: 180px var(--tooth), 180px var(--tooth);
+}
+
+/* The grain. Thermal paper is never perfectly flat white, so the ink sits in it rather than on it. */
+.paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.4 0 0 0 0 0.3 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23g)'/%3E%3C/svg%3E");
+  opacity: var(--grain-opacity);
+  mix-blend-mode: var(--grain-blend);
+}
+
+.perforation {
+  border: 0;
+  border-top: 1px dashed var(--rule);
+  margin: 0;
+}
+
+/* The ten fields */
+.receipt-head {
+  display: grid;
+  gap: 0.25rem;
+  padding-bottom: 1rem;
+}
+
+.receipt-head h1,
+.receipt-head h2 {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+
+.receipt-meta {
+  color: var(--muted);
+  font-family: var(--font-figure);
+  font-size: var(--text-sm);
+  letter-spacing: 0.02em;
+}
+
+.fields > div {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.875rem 0;
+  border-top: 1px dashed var(--rule);
+}
+
+/* Register labels: the mono voice, small and spaced. The values stay in the reading face. */
+.fields dt {
+  color: var(--muted);
+  font-family: var(--font-figure);
+  font-size: var(--text-sm);
+  letter-spacing: 0.03em;
+  padding-top: 0.15rem;
+}
+
+.fields dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  max-width: 62ch;
+}
+
+.field-main {
+  font-weight: 700;
+}
+
+.field-note {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+/* Cost prints like a total. */
+[data-field="cost"] > dd > .field-main.figure {
+  display: block;
+  font-size: var(--text-xl);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.line-list {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.line-list li {
+  display: grid;
+  grid-template-columns: 1.125rem minmax(0, 1fr);
+  gap: 0.375rem;
+}
+
+.gap-note {
+  display: grid;
+  grid-template-columns: 1.125rem minmax(0, 1fr);
+  gap: 0.375rem;
+  font-weight: 700;
+}
+
+.gap-note span span {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.hidden-note {
+  display: grid;
+  grid-template-columns: 1.125rem minmax(0, 1fr);
+  gap: 0.375rem;
+}
+
+/* Marks: a word and a shape, always together */
+.mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  white-space: nowrap;
+}
+
+.mark svg,
+.line-list svg,
+.gap-note svg,
+.hidden-note svg {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: 0.1875rem;
+}
+
+.mark svg {
+  margin-top: 0;
+}
+
+.mark--strong {
+  font-weight: 700;
+}
+
+.mark--stamped svg {
+  color: var(--stamp);
+}
+
+/* The stamp */
+.stamp-row {
+  position: relative;
+}
+
+.seal-wrap {
+  position: relative;
+  display: block;
+  width: 11.5rem;
+  height: 11.5rem;
+  margin: 0.25rem 0 0.5rem;
+}
+
+.seal {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  color: var(--stamp);
+  transform: rotate(-8deg);
+}
+
+/* Where the stamp will land. Holds the space so nothing moves when it hits. */
+.seal-slot {
+  display: block;
+  width: 10.5rem;
+  height: 10.5rem;
+  margin-block: 0.25rem 0.5rem;
+  border: 2px dashed var(--rule);
+  border-radius: 50%;
+}
+
+.seal text {
+  fill: currentColor;
+  font-family: var(--font-body);
+}
+
+.seal__name {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.seal__small {
+  font-size: 11.5px;
+}
+
+.seal__hub {
+  fill: var(--paper);
+}
+
+/* Ink spreads a little after it lands: the halo is the same seal, dilated, blurred, and faint. */
+.seal__halo {
+  color: var(--stamp-halo);
+  opacity: 0.5;
+}
+
+.seal--landing .seal__halo {
+  animation: halo-in 420ms ease-out 300ms both;
+}
+
+@keyframes halo-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.5;
+  }
+}
+
+/* Heavy. The stamp's shadow arrives before the stamp does, the seal hits at 300ms and squashes,
+   the paper dents under it, the desk takes the knock, and the ink keeps spreading after contact.
+   Borrowed from a big key on an old adding machine. Nothing waits for it: focus has already moved. */
+.seal--landing {
+  animation: seal-press 560ms cubic-bezier(0.32, 0, 0.18, 1) both;
+}
+
+@keyframes seal-press {
+  0% {
+    opacity: 0;
+    transform: rotate(-1deg) scale(2.6) translateY(-6%);
+  }
+  35% {
+    opacity: 1;
+  }
+  54% {
+    transform: rotate(-8deg) scale(0.93);
+  }
+  72% {
+    transform: rotate(-8.6deg) scale(1.035);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-8deg) scale(1);
+  }
+}
+
+.stamp-shadow {
+  position: absolute;
+  left: 10%;
+  top: 12%;
+  width: 80%;
+  height: 76%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.45), transparent);
+  opacity: 0;
+  pointer-events: none;
+  animation: shadow-fall 560ms cubic-bezier(0.32, 0, 0.18, 1) both;
+}
+
+@keyframes shadow-fall {
+  0% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+  45% {
+    opacity: 0.4;
+  }
+  56% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.paper--hit {
+  animation: paper-hit 380ms 300ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+@keyframes paper-hit {
+  0% {
+    transform: none;
+  }
+  22% {
+    transform: translateY(7px) scale(0.995);
+  }
+  60% {
+    transform: translateY(-1px);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+.desk--knock {
+  animation: desk-knock 300ms 310ms ease-out both;
+}
+
+@keyframes desk-knock {
+  0% {
+    transform: none;
+  }
+  30% {
+    transform: translateY(1.5px);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-print="pending"] .paper--receipt,
+  .paper--printing,
+  html[data-print="pending"] .paper--receipt .printhead,
+  .paper--printing .printhead,
+  html[data-print="pending"] .paper--receipt .receipt-head,
+  html[data-print="pending"] .paper--receipt .fields > div,
+  .paper--printing .receipt-head,
+  .paper--printing .fields > div {
+    animation: none;
+  }
+  .seal--landing {
+    animation: seal-fade 120ms linear both;
+  }
+  .seal--landing .seal__halo,
+  .stamp-shadow,
+  .paper--hit,
+  .desk--knock {
+    animation: none;
+  }
+  @keyframes seal-fade {
+    from {
+      opacity: 0;
+      transform: rotate(-8deg);
+    }
+    to {
+      opacity: 1;
+      transform: rotate(-8deg);
+    }
+  }
+}
+
+/* The print. The paper feeds down from the top and the fields print in order, one line every 78ms.
+   The head script sets data-print before first paint; a client-side navigation sets paper--printing. */
+.printhead {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: var(--ink);
+  opacity: 0;
+  filter: blur(1px);
+  pointer-events: none;
+}
+
+html[data-print="pending"] .paper--receipt,
+.paper--printing {
+  animation: feed 1150ms cubic-bezier(0.25, 0.6, 0.2, 1) both;
+}
+
+html[data-print="pending"] .paper--receipt .printhead,
+.paper--printing .printhead {
+  animation: printhead 1150ms cubic-bezier(0.25, 0.6, 0.2, 1) both;
+}
+
+html[data-print="pending"] .paper--receipt .receipt-head,
+html[data-print="pending"] .paper--receipt .fields > div,
+.paper--printing .receipt-head,
+.paper--printing .fields > div {
+  animation: print-line 160ms ease-out both;
+  animation-delay: calc(60ms + var(--line, 0) * 78ms);
+}
+
+.fields > div:nth-child(1) { --line: 1; }
+.fields > div:nth-child(2) { --line: 2; }
+.fields > div:nth-child(3) { --line: 3; }
+.fields > div:nth-child(4) { --line: 4; }
+.fields > div:nth-child(5) { --line: 5; }
+.fields > div:nth-child(6) { --line: 6; }
+.fields > div:nth-child(7) { --line: 7; }
+.fields > div:nth-child(8) { --line: 8; }
+.fields > div:nth-child(9) { --line: 9; }
+.fields > div:nth-child(10) { --line: 10; }
+
+@keyframes feed {
+  from {
+    clip-path: inset(-2rem -3rem 100% -3rem);
+  }
+  to {
+    clip-path: inset(-2rem -3rem -3rem -3rem);
+  }
+}
+
+@keyframes print-line {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes printhead {
+  0% {
+    top: 0;
+    opacity: 0.25;
+  }
+  95% {
+    opacity: 0.25;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+/* Held to the light. The paper goes translucent and bright, a glow comes through, and the watermark
+   drawn from the fingerprint shows across the whole sheet, behind the ink. Let go and it fades. */
+.paper--verify {
+  transition: background-color 380ms ease, filter 380ms ease;
+}
+
+.paper--verify::before {
+  transition: background-color 380ms ease;
+}
+
+.paper--lit,
+.paper--lit::before {
+  background-color: var(--paper-lit);
+}
+
+.paper--lit {
+  filter: drop-shadow(0 0 22px var(--glow)) drop-shadow(0 0 48px var(--glow)) drop-shadow(0 10px 14px var(--shadow));
+}
+
+.watermark {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  color: var(--watermark);
+  opacity: 0;
+  transition: opacity 380ms ease;
+  pointer-events: none;
+  mix-blend-mode: var(--grain-blend);
+}
+
+.paper--lit .watermark {
+  opacity: 0.38;
+}
+
+.watermark text {
+  fill: currentColor;
+  font-family: var(--font-figure);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+}
+
+.hold-row {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+  padding-top: 0.5rem;
+}
+
+.button--hold {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+}
+
+.button--hold[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.hold-note {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.hold-note--on {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper--verify,
+  .paper--verify::before,
+  .watermark {
+    transition-duration: 80ms;
+  }
+}
+
+/* Labels stack above values once the paper itself is narrow, whatever the screen is doing. */
+@container (max-width: 34rem) {
+  .fields > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .paper {
+    border: 1px solid CanvasText;
+    filter: none;
+  }
+  .paper::before,
+  .paper::after {
+    display: none;
+  }
+  .seal {
+    color: CanvasText;
+  }
+  .seal__hub {
+    fill: Canvas;
+  }
+  .topnav a:not([aria-current="page"]) {
+    border-bottom-color: Canvas;
+  }
+}
+
+@media (max-width: 30rem) {
+  .paper {
+    padding-inline: 1rem;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+  .paper {
+    max-width: none;
+    padding: 0;
+    filter: none;
+  }
+  .paper::before,
+  .paper::after,
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* A stamp that doesn't check out. Ink only: nothing here competes with a real seal. */
+.broken-seal {
+  display: block;
+  width: 11.5rem;
+  height: 11.5rem;
+  margin: 0.25rem 0 0.5rem;
+  color: var(--ink);
+}
+
+.closed-note {
+  display: flex;
+  gap: 0.5rem;
+  align-items: start;
+}
+
+.closed-note svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+  margin-top: 0.2rem;
+}
+
+.closed-note .field-main {
+  display: block;
+}
+
+/* A stamp that no longer counts: plain ink, with a bar across it. */
+.void-seal {
+  position: relative;
+  display: inline-block;
+}
+
+.void-seal .seal {
+  color: var(--muted);
+}
+
+/* The halo is drawn in the stamp's own color, so a stamp that no longer counts doesn't get one. */
+.void-seal .seal__halo {
+  display: none;
+}
+
+.void-bar {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-14deg);
+  padding: 0.15rem 0.6rem;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  font-family: var(--font-figure);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+/* A rebuilt receipt is a copy of what a pilot left behind, marked the way a carbon says COPY. Ink only, so
+   nothing competes with the stamp. A dashed box, a word, and a slight tilt: never color alone. */
+.rebuilt-mark {
+  justify-self: start;
+  width: fit-content;
+  margin-block: 0.25rem;
+  padding: 0.1rem 0.55rem;
+  border: 2px dashed var(--ink);
+  border-radius: 2px;
+  font-family: var(--font-figure);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: rotate(-1.5deg);
+}
+
+@media (forced-colors: active) {
+  .rebuilt-mark {
+    border-color: CanvasText;
+  }
+}
+
+/* A test receipt: a flask and the word Test, in a dashed box. Ink only, so it never competes with the stamp. */
+.test-mark {
+  padding: 0 0.4rem;
+  border: 1.5px dashed currentColor;
+  border-radius: 2px;
+  font-family: var(--font-figure);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.test-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  margin-block: 0.25rem;
+}
+
+.history-tests {
+  align-self: center;
+}
+
+@media (forced-colors: active) {
+  .test-mark {
+    border-color: CanvasText;
+  }
+}
+
+/* Only a test changes how the tier line sits, so every other card stays exactly as it was. */
+.ticket-tier:has(.test-mark),
+.line-tier:has(.test-mark) {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.625rem;
+}
+
+/* On the rail and the spike, a test's mark sits beside its title, so it shows even on a stacked slip. */
+.ticket-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  min-width: 0;
+}
+
+/* On the spike only the title line of a stacked slip shows, so a test's mark stays on that line. */
+.spiked .ticket-name {
+  flex-wrap: nowrap;
+}
+
+.spiked .ticket-name .test-mark {
+  flex: none;
+}

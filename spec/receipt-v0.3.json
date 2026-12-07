@@ -1,0 +1,1411 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://inkfast.example/spec/receipt-v0.3.json",
+  "title": "Receipt",
+  "description": "Receipt format v0.1. One object with ten fields that records a piece of AI-assisted business work: what it was, what made it, where it came from, how much checking policy requires, what was checked, who approved it, what it cost, what it produced, what happens next, and the stamp. The $id host is a placeholder until the spec has a public home. Version 0.2 adds two optional parts of the work, both sealed with it: what an AI agent was asked, and which agent filed the draft. Every v0.1 receipt is also a valid v0.2 receipt.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "spec_version",
+    "id",
+    "created_at",
+    "provenance",
+    "status",
+    "work",
+    "made_with",
+    "sources",
+    "risk_tier",
+    "checks",
+    "approved_by",
+    "cost",
+    "outcome",
+    "next",
+    "stamp"
+  ],
+  "properties": {
+    "spec_version": {
+      "enum": [
+        "0.1",
+        "0.2",
+        "0.3"
+      ],
+      "description": "0.3 for receipts written since agents could say which receipt their work continues and who it goes to next. 0.1 and 0.2 receipts stay as they were, and stay valid."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,63}$",
+      "description": "Unique within the issuer. Used in the verify link."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "provenance": {
+      "enum": [
+        "live",
+        "rebuilt"
+      ],
+      "description": "live: recorded while the work happened. rebuilt: reconstructed afterward from what the work left behind, as in a pilot rescue."
+    },
+    "status": {
+      "enum": [
+        "recorded",
+        "waiting",
+        "needs_fix",
+        "stamped",
+        "withdrawn"
+      ],
+      "description": "recorded: policy needs no signature for this work. waiting: ready for an approver. needs_fix: something must change before anyone can approve it. stamped: approved and sealed. withdrawn: taken back before anyone signed it, with a reason. A stamped receipt taken back later stays stamped, because what was signed hasn't changed, and carries a withdrawal on its chain of addenda."
+    },
+    "work": {
+      "$ref": "#/$defs/work"
+    },
+    "made_with": {
+      "description": "Which AI tools and models did the work. Set by a connector or a person.",
+      "oneOf": [
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/tool"
+          }
+        },
+        {
+          "$ref": "#/$defs/gap"
+        }
+      ]
+    },
+    "sources": {
+      "description": "Every source used. Set by a connector, then marked checked by a reviewer. A private source is left out of verify links.",
+      "oneOf": [
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        {
+          "$ref": "#/$defs/gap"
+        }
+      ]
+    },
+    "risk_tier": {
+      "description": "How much checking this work needs. Set by policy from the kind of work. An AI agent's stated risk can raise it, never lower it.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/risk_tier"
+        },
+        {
+          "$ref": "#/$defs/gap"
+        }
+      ]
+    },
+    "checks": {
+      "description": "What was tested or verified, and the result. Set by a reviewer or grader.",
+      "oneOf": [
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/check"
+          }
+        },
+        {
+          "$ref": "#/$defs/gap"
+        }
+      ]
+    },
+    "approved_by": {
+      "description": "The named person who approved the work, with the time and date. Null until someone signs.",
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/approval"
+        },
+        {
+          "$ref": "#/$defs/gap"
+        }
+      ]
+    },
+    "cost": {
+      "description": "Spend on this work. Set by a connector or a person. Optional on verify links through the private flag.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/cost"
+        },
+        {
+          "$ref": "#/$defs/gap"
+        }
+      ]
+    },
+    "outcome": {
+      "description": "What the work produced. Set by a person. Null until known. Optional on verify links through the private flag.",
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/outcome"
+        },
+        {
+          "$ref": "#/$defs/gap"
+        }
+      ]
+    },
+    "next": {
+      "description": "What happens now and who owns it, or a deliberate mark that nothing does. Set by the approver. Null until set.",
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/next"
+        },
+        {
+          "$ref": "#/$defs/finished"
+        },
+        {
+          "$ref": "#/$defs/gap"
+        }
+      ]
+    },
+    "stamp": {
+      "description": "The approver's mark plus a tamper-evident fingerprint. Set by Inkfast when a person signs. Null until stamped.",
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/stamp"
+        }
+      ]
+    },
+    "withdrawn": {
+      "description": "Who took this receipt back, when and why. Present when status is withdrawn, or on a stamped receipt whose addenda end in a withdrawal.",
+      "$ref": "#/$defs/withdrawal"
+    },
+    "addenda": {
+      "type": "array",
+      "description": "What was recorded after signing. It cannot change what was signed, so each entry chains onto the seal. A withdrawal is always the last entry.",
+      "items": {
+        "$ref": "#/$defs/addendum"
+      }
+    },
+    "rebuilt": {
+      "description": "Only on a rebuilt receipt: where each part came from. Whatever the records claimed (a tier, an approver, a check, a status) is kept here as their words and never anywhere it would count. A rebuilt receipt can't be stamped, and its tier is worked out from policy by whoever reads it.",
+      "$ref": "#/$defs/rebuilt"
+    }
+  },
+  "allOf": [
+    {
+      "description": "A stamped receipt always names its approver, its tier, what happens next, and its stamp. This is what keeps high-risk work from skipping a human.",
+      "if": {
+        "properties": {
+          "status": {
+            "const": "stamped"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "approved_by": {
+            "$ref": "#/$defs/approval"
+          },
+          "risk_tier": {
+            "$ref": "#/$defs/risk_tier"
+          },
+          "next": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/next"
+              },
+              {
+                "$ref": "#/$defs/finished"
+              }
+            ]
+          },
+          "stamp": {
+            "$ref": "#/$defs/stamp"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "stamp": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "description": "Only stamped receipts carry an approval, so an unsigned receipt can never look signed.",
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "recorded",
+              "waiting",
+              "needs_fix",
+              "withdrawn"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "approved_by": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/$defs/gap"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "description": "Recorded work is allowed only for low-tier work. High-risk and medium-risk work always goes through a signature.",
+      "if": {
+        "properties": {
+          "status": {
+            "const": "recorded"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "risk_tier": {
+            "$ref": "#/$defs/risk_tier",
+            "properties": {
+              "level": {
+                "const": "low"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "description": "A withdrawn receipt says who took it back and why. Only a stamped receipt with a withdrawal on its chain also carries that field.",
+      "if": {
+        "properties": {
+          "status": {
+            "const": "withdrawn"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "withdrawn"
+        ]
+      },
+      "else": {
+        "if": {
+          "required": [
+            "withdrawn"
+          ]
+        },
+        "then": {
+          "required": [
+            "addenda"
+          ],
+          "properties": {
+            "status": {
+              "const": "stamped"
+            },
+            "addenda": {
+              "contains": {
+                "type": "object",
+                "required": [
+                  "field"
+                ],
+                "properties": {
+                  "field": {
+                    "const": "withdrawal"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "description": "Only stamped receipts can have anything added after signing.",
+      "if": {
+        "required": [
+          "addenda"
+        ]
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": "stamped"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "gap": {
+      "type": "object",
+      "description": "Marks a field that could not be filled. Gaps are shown, never hidden. Used mostly on rebuilt receipts.",
+      "additionalProperties": false,
+      "required": [
+        "missing",
+        "reason"
+      ],
+      "properties": {
+        "missing": {
+          "const": true
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "person": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string"
+        }
+      }
+    },
+    "work": {
+      "type": "object",
+      "description": "What was produced, in one line, plus the output or a link to it. Set by a person or connector.",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "kind"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "summary": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "description": "The kind of work. Policy reads this to set the risk tier. \"test\" marks a receipt filed only to try Inkfast or test a connection: low risk in every policy, labelled Test everywhere, left out of History counts and exports by default, and never stamped onto a file, an email or a badge."
+        },
+        "team": {
+          "type": "string"
+        },
+        "made_by": {
+          "$ref": "#/$defs/person"
+        },
+        "output_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "delivered_to": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Who outside the team received this work, if anyone. Null means it has not left the building."
+        },
+        "output": {
+          "$ref": "#/$defs/output"
+        },
+        "replaces": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{1,63}$",
+          "description": "The id of a withdrawn receipt that this one replaces. It is part of this receipt's work, so it is sealed when this receipt is stamped. The withdrawn receipt itself is never changed: readers work out \"replaced by\" from this field."
+        },
+        "decides": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{1,63}$",
+          "description": "The id of the pilot rescue this receipt is the go or no-go for. It is part of this receipt's work, so it is sealed when this receipt is stamped. Readers work out a rescue's decision from this field."
+        },
+        "decision": {
+          "enum": [
+            "go",
+            "no_go"
+          ],
+          "description": "Which way a go or no-go went. The reason is the outcome's summary."
+        },
+        "asked": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "What the AI agent that filed this draft was asked to do, in its own words. Part of the work, so it is sealed."
+        },
+        "filed_by": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "agent",
+            "via",
+            "at"
+          ],
+          "description": "The AI agent that filed this as a draft. An agent can only file and add to a draft. A named person still decides, signs and owns what happens next.",
+          "properties": {
+            "agent": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60,
+              "description": "The agent's name, as it introduced itself, cleaned."
+            },
+            "via": {
+              "enum": [
+                "mcp",
+                "inbox"
+              ],
+              "description": "How it reached the desk: the local MCP server, or a file in the drop folder."
+            },
+            "at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "suggested_risk": {
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ],
+              "description": "The risk the agent thought applies. Shown beside the tier, never used for it: policy sets the tier."
+            },
+            "suggested_reason": {
+              "type": "string",
+              "maxLength": 500
+            }
+          }
+        },
+        "account": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "given",
+            "inferred",
+            "changed"
+          ],
+          "description": "An AI agent's own account of its work, kept apart: what it was given, what it inferred, and what it changed. Sealed in a part of its own, never shown on a verify link.",
+          "properties": {
+            "given": {
+              "type": "array",
+              "maxItems": 30,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              }
+            },
+            "inferred": {
+              "type": "array",
+              "maxItems": 30,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              }
+            },
+            "changed": {
+              "type": "array",
+              "maxItems": 30,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              }
+            }
+          }
+        },
+        "parent_receipt": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{1,63}$",
+          "description": "The id of the receipt this work continues, as the AI agent that filed it said. It is part of this receipt's work, so it is sealed when this receipt is stamped. It never changes either receipt's risk tier."
+        },
+        "handed_to": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Who, or which AI agent, the work goes to next, as the agent that filed it said. It is part of this receipt's work, so it is sealed when this receipt is stamped. It isn't a next step: a person still writes that when they sign."
+        }
+      }
+    },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tool"
+      ],
+      "properties": {
+        "tool": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model": {
+          "type": "string"
+        },
+        "used_for": {
+          "type": "string"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "checked",
+        "private"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "checked": {
+          "type": "boolean"
+        },
+        "checked_by": {
+          "type": "string"
+        },
+        "private": {
+          "type": "boolean",
+          "description": "True keeps this source off verify links."
+        },
+        "file": {
+          "type": "object",
+          "description": "A source dropped in as a file. The contents stay on the desk.",
+          "additionalProperties": false,
+          "required": [
+            "sha256",
+            "size"
+          ],
+          "properties": {
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "name": {
+              "type": "string"
+            },
+            "media_type": {
+              "type": "string"
+            },
+            "size": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "local": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path"
+          ],
+          "description": "A source that is a file on the desk's own computer. Its fingerprint is taken when the receipt is signed, so a later change can be noticed. The path is sealed in its own part and never shown on a verify link.",
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$",
+              "description": "The file's SHA-256 when the receipt was signed."
+            },
+            "size": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "at": {
+              "type": "string",
+              "format": "date-time",
+              "description": "When the fingerprint was taken."
+            },
+            "missing": {
+              "const": true,
+              "description": "The file couldn't be found when the receipt was signed."
+            },
+            "too_big": {
+              "const": true,
+              "description": "The file was too big to fingerprint when the receipt was signed."
+            },
+            "not_read": {
+              "const": true,
+              "description": "A file on another computer, such as a network share. The signer chose not to open it over the network, so it has no fingerprint and is not watched."
+            }
+          }
+        }
+      }
+    },
+    "risk_tier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "level",
+        "set_by",
+        "policy",
+        "rule"
+      ],
+      "properties": {
+        "level": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "set_by": {
+          "const": "policy",
+          "description": "Always policy. No other value is valid. Nothing an agent sends can lower a tier."
+        },
+        "policy": {
+          "type": "string",
+          "description": "The policy in force when the tier was set."
+        },
+        "rule": {
+          "type": "string",
+          "description": "The policy rule that set this tier, in plain words."
+        },
+        "raised_by": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "The AI agent whose stated risk raised this tier above the kind's level, under policy's rule that an agent can raise a tier, never lower it. Absent when the kind's level stands."
+        }
+      }
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "result",
+        "by"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "result": {
+          "enum": [
+            "passed",
+            "failed",
+            "not_run",
+            "not_applicable"
+          ],
+          "description": "What was recorded. A reader works out the label from it: Pass needs evidence attached, passed with no evidence and not_run are Unknown, failed is Fail, and not_applicable is Not applicable. A check named in approved_by.exceptions is an Approved exception through its last day or its latest renewal, and Fail after. Labels are never stored."
+        },
+        "by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string"
+        },
+        "claimed": {
+          "const": true,
+          "description": "Reported by an AI agent. It stays a claim until evidence is attached, and then reads as verified. A named person still signs."
+        },
+        "evidence": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "by",
+              "at"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "url": {
+                "type": "string",
+                "maxLength": 2000
+              },
+              "by": {
+                "type": "string",
+                "minLength": 1
+              },
+              "at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "private": {
+                "type": "boolean",
+                "description": "Private evidence shows on a verify link only as attached, with who attached it and when, never its name, link or fingerprint. It still counts toward a pass. Inkfast sets it true unless the person attaching it chooses otherwise, and evidence an AI agent sends is always private. Only the person who attached it can change it, and only while the work is open. Evidence attached before this field existed has none, and shows as it was signed."
+              }
+            }
+          },
+          "description": "What stands behind the check: a file kept on the desk, by its fingerprint, or a link. Private unless the person who attached it made it public."
+        }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "at"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string"
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "exceptions": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Checks that were Fail or Unknown, approved anyway by the person signing. Each is an approved exception through its last day, and Fail after, until someone renews it. Sealed with the signature.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "check",
+              "reason",
+              "until"
+            ],
+            "properties": {
+              "check": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The name of the check, as it is on this receipt."
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500,
+                "description": "Why the signer approved it anyway, in their own words."
+              },
+              "until": {
+                "type": "string",
+                "format": "date",
+                "description": "Its last day, picked by the signer: after the day of signing and no more than a year away."
+              }
+            }
+          }
+        }
+      }
+    },
+    "cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Fill in what you know. A part left out is unknown, and never counts as zero. At least one of the four parts is present.",
+      "required": [
+        "private"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "total_usd"
+          ]
+        },
+        {
+          "required": [
+            "tokens"
+          ]
+        },
+        {
+          "required": [
+            "tool_fees_usd"
+          ]
+        },
+        {
+          "required": [
+            "hours"
+          ]
+        }
+      ],
+      "properties": {
+        "rough": {
+          "type": "boolean",
+          "description": "Someone said these are estimates."
+        },
+        "total_usd": {
+          "type": "number",
+          "minimum": 0
+        },
+        "tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tool_fees_usd": {
+          "type": "number",
+          "minimum": 0
+        },
+        "hours": {
+          "type": "number",
+          "minimum": 0
+        },
+        "budget_usd": {
+          "type": "number",
+          "minimum": 0,
+          "description": "The budget in force when this was signed. Set by policy at the moment of stamping, never by the receipt. Spend over it raises a spend alert."
+        },
+        "private": {
+          "type": "boolean"
+        }
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Its type, a sentence, or both.",
+      "required": [
+        "private"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "type"
+          ]
+        },
+        {
+          "required": [
+            "summary"
+          ]
+        }
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "decision",
+            "deliverable",
+            "number"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "private": {
+          "type": "boolean"
+        }
+      }
+    },
+    "next": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action",
+        "owner"
+      ],
+      "properties": {
+        "action": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "by": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "finished": {
+      "type": "object",
+      "description": "The approver's deliberate choice that nothing happens next. It is sealed with the receipt. It can't be reached by leaving next empty.",
+      "additionalProperties": false,
+      "required": [
+        "finished"
+      ],
+      "properties": {
+        "finished": {
+          "const": true
+        }
+      }
+    },
+    "stamp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scheme",
+        "mark",
+        "algorithm",
+        "digest",
+        "fields",
+        "stamped_at"
+      ],
+      "properties": {
+        "scheme": {
+          "const": "salted-fields-v1",
+          "description": "How the seal is made. Each field is hashed with its own random salt: leaf = sha-256 of \"receipts/leaf/v1\n\" + path + \"\n\" + salt + \"\n\" + canonical(value). digest = sha-256 of \"receipts/root/v1\n\" + canonical(fields). Canonical form sorts object keys and has no whitespace. Each source is its own field, sources/0, sources/1 and so on. Each piece of private evidence is its own field too, checks/0.evidence/1 for the second piece on the first check, and in the checks field it is replaced by just { private, by, at }. The fields header, seal and hidden cover the identity, the seal's mark and time, and which fields are hidden. A verify link may leave out a private field and publish only its hash, so the seal still checks without showing it. Salts of hidden fields are never published. The tags receipts/leaf/v1, receipts/root/v1 and receipts/addendum/v1, and the scheme name salted-fields-v1, stay exactly as written whatever the product is called. These tags carry the project's original name and are frozen protocol identifiers."
+        },
+        "mark": {
+          "type": "string",
+          "description": "The short signature text printed on the seal, such as the approver's name."
+        },
+        "algorithm": {
+          "const": "sha-256"
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "The fingerprint: one hash over every field's hash. It makes the receipt tamper-evident: any change after signing shows. It doesn't show who sealed it."
+        },
+        "fields": {
+          "type": "object",
+          "description": "Every sealed field's hash, by path.",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "stamped_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "description": "The work itself, pasted or dropped in. The contents stay on the desk. The hash proves which contents were signed.",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "sha256",
+        "size",
+        "private"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "text",
+            "file"
+          ]
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "media_type": {
+          "type": "string"
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "private": {
+          "type": "boolean",
+          "description": "True keeps the output's details off verify links. Its contents are never served there either way."
+        }
+      }
+    },
+    "withdrawal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reason",
+        "by",
+        "at"
+      ],
+      "properties": {
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "update": {
+      "type": "object",
+      "description": "What's happened since the signature. Dated by the server and carrying a name. The seal doesn't cover it. A private one stays off verify links.",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "private"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "private": {
+          "type": "boolean"
+        }
+      }
+    },
+    "withdrawal_note": {
+      "type": "object",
+      "description": "What a withdrawal of signed work records. Never private.",
+      "additionalProperties": false,
+      "required": [
+        "reason",
+        "private"
+      ],
+      "properties": {
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "private": {
+          "const": false
+        }
+      }
+    },
+    "addendum": {
+      "type": "object",
+      "description": "hash = sha-256 of \"receipts/addendum/v1\n\" + previous + \"\n\" + salt + \"\n\" + canonical({field, value, by, at}), where previous is the fingerprint or the hash of the addendum before. Optional, for verify links: a link copied once something has been added may also carry n, the number of addenda then, and head, the hash of the last of them. A checker given both fails if the chain is now shorter than n, or if its addendum at position n does not hash to head. Addenda added later are fine. Links without n and head check as before.",
+      "additionalProperties": false,
+      "required": [
+        "field",
+        "value",
+        "by",
+        "at",
+        "hash"
+      ],
+      "properties": {
+        "field": {
+          "enum": [
+            "outcome",
+            "cost",
+            "update",
+            "withdrawal",
+            "source_changed",
+            "exception_renewed"
+          ]
+        },
+        "value": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/outcome"
+            },
+            {
+              "$ref": "#/$defs/cost"
+            },
+            {
+              "$ref": "#/$defs/update"
+            },
+            {
+              "$ref": "#/$defs/withdrawal_note"
+            },
+            {
+              "$ref": "#/$defs/source_change"
+            },
+            {
+              "$ref": "#/$defs/exception_renewal"
+            }
+          ]
+        },
+        "by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "rebuilt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rescue",
+        "from",
+        "row",
+        "dated",
+        "origins",
+        "tier_when_it_ran",
+        "kind",
+        "claims",
+        "files"
+      ],
+      "properties": {
+        "rescue": {
+          "type": "string",
+          "description": "The rescue this receipt was rebuilt for. Empty for hand-written sample records."
+        },
+        "from": {
+          "enum": [
+            "pilot_log",
+            "records"
+          ],
+          "description": "pilot_log: one row of a pilot log brought in. records: written by hand from what a pilot left behind."
+        },
+        "row": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "description": "The spreadsheet row this piece of work came from, counting the header as row 1."
+        },
+        "dated": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "description": "The date the records give for this work, or null if they give none."
+        },
+        "origins": {
+          "type": "object",
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "enum": [
+                  "log",
+                  "worked_out"
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "missing"
+                ],
+                "properties": {
+                  "missing": {
+                    "enum": [
+                      "blank",
+                      "no_column",
+                      "no_log",
+                      "unreadable"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "description": "Per part: from the log, worked out by the reader, or missing and which kind of missing."
+        },
+        "tier_when_it_ran": {
+          "$ref": "#/$defs/gap",
+          "description": "Why there was no tier while the work happened. Today's tier comes from policy on every read."
+        },
+        "kind": {
+          "type": "object",
+          "required": [
+            "how"
+          ],
+          "properties": {
+            "how": {
+              "enum": [
+                "not_said",
+                "not_sure",
+                "by_name",
+                "matched"
+              ]
+            },
+            "word": {
+              "type": "string",
+              "description": "The records' own word for the kind of work."
+            },
+            "by": {
+              "type": "string",
+              "description": "Who matched the word to a kind, when how is matched."
+            },
+            "at": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        },
+        "claims": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "What the records said, quoted. None of it is a tier, a signature, a check or a status.",
+          "properties": {
+            "tier": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string"
+            },
+            "signed": {
+              "type": "string"
+            },
+            "approved_by": {
+              "type": "string"
+            },
+            "checks": {
+              "type": "string"
+            },
+            "sources_checked": {
+              "type": "string"
+            },
+            "next": {
+              "type": "string"
+            }
+          }
+        },
+        "files": {
+          "type": "array",
+          "description": "Files the records name for this work, by fingerprint. The files themselves stay where their owner keeps them.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "folder",
+              "sha256",
+              "size",
+              "group"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "folder": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "group": {
+                "enum": [
+                  "log",
+                  "spend",
+                  "document",
+                  "prompt",
+                  "output",
+                  "other"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "source_change": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "title",
+        "now",
+        "private"
+      ],
+      "description": "Added later by Inkfast itself: a source changed after the receipt was signed. A file on this computer is watched. A web link is compared only when a person presses \"Check this link now\". What was signed doesn't change.",
+      "properties": {
+        "source": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Which source, by its place in the list."
+        },
+        "title": {
+          "type": "string"
+        },
+        "now": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The file's or page's SHA-256 now, or null if it can't be found or the page is gone."
+        },
+        "private": {
+          "type": "boolean"
+        },
+        "link": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "last_checked"
+          ],
+          "description": "Only for a web link: when the page was last known to be as it was.",
+          "properties": {
+            "last_checked": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        }
+      }
+    },
+    "exception_renewal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "until",
+        "private",
+        "check"
+      ],
+      "description": "Added later by a person the policy lets sign the receipt: an approved exception now holds until this new last day. What was signed doesn't change.",
+      "properties": {
+        "until": {
+          "type": "string",
+          "format": "date"
+        },
+        "check": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The check whose exception this renews."
+        },
+        "private": {
+          "const": false
+        }
+      }
+    }
+  }
+}

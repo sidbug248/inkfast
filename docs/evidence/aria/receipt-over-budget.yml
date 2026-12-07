@@ -1,0 +1,133 @@
+- link "Skip to main content":
+  - /url: "#main"
+- region "Sample desk":
+  - paragraph:
+    - strong: Sample desk.
+    - text: Larkmoor Provisions is a made-up company, and nothing here is real. Your own desk isn't touched by anything you do here.
+  - button "Back to your desk"
+- banner:
+  - link "Inkfast, this week":
+    - /url: /
+    - text: Inkfast
+  - navigation "Main":
+    - list:
+      - listitem:
+        - link "This week":
+          - /url: /
+      - listitem:
+        - link "Pilot rescue":
+          - /url: /rescue
+      - listitem:
+        - link "Cost per outcome":
+          - /url: /costs
+      - listitem:
+        - link "Policy":
+          - /url: /policy
+      - listitem:
+        - link "History":
+          - /url: /history
+      - listitem:
+        - link "Setup":
+          - /url: /setup
+  - button "Use dark theme"
+  - button "Keyboard shortcuts"
+- main:
+  - link "Back to this week":
+    - /url: /
+  - switch "Plain language"
+  - text: Plain language
+  - article "Competitor price research":
+    - paragraph: Larkmoor Provisions
+    - heading "Competitor price research" [level=1]
+    - paragraph: Receipt R-1037. Opened Nov 3, 2026.
+    - term: Work
+    - definition:
+      - text: An automated research run comparing shelf prices at six competing distributors.
+      - paragraph: Sales. Made by Ben Aldous.
+    - term: Made with
+    - definition:
+      - list:
+        - listitem:
+          - text: Claude Sonnet 5.5
+          - paragraph: Ran the research agent and wrote the summary
+    - term: Sources
+    - definition:
+      - list:
+        - listitem:
+          - link "Six public competitor catalogs":
+            - /url: https://larkmoor.example/sales/competitor-catalogs
+          - text: Checked by Ben Aldous.
+        - listitem:
+          - link "Regional trade association price survey":
+            - /url: https://larkmoor.example/sales/trade-survey
+          - text: Checked by Grace Lindqvist.
+    - term: Risk tier
+    - definition:
+      - text: Medium
+      - paragraph: Market research is medium risk. Set by the Standard policy. No AI tool can change it.
+    - term: Checks
+    - definition:
+      - list:
+        - listitem:
+          - text: "Pass: Spot check of 20 prices against the catalogs Checked by Grace Lindqvist. Evidence is attached. Evidence:"
+          - link "Twenty prices checked against the catalogs":
+            - /url: https://larkmoor.example/checks/competitor-spot-check
+          - text: . Attached by Grace Lindqvist, Nov 4, 2026. Anyone with the verify link can see its name and link.
+        - listitem: "Not applicable: Prices converted to US dollars Every catalog lists its prices in US dollars. Checked by Grace Lindqvist."
+    - term: Approved by
+    - definition:
+      - text: Grace Lindqvist
+      - paragraph: Chief Financial Officer. Nov 4, 2026 at 5:00 PM.
+    - term: Cost
+    - definition:
+      - text: $238.40
+      - paragraph: "3,100,000 tokens, 1 hour of people's time. People's hours aren't in the dollars. Not recorded: tool fees."
+      - paragraph: Over budget $38.40 over its $200 budget.
+    - term: Outcome
+    - definition: Larkmoor sits 3 percent under the regional average on staple products.
+    - term: Next
+    - definition:
+      - text: Cap the next research run at $100 before it starts
+      - paragraph: Ben Aldous owns this. Due Nov 13, 2026.
+    - term: Stamp
+    - definition:
+      - 'img "Stamp: signed by G. Lindqvist on Nov 4, 2026"': Signed G. Lindqvist Nov 4, 2026
+      - paragraph: "Tamper-evident fingerprint: 0fba45e0 80e3ad70 54238366"
+  - complementary "What to do with this receipt":
+    - status
+    - heading "Stamped by Grace Lindqvist" [level=2]
+    - paragraph: What happens next
+    - paragraph: Cap the next research run at $100 before it starts
+    - paragraph: Ben Aldous owns this. Due Nov 13, 2026.
+    - button "Mark it done"
+    - link "Open the verify page":
+      - /url: /verify/r-1037?fp=0fba45e080e3ad70542383664961f9a923f6e917f1777ac13acd9a5c3ada8270
+    - button "Copy the verify link"
+    - paragraph: This link opens on this computer. To share it with people on your network, turn on sharing in Setup.
+    - 'link "Next: Holiday demand forecast"':
+      - /url: /receipts/r-1039
+    - status
+    - button "Add an update"
+    - button "Stamp it onto a PDF or an email"
+    - button "Add to the cost"
+    - button "Withdraw it"
+  - region "What happened to this receipt":
+    - heading "What happened to this receipt" [level=2]
+    - list:
+      - listitem:
+        - time: Nov 3, 2026, 9:40 AM
+        - text: Ben Aldous made it.
+      - listitem:
+        - time: Nov 4, 2026, 2:20 PM
+        - text: Grace Lindqvist attached evidence to the check “Spot check of 20 prices against the catalogs” on it. Anyone with the verify link can see its name.
+      - listitem:
+        - time: Nov 4, 2026, 5:00 PM
+        - text: Grace Lindqvist signed it.
+    - paragraph:
+      - link "See everything that happened on the desk":
+        - /url: /history
+- contentinfo:
+  - text: Sample data. Larkmoor Provisions is a made-up company.
+  - button "Reset the sample data"
+  - text: Inkfast is free and open source under the Apache 2.0 license.
+- alert

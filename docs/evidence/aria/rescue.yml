@@ -1,0 +1,151 @@
+- link "Skip to main content":
+  - /url: "#main"
+- region "Sample desk":
+  - paragraph:
+    - strong: Sample desk.
+    - text: Larkmoor Provisions is a made-up company, and nothing here is real. Your own desk isn't touched by anything you do here.
+  - button "Back to your desk"
+- banner:
+  - link "Inkfast, this week":
+    - /url: /
+    - text: Inkfast
+  - navigation "Main":
+    - list:
+      - listitem:
+        - link "This week":
+          - /url: /
+      - listitem:
+        - link "Pilot rescue":
+          - /url: /rescue
+      - listitem:
+        - link "Cost per outcome":
+          - /url: /costs
+      - listitem:
+        - link "Policy":
+          - /url: /policy
+      - listitem:
+        - link "History":
+          - /url: /history
+      - listitem:
+        - link "Setup":
+          - /url: /setup
+  - button "Use dark theme"
+  - button "Keyboard shortcuts"
+- main:
+  - region "Yes. It works, but nobody owns it.":
+    - paragraph: Can the Credit Memo Assistant pilot be saved?
+    - heading "Yes. It works, but nobody owns it." [level=1]
+    - paragraph: Drafts were usable in most test cases. The pilot stopped when its sponsor left, not because the work failed.
+    - paragraph: What happens next
+    - paragraph: Name the pilot's new owner
+    - paragraph: Priya Raman owns this step. Due Nov 13, 2026.
+    - button "Start the rescue"
+    - status
+  - region "Credit Memo Assistant":
+    - heading "Credit Memo Assistant" [level=2]
+    - paragraph: Draft credit memos for customer disputes, so the service team can close them faster.
+    - term: Started
+    - definition: Jul 14, 2026, in Customer Service
+    - term: Last touched
+    - definition:
+      - text: Sep 26, 2026
+      - paragraph: Stalled for 41 days The Standard policy flags a pilot after 7 days.
+    - term: Spent
+    - definition:
+      - text: $11,400
+      - paragraph: Over budget $5,400 over its $6,000 budget.
+    - term: Imported
+    - definition: 38 documents, 112 prompts, 214 outputs and 3 invoices.
+    - term: Owner
+    - definition: Missing owner
+    - term: Sources
+    - definition: Missing sources
+    - term: Risk tier
+    - definition: Missing risk tier
+    - term: Outcome
+    - definition: Missing outcome
+  - region "Where it broke":
+    - heading "Where it broke" [level=2]
+    - list:
+      - listitem:
+        - heading "Missing owner" [level=3]
+        - paragraph: The sponsor left on September 18. Nobody took over, and work stopped eight days later.
+        - paragraph: "The fix: Name one owner who can say go or no-go."
+        - paragraph:
+          - link "See the receipt for this break, RB-205":
+            - /url: /receipts/rb-205
+      - listitem:
+        - heading "Missing sources" [level=3]
+        - paragraph: Prompts pulled from a policy document that nobody can find now. 140 of 214 outputs can't be traced to a source.
+        - paragraph: "The fix: Find the credit policy, or write it down again, and check it."
+        - paragraph:
+          - link "See the receipt for this break, RB-203":
+            - /url: /receipts/rb-203
+      - listitem:
+        - heading "Missing risk tier" [level=3]
+        - paragraph: Nobody set a tier. Credit memos change what customers pay, so the Standard policy makes them high risk.
+        - paragraph: "The fix: Run every memo through high-tier approval from now on."
+        - paragraph:
+          - link "See the receipt for this break, RB-202":
+            - /url: /receipts/rb-202
+      - listitem:
+        - heading "Missing outcome" [level=3]
+        - paragraph: The pilot set no target, so $11,400 of spend has nothing to compare against.
+        - paragraph: "The fix: Agree on the number that decides it: minutes saved per memo."
+        - paragraph:
+          - link "See the receipt for this break, RB-204":
+            - /url: /receipts/rb-204
+  - region "Four weeks to a go or no-go":
+    - heading "Four weeks to a go or no-go" [level=2]
+    - list:
+      - listitem:
+        - text: Week 1 Nov 9 to Nov 13
+        - heading "Name an owner and cut the scope to one workflow." [level=3]
+        - paragraph: Pick disputes under $500. Leave everything else out.
+        - paragraph: "Priya Raman owns this week. Done when: One person owns it, and everyone knows the scope."
+      - listitem:
+        - text: Week 2 Nov 16 to Nov 20
+        - heading "Repair the sources and set the tier." [level=3]
+        - paragraph: Check the credit policy. Mark every memo as high risk.
+        - paragraph: "Mei Tanaka owns this week. Done when: Every source is checked, and the tier is set by policy."
+      - listitem:
+        - text: Week 3 Nov 23 to Nov 27
+        - heading "Run it live with receipts and checks." [level=3]
+        - paragraph: Each memo gets a receipt and a named approver. Hold spend under $500.
+        - paragraph: "Mei Tanaka owns this week. Done when: At least 30 memos have stamped receipts."
+      - listitem:
+        - text: Week 4 Nov 30 to Dec 4
+        - heading "Compare cost against outcome and decide." [level=3]
+        - paragraph: Look at minutes saved per memo against what each one cost.
+        - paragraph: "Grace Lindqvist owns this week. Done when: A clear go or no-go is written on the final receipt."
+  - region "The trail, rebuilt":
+    - heading "The trail, rebuilt" [level=2]
+    - paragraph: 5 receipts rebuilt from what the pilot left behind. None were ever signed. Gaps are marked, not guessed.
+    - list:
+      - listitem:
+        - 'link "Pilot kickoff: prompt library for credit memos"':
+          - /url: /receipts/rb-201
+        - text: "$620 Jul 14, 2026. Missing: tier, checks, approver, next step."
+      - listitem:
+        - link "First 90 draft credit memos":
+          - /url: /receipts/rb-202
+        - text: "$3,400 Aug 3, 2026. Missing: tier, approver, outcome, next step."
+      - listitem:
+        - link "Second batch of 124 draft credit memos":
+          - /url: /receipts/rb-203
+        - text: "$4,800 Aug 24, 2026. Missing: sources, tier, checks, approver, outcome, next step."
+      - listitem:
+        - link "Pilot progress update for leadership":
+          - /url: /receipts/rb-204
+        - text: "$180 Sep 8, 2026. Missing: tools, tier, checks, approver, outcome, next step."
+      - listitem:
+        - link "Last recorded run":
+          - /url: /receipts/rb-205
+        - text: "$2,400 Sep 26, 2026. Missing: sources, tier, checks, approver, outcome, next step."
+    - term: Total rebuilt spend
+    - definition: $11,400
+- contentinfo:
+  - text: Sample data. Larkmoor Provisions is a made-up company.
+  - button "Reset the sample data"
+  - text: Inkfast is free and open source under the Apache 2.0 license.
+- alert

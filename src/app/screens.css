@@ -1,0 +1,950 @@
+/* Desk shell */
+.shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* While anything stands open on the network, every screen says so first, in ink on paper with a word and a shape. */
+.network-strip {
+  display: grid;
+  gap: 0.375rem;
+  padding: 0.625rem clamp(1rem, 4vw, 3rem);
+  background: var(--paper);
+  color: var(--ink);
+  border-bottom: 2px dashed var(--ink);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+.sample-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  padding: 0.5rem clamp(1rem, 4vw, 3rem);
+  background: var(--paper);
+  color: var(--ink);
+  border-bottom: 2px solid var(--ink);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+.sample-strip p {
+  margin: 0;
+  flex: 1 1 18rem;
+}
+
+.network-strip p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.network-strip svg {
+  width: 1rem;
+  height: 1rem;
+  margin-right: 0.375rem;
+  vertical-align: -0.15rem;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding: 0.875rem clamp(1rem, 4vw, 3rem);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: var(--text-lg);
+  text-decoration: none;
+}
+
+.wordmark svg {
+  width: 1.125rem;
+  height: 1.5rem;
+}
+
+.topnav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+.topnav a {
+  display: inline-block;
+  padding: 0.375rem 0;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.topnav a:hover {
+  border-bottom-color: var(--rule);
+}
+
+.topnav a[aria-current="page"] {
+  font-weight: 700;
+  border-bottom-color: var(--ink);
+}
+
+.topbar-end {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.desk-main {
+  flex: 1;
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 3vw, 2.5rem) clamp(1rem, 4vw, 3rem) 3rem;
+}
+
+.desk-main:focus {
+  outline: none;
+}
+
+.desk-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  padding: 1rem clamp(1rem, 4vw, 3rem) 1.5rem;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.question {
+  color: var(--muted);
+  font-size: var(--text-lg);
+  margin-bottom: 0.5rem;
+}
+
+.answer {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-2xl);
+  letter-spacing: -0.025em;
+  line-height: 1;
+  max-width: 15ch;
+}
+
+.answer--long {
+  max-width: 19ch;
+}
+
+/* Home */
+.home {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+
+.home-verdict {
+  display: grid;
+  gap: 1rem;
+}
+
+.home-detail {
+  font-size: var(--text-lg);
+  max-width: 28ch;
+}
+
+.home-next {
+  margin-top: 0.5rem;
+}
+
+.roll h2 {
+  font-size: var(--text-base);
+  padding: 1.25rem 0 0.5rem;
+}
+
+.roll h2:first-of-type {
+  padding-top: 0;
+}
+
+.roll-head {
+  display: grid;
+  gap: 0.125rem;
+  padding-bottom: 1rem;
+}
+
+.roll-head strong {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  letter-spacing: -0.01em;
+}
+
+.line {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.125rem 1rem;
+  padding: 0.75rem 0;
+  border-top: 1px dashed var(--rule);
+}
+
+.line a {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.line a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.line a:hover {
+  text-decoration: underline;
+}
+
+.line a:focus-visible {
+  outline: none;
+}
+
+.line a:focus-visible::after {
+  outline: 3px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.line-sub {
+  grid-column: 1;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.line-status {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+}
+
+.line-tier {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: end;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.line-alert {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.125rem minmax(0, 1fr);
+  gap: 0.375rem;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.line-alert svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.totals {
+  border-top: 2px solid var(--ink);
+  margin-top: 0.25rem;
+  padding-top: 0.75rem;
+  display: grid;
+  gap: 0.125rem;
+}
+
+.totals div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.totals dd {
+  font-family: var(--font-figure);
+  font-variant-numeric: tabular-nums;
+}
+
+.totals div:last-child {
+  font-weight: 700;
+}
+
+@media (min-width: 60rem) {
+  .home {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 38rem);
+    gap: 3rem;
+  }
+  .home-verdict {
+    position: sticky;
+    top: 2rem;
+  }
+}
+
+/* Shortcut list */
+.shortcut-body {
+  display: grid;
+  gap: 1rem;
+}
+
+.shortcut-body h2 {
+  font-size: var(--text-lg);
+}
+
+.shortcut-list {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.shortcut-list div {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.625rem;
+  padding: 0 0.375rem;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  font-family: var(--font-figure);
+  text-align: center;
+}
+
+/* Receipt view */
+.receipt-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  max-width: 40rem;
+  margin-bottom: 1rem;
+}
+
+.receipt-layout {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+
+.rail {
+  display: grid;
+  gap: 1rem;
+  max-width: 38rem;
+}
+
+.rail-title {
+  font-size: var(--text-lg);
+}
+
+.rail-title .mark {
+  white-space: normal;
+  align-items: flex-start;
+}
+
+.rail-title svg {
+  margin-top: 0.3125rem;
+}
+
+.rail-label {
+  color: var(--muted);
+  font-family: var(--font-figure);
+  font-size: var(--text-sm);
+  letter-spacing: 0.03em;
+}
+
+.rail-next {
+  display: grid;
+  gap: 0.125rem;
+}
+
+.rail-actions {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+}
+
+.rail-stops {
+  display: grid;
+  gap: 0.5rem;
+  font-weight: 700;
+}
+
+.copy-status:empty {
+  display: none;
+}
+
+.approve-form {
+  display: grid;
+  gap: 0.875rem;
+}
+
+.button--stamp {
+  width: 100%;
+  min-height: 3.5rem;
+  font-size: var(--text-lg);
+  border-width: 3px;
+  border-bottom-width: 7px;
+  transition: transform 90ms ease-out, border-bottom-width 90ms ease-out;
+}
+
+.button--stamp:active {
+  border-bottom-width: 3px;
+  transform: translateY(4px);
+}
+
+.button--stamp:hover {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.approve-toggles {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.stack {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.block {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button--stamp {
+    transition: none;
+  }
+  .button--stamp:active {
+    transform: none;
+  }
+}
+
+@media (min-width: 60rem) {
+  .receipt-layout {
+    grid-template-columns: minmax(0, 40rem) minmax(18rem, 24rem);
+    gap: 3rem;
+  }
+}
+
+@media (min-width: 60rem) and (min-height: 44rem) {
+  .rail {
+    position: sticky;
+    top: 2rem;
+  }
+}
+
+/* Rescue report */
+.rescue {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+
+.rescue-verdict {
+  display: grid;
+  gap: 1rem;
+}
+
+.rescue-because {
+  max-width: 34ch;
+}
+
+.rescue-decide {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-top: 0.75rem;
+}
+
+.rescue-next {
+  display: grid;
+  gap: 0.125rem;
+  max-width: 34ch;
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--ink);
+}
+
+.rescue-roll {
+  display: grid;
+  gap: 2rem;
+  min-width: 0;
+}
+
+.paper-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  letter-spacing: -0.015em;
+  padding-bottom: 0.75rem;
+}
+
+.alert-line {
+  margin-top: 0.25rem;
+}
+
+.alert-line svg,
+.gap-title svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.break-point {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.875rem 0;
+  border-top: 1px dashed var(--rule);
+}
+
+.gap-title {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: var(--text-base);
+}
+
+.week {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.875rem 0;
+  border-top: 1px dashed var(--rule);
+}
+
+.week-goal {
+  font-size: var(--text-base);
+  margin-bottom: 0.125rem;
+}
+
+.trail-intro {
+  padding-bottom: 0.875rem;
+}
+
+.trail .line-status {
+  font-weight: 400;
+}
+
+@container (max-width: 34rem) {
+  .week {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+}
+
+@media (min-width: 60rem) {
+  .rescue {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 38rem);
+    gap: 3rem;
+  }
+  .rescue-verdict {
+    position: sticky;
+    top: 2rem;
+  }
+}
+
+/* Policy settings */
+.policy {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+
+.policy-intro {
+  display: grid;
+  gap: 1rem;
+}
+
+.preset-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.preset {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 2px solid var(--rule);
+  border-radius: 3px;
+  background: var(--paper);
+  cursor: pointer;
+}
+
+.preset:hover {
+  border-color: var(--ink);
+}
+
+.preset:has(input:checked) {
+  border-color: var(--ink);
+  border-width: 4px;
+  padding: calc(1rem - 2px);
+}
+
+.preset input {
+  appearance: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.preset input:checked {
+  background: radial-gradient(circle, var(--ink) 0 45%, transparent 48%);
+}
+
+.preset-name {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  align-items: baseline;
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.preset-current {
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.preset-limits {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.policy-actions {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+  padding-top: 1rem;
+}
+
+.policy-change {
+  font-weight: 700;
+  max-width: 44ch;
+}
+
+.policy-result {
+  display: grid;
+  gap: 0.25rem;
+  max-width: 44ch;
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--ink);
+}
+
+.rule-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.rule-table caption {
+  text-align: left;
+  font-weight: 700;
+  padding-bottom: 0.5rem;
+}
+
+.rule-table th,
+.rule-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.625rem 0.5rem 0.625rem 0;
+  border-top: 1px dashed var(--rule);
+  font-weight: 400;
+}
+
+.rule-table thead th {
+  border-top: 0;
+  color: var(--muted);
+}
+
+.rule-table tbody th {
+  font-weight: 700;
+}
+
+.policy-tables {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.table-note {
+  color: var(--muted);
+  font-size: var(--text-sm);
+  padding-top: 0.5rem;
+}
+
+@media (min-width: 60rem) {
+  .policy {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 38rem);
+    gap: 3rem;
+  }
+}
+
+/* Public verify page */
+.verify {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.verify-main {
+  flex: 1;
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 3vw, 2.5rem) clamp(1rem, 4vw, 3rem) 3rem;
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+
+.verify-verdict {
+  display: grid;
+  gap: 1rem;
+}
+
+.verify-note {
+  max-width: 34ch;
+}
+
+.verify-tag {
+  display: inline-block;
+  justify-self: start;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  font-size: var(--text-sm);
+}
+
+.verify-facts {
+  display: grid;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--ink);
+  max-width: 34ch;
+}
+
+.verify-footer {
+  padding: 1rem clamp(1rem, 4vw, 3rem) 1.5rem;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+@media (min-width: 60rem) {
+  .verify-main {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 38rem);
+    gap: 3rem;
+  }
+  /* It stays in view while the receipt scrolls past. Taller than the window, it scrolls on its own, so keyboard focus
+     can always reach its last link. */
+  .verify-verdict {
+    position: sticky;
+    top: 2rem;
+    max-height: calc(100dvh - 4rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    /* Room for focus rings, which a scrolling box would otherwise clip, without moving anything. */
+    padding: 0.5rem;
+    margin: -0.5rem;
+  }
+}
+
+.preset-legend {
+  padding-inline: 0;
+  padding-bottom: 0.5rem;
+}
+
+.policy-rules-title {
+  padding-bottom: 0;
+}
+
+.policy-result-title {
+  font-size: var(--text-base);
+}
+
+.policy-status:empty {
+  display: none;
+}
+
+.verify-facts li + li {
+  padding-top: 0.25rem;
+}
+
+/* A pinned panel that's taller than the window lets go, so its last button can always be scrolled to. */
+.home-verdict[data-unpinned="true"],
+.rescue-verdict[data-unpinned="true"],
+.rail[data-unpinned="true"] {
+  position: static;
+}
+
+/* History: the desk's own log, read-only, one plain sentence a line. */
+.history {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+
+.history-verdict {
+  display: grid;
+  gap: 1rem;
+}
+
+.history-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem 1rem;
+}
+
+.history-filters .field-group {
+  min-width: 0;
+  flex: 1 1 10rem;
+}
+
+.history-moves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.history-roll {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.history-list {
+  display: grid;
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history-list li {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: baseline;
+  padding-bottom: 0.625rem;
+  border-bottom: 1px dashed var(--rule);
+}
+
+.history-list li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.history-time {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.history-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.receipt-history {
+  margin-top: 2rem;
+}
+
+.receipt-history .history-list li {
+  grid-template-columns: 12.5rem minmax(0, 1fr);
+}
+
+.receipt-history .history-list + .field-note {
+  margin-top: 1rem;
+}
+
+.history-text a {
+  white-space: nowrap;
+}
+
+@container (max-width: 26rem) {
+  .history-list li,
+  .receipt-history .history-list li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.125rem;
+  }
+}
+
+@media (min-width: 60rem) {
+  .history {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 38rem);
+  }
+}
+
+/* Setup's list of AI agents, one switch each. */
+.agent-list {
+  display: grid;
+  gap: 0.875rem;
+  margin: 0.75rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agent-list li {
+  display: grid;
+  gap: 0.25rem;
+}
+
+/* Taking a receipt with the work: a stamped PDF, an email footer, a badge. */
+.travel,
+.check-file {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding-top: 0.875rem;
+  border-top: 1px dashed var(--rule);
+}
+
+.travel,
+.travel p,
+.check-file p {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.travel-snippet {
+  margin: 0;
+  padding: 0.5rem 0.625rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: var(--text-sm);
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+
+.file-button.is-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* An agent's own account of its work, and evidence on a check. */
+.agent-account {
+  display: grid;
+  gap: 0.375rem;
+  margin-top: 0.5rem;
+}
+
+.agent-account ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.evidence-attach {
+  margin-top: 0.25rem;
+}
+
+.evidence-attach .input {
+  width: auto;
+  max-width: 100%;
+}
+

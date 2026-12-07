@@ -1,0 +1,124 @@
+- link "Skip to main content":
+  - /url: "#main"
+- region "Sample desk":
+  - paragraph:
+    - strong: Sample desk.
+    - text: Larkmoor Provisions is a made-up company, and nothing here is real. Your own desk isn't touched by anything you do here.
+  - button "Back to your desk"
+- banner:
+  - link "Inkfast, this week":
+    - /url: /
+    - text: Inkfast
+  - navigation "Main":
+    - list:
+      - listitem:
+        - link "This week":
+          - /url: /
+      - listitem:
+        - link "Pilot rescue":
+          - /url: /rescue
+      - listitem:
+        - link "Cost per outcome":
+          - /url: /costs
+      - listitem:
+        - link "Policy":
+          - /url: /policy
+      - listitem:
+        - link "History":
+          - /url: /history
+      - listitem:
+        - link "Setup":
+          - /url: /setup
+  - button "Use dark theme"
+  - button "Keyboard shortcuts"
+- main:
+  - region "Yes. Nothing risky went out unsigned.":
+    - paragraph: Can I trust what AI did this week?
+    - heading "Yes. Nothing risky went out unsigned." [level=1]
+    - paragraph: Two receipts wait for your stamp, and two need a fix.
+    - paragraph: One has stalled, and one went over budget.
+    - paragraph:
+      - text: "Not counted here: five receipts rebuilt from a stalled pilot. They're on"
+      - link "Pilot rescue":
+        - /url: /rescue
+      - text: .
+    - paragraph:
+      - link "Start with the holiday demand forecast":
+        - /url: /receipts/r-1039
+  - link "New receipt":
+    - /url: /receipts/new
+  - switch "View as list"
+  - text: View as list
+  - switch "Only what's waiting on me"
+  - text: Only what's waiting on me
+  - status
+  - region "Still open":
+    - heading "Still open" [level=2]
+    - list:
+      - listitem:
+        - link "Holiday demand forecast":
+          - /url: /receipts/r-1039
+        - text: Waiting Finance. Made by Tomás Herrera. High risk
+      - listitem:
+        - link "Allergen FAQ for retail partners":
+          - /url: /receipts/r-1040
+        - text: Waiting Operations. Made by Dele Adeyemi. High risk
+      - listitem:
+        - link "Price-increase letter to wholesale accounts":
+          - /url: /receipts/r-1041
+        - text: Needs a fix Sales. Ben Aldous owns the fix. High risk
+      - listitem:
+        - link "Vendor scorecard, fall review":
+          - /url: /receipts/r-1042
+        - text: Needs a fix Operations. Dele Adeyemi owns the fix. Medium risk Stalled for 10 days. Standard flags after 7.
+  - region "Stamped":
+    - heading "Stamped" [level=2]
+    - list:
+      - listitem:
+        - link "Holiday gift box social captions":
+          - /url: /receipts/r-1031
+        - text: Stamped Marketing. Made by Nadia Okafor. Low risk
+      - listitem:
+        - link "November newsletter draft":
+          - /url: /receipts/r-1033
+        - text: Stamped Marketing. Made by Nadia Okafor. Medium risk
+      - listitem:
+        - link "Q3 freight cost variance analysis":
+          - /url: /receipts/r-1035
+        - text: Stamped Finance. Made by Tomás Herrera. Medium risk
+      - listitem:
+        - link "Olive oil supplier contract summary":
+          - /url: /receipts/r-1036
+        - text: Stamped Operations. Made by Dele Adeyemi. Medium risk
+      - listitem:
+        - link "Competitor price research":
+          - /url: /receipts/r-1037
+        - text: Stamped Sales. Made by Ben Aldous. Medium risk $38.40 over its $200 budget
+      - listitem:
+        - link "Briefing for Thursday's buyer meeting":
+          - /url: /receipts/r-1032
+        - text: Stamped Sales. Made by Ben Aldous. Low risk
+      - listitem:
+        - link "Wholesale proposal for Alder Street Grocers":
+          - /url: /receipts/r-1038
+        - text: Stamped Sales. Made by Ben Aldous. High risk
+      - listitem:
+        - link "Cold-chain carrier comparison":
+          - /url: /receipts/r-1034
+        - text: Stamped Operations. Made by Priya Raman. Medium risk
+  - region "Z report":
+    - heading "Z report" [level=2]
+    - paragraph: Larkmoor Provisions. Nov 2 to Nov 6, 2026.
+    - term: Stamped
+    - definition: "8"
+    - term: Waiting for a stamp
+    - definition: "2"
+    - term: Needs a fix
+    - definition: "2"
+    - term: All receipts this week
+    - definition: "12"
+- contentinfo:
+  - text: Sample data. Larkmoor Provisions is a made-up company.
+  - button "Reset the sample data"
+  - text: Inkfast is free and open source under the Apache 2.0 license.
+- alert

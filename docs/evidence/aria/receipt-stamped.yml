@@ -1,0 +1,160 @@
+- link "Skip to main content":
+  - /url: "#main"
+- region "Sample desk":
+  - paragraph:
+    - strong: Sample desk.
+    - text: Larkmoor Provisions is a made-up company, and nothing here is real. Your own desk isn't touched by anything you do here.
+  - button "Back to your desk"
+- banner:
+  - link "Inkfast, this week":
+    - /url: /
+    - text: Inkfast
+  - navigation "Main":
+    - list:
+      - listitem:
+        - link "This week":
+          - /url: /
+      - listitem:
+        - link "Pilot rescue":
+          - /url: /rescue
+      - listitem:
+        - link "Cost per outcome":
+          - /url: /costs
+      - listitem:
+        - link "Policy":
+          - /url: /policy
+      - listitem:
+        - link "History":
+          - /url: /history
+      - listitem:
+        - link "Setup":
+          - /url: /setup
+  - button "Use dark theme"
+  - button "Keyboard shortcuts"
+- main:
+  - link "Back to this week":
+    - /url: /
+  - switch "Plain language"
+  - text: Plain language
+  - article "Wholesale proposal for Alder Street Grocers":
+    - paragraph: Larkmoor Provisions
+    - heading "Wholesale proposal for Alder Street Grocers" [level=1]
+    - paragraph: Receipt R-1038. Opened Nov 4, 2026.
+    - term: Work
+    - definition:
+      - text: A two-year supply proposal covering 220 products across 18 stores.
+      - paragraph: Sales. Made by Ben Aldous.
+      - paragraph:
+        - link "Open the work itself":
+          - /url: https://larkmoor.example/sales/alder-street-proposal
+      - paragraph: Sent to Alder Street Grocers.
+    - term: Made with
+    - definition:
+      - list:
+        - listitem:
+          - text: Claude Opus 5.5
+          - paragraph: Drafted the proposal from the brief
+        - listitem:
+          - text: Microsoft Copilot in Excel
+          - paragraph: Built the pricing tables
+    - term: Sources
+    - definition:
+      - list:
+        - listitem:
+          - link "Alder Street request for proposal":
+            - /url: https://larkmoor.example/sales/alder-street-rfp
+          - text: Checked by Ben Aldous.
+        - listitem:
+          - link "Public product catalog, fall 2026":
+            - /url: https://larkmoor.example/catalog
+          - text: Checked by Dele Adeyemi.
+        - listitem:
+          - link "Delivery coverage map":
+            - /url: https://larkmoor.example/ops/coverage
+          - text: Checked by Priya Raman.
+        - listitem:
+          - link "Margin floor workbook, version 7":
+            - /url: https://larkmoor.example/finance/margin-floor-v7
+          - text: "Checked by Grace Lindqvist. Private: hidden on verify links."
+        - listitem:
+          - link "Alder Street negotiation notes":
+            - /url: https://larkmoor.example/sales/alder-street-notes
+          - text: "Checked by Ben Aldous. Private: hidden on verify links."
+    - term: Risk tier
+    - definition:
+      - text: High
+      - paragraph: Client deliverables are high risk. Set by the Standard policy. No AI tool can change it.
+    - term: Checks
+    - definition:
+      - list:
+        - listitem:
+          - text: "Pass: Every price matches the approved price list Checked by Grace Lindqvist. Evidence is attached. Evidence:"
+          - link "Price list check, Alder Street proposal":
+            - /url: https://larkmoor.example/checks/alder-street-prices
+          - text: ". Attached by Grace Lindqvist, Nov 4, 2026. Private: the verify link only says it's attached."
+        - listitem:
+          - text: "Pass: Delivery promises match the coverage map Checked by Priya Raman. Evidence is attached. Evidence:"
+          - link "Coverage map, Alder Street stores marked":
+            - /url: https://larkmoor.example/checks/coverage-alder-street
+          - text: ". Attached by Priya Raman, Nov 4, 2026. Private: the verify link only says it's attached."
+        - listitem: "Unknown: Legal review of terms It's marked passed, but no evidence is attached, so it counts as unknown. Checked by Grace Lindqvist."
+    - term: Approved by
+    - definition:
+      - text: Grace Lindqvist
+      - paragraph: Chief Financial Officer. Nov 5, 2026 at 9:15 AM.
+    - term: Cost
+    - definition:
+      - text: $14.20
+      - paragraph: "62,000 tokens, $9 in tool fees, 8.5 hours of people's time. People's hours aren't in the dollars. Private: hidden on verify links."
+    - term: Outcome
+    - definition:
+      - text: Proposal worth an estimated $1.3 million a year, sent for review by the Alder Street buying team.
+      - paragraph: "Private: hidden on verify links."
+    - term: Next
+    - definition:
+      - text: Walk the Alder Street buying team through the proposal
+      - paragraph: Ben Aldous owns this. Due Nov 12, 2026.
+    - term: Stamp
+    - definition:
+      - 'img "Stamp: signed by G. Lindqvist on Nov 5, 2026"': Signed G. Lindqvist Nov 5, 2026
+      - paragraph: "Tamper-evident fingerprint: 8ffa1ba2 d143992f 0d460172"
+  - complementary "What to do with this receipt":
+    - status
+    - heading "Stamped by Grace Lindqvist" [level=2]
+    - paragraph: What happens next
+    - paragraph: Walk the Alder Street buying team through the proposal
+    - paragraph: Ben Aldous owns this. Due Nov 12, 2026.
+    - button "Mark it done"
+    - link "Open the verify page":
+      - /url: /verify/r-1038?fp=8ffa1ba2d143992f0d460172349ca1a0c530b49a3dbdae1f149c048173017d4b
+    - button "Copy the verify link"
+    - paragraph: This link opens on this computer. To share it with people on your network, turn on sharing in Setup.
+    - 'link "Next: Holiday demand forecast"':
+      - /url: /receipts/r-1039
+    - status
+    - button "Add an update"
+    - button "Stamp it onto a PDF or an email"
+    - button "Withdraw it"
+  - region "What happened to this receipt":
+    - heading "What happened to this receipt" [level=2]
+    - list:
+      - listitem:
+        - time: Nov 4, 2026, 10:00 AM
+        - text: Ben Aldous made it.
+      - listitem:
+        - time: Nov 4, 2026, 3:30 PM
+        - text: Grace Lindqvist attached evidence to the check “Every price matches the approved price list” on it.
+      - listitem:
+        - time: Nov 4, 2026, 4:05 PM
+        - text: Priya Raman attached evidence to the check “Delivery promises match the coverage map” on it.
+      - listitem:
+        - time: Nov 5, 2026, 9:15 AM
+        - text: Grace Lindqvist signed it.
+    - paragraph:
+      - link "See everything that happened on the desk":
+        - /url: /history
+- contentinfo:
+  - text: Sample data. Larkmoor Provisions is a made-up company.
+  - button "Reset the sample data"
+  - text: Inkfast is free and open source under the Apache 2.0 license.
+- alert

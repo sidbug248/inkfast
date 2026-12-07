@@ -1,0 +1,215 @@
+{
+  "pilot": {
+    "name": "Credit Memo Assistant",
+    "purpose": "Draft credit memos for customer disputes, so the service team can close them faster.",
+    "team": "Customer Service",
+    "started": "2026-07-14",
+    "last_activity": "2026-09-26",
+    "days_quiet": 41,
+    "spend_usd": 11400,
+    "budget_usd": 6000,
+    "imported": { "documents": 38, "prompts": 112, "outputs": 214, "invoices": 3 },
+    "verdict": "Yes. It works, but nobody owns it.",
+    "because": "Drafts were usable in most test cases. The pilot stopped when its sponsor left, not because the work failed.",
+    "sponsor_left": "2026-09-18"
+  },
+  "break_points": [
+    {
+      "id": "owner",
+      "field": "Owner",
+      "week": 1,
+      "gap": "Missing owner",
+      "what_happened": "The sponsor left on September 18. Nobody took over, and work stopped eight days later.",
+      "fix": "Name one owner who can say go or no-go.",
+      "receipt": "rb-205"
+    },
+    {
+      "id": "sources",
+      "field": "Sources",
+      "week": 2,
+      "gap": "Missing sources",
+      "what_happened": "Prompts pulled from a policy document that nobody can find now. 140 of 214 outputs can't be traced to a source.",
+      "fix": "Find the credit policy, or write it down again, and check it.",
+      "receipt": "rb-203"
+    },
+    {
+      "id": "tier",
+      "field": "Risk tier",
+      "week": 2,
+      "gap": "Missing risk tier",
+      "what_happened": "Nobody set a tier. Credit memos change what customers pay, so the Standard policy makes them high risk.",
+      "fix": "Run every memo through high-tier approval from now on.",
+      "receipt": "rb-202"
+    },
+    {
+      "id": "outcome",
+      "field": "Outcome",
+      "week": 4,
+      "gap": "Missing outcome",
+      "what_happened": "The pilot set no target, so $11,400 of spend has nothing to compare against.",
+      "fix": "Agree on the number that decides it: minutes saved per memo.",
+      "receipt": "rb-204"
+    }
+  ],
+  "plan": [
+    {
+      "week": 1,
+      "dates": "Nov 9 to Nov 13",
+      "goal": "Name an owner and cut the scope to one workflow.",
+      "detail": "Pick disputes under $500. Leave everything else out.",
+      "owner": "Priya Raman",
+      "done_when": "One person owns it, and everyone knows the scope."
+    },
+    {
+      "week": 2,
+      "dates": "Nov 16 to Nov 20",
+      "goal": "Repair the sources and set the tier.",
+      "detail": "Check the credit policy. Mark every memo as high risk.",
+      "owner": "Mei Tanaka",
+      "done_when": "Every source is checked, and the tier is set by policy."
+    },
+    {
+      "week": 3,
+      "dates": "Nov 23 to Nov 27",
+      "goal": "Run it live with receipts and checks.",
+      "detail": "Each memo gets a receipt and a named approver. Hold spend under $500.",
+      "owner": "Mei Tanaka",
+      "done_when": "At least 30 memos have stamped receipts."
+    },
+    {
+      "week": 4,
+      "dates": "Nov 30 to Dec 4",
+      "goal": "Compare cost against outcome and decide.",
+      "detail": "Look at minutes saved per memo against what each one cost.",
+      "owner": "Grace Lindqvist",
+      "done_when": "A clear go or no-go is written on the final receipt."
+    }
+  ],
+  "next": { "action": "Name the pilot's new owner", "owner": "Priya Raman", "by": "2026-11-13" },
+  "receipts": [
+    {
+      "spec_version": "0.1",
+      "id": "rb-201",
+      "created_at": "2026-07-14T10:00:00-04:00",
+      "provenance": "rebuilt",
+      "status": "needs_fix",
+      "work": {
+        "title": "Pilot kickoff: prompt library for credit memos",
+        "summary": "The first set of prompts, written from the service team's memo examples.",
+        "kind": "internal_analysis",
+        "team": "Customer Service",
+        "made_by": { "name": "Former pilot sponsor" },
+        "delivered_to": null
+      },
+      "made_with": [{ "tool": "ChatGPT", "used_for": "Wrote and tested prompts" }],
+      "sources": [
+        { "title": "Twenty past credit memos", "url": "https://larkmoor.example/service/memo-examples", "checked": false, "private": true }
+      ],
+      "risk_tier": { "missing": true, "reason": "Nobody set a tier when the pilot started." },
+      "checks": [],
+      "approved_by": { "missing": true, "reason": "No record of anyone signing this." },
+      "cost": { "total_usd": 620, "hours": 12, "private": false },
+      "outcome": { "type": "deliverable", "summary": "112 prompts, of which 18 were still in use by September.", "private": false },
+      "next": { "missing": true, "reason": "No next step was written down." },
+      "stamp": null
+    },
+    {
+      "spec_version": "0.1",
+      "id": "rb-202",
+      "created_at": "2026-08-03T14:00:00-04:00",
+      "provenance": "rebuilt",
+      "status": "needs_fix",
+      "work": {
+        "title": "First 90 draft credit memos",
+        "summary": "Draft memos reviewed by two service agents during August.",
+        "kind": "customer_guidance",
+        "team": "Customer Service",
+        "delivered_to": null
+      },
+      "made_with": [{ "tool": "ChatGPT", "used_for": "Drafted memos" }],
+      "sources": [
+        { "title": "Dispute tickets, July and August", "url": "https://larkmoor.example/service/disputes", "checked": true, "checked_by": "Mei Tanaka", "private": true }
+      ],
+      "risk_tier": { "missing": true, "reason": "These memos change what customers pay, but no tier was ever set. The Standard policy would make them high risk." },
+      "checks": [
+        { "name": "Agents compared drafts with final memos", "result": "passed", "by": "Mei Tanaka", "note": "Usable with light edits in 74 of 90 cases." }
+      ],
+      "approved_by": { "missing": true, "reason": "Agents edited drafts, but nobody signed them." },
+      "cost": { "total_usd": 3400, "tool_fees_usd": 2100, "hours": 26, "private": false },
+      "outcome": { "missing": true, "reason": "Time saved was never measured." },
+      "next": { "missing": true, "reason": "No next step was written down." },
+      "stamp": null
+    },
+    {
+      "spec_version": "0.1",
+      "id": "rb-203",
+      "created_at": "2026-08-24T09:30:00-04:00",
+      "provenance": "rebuilt",
+      "status": "needs_fix",
+      "work": {
+        "title": "Second batch of 124 draft credit memos",
+        "summary": "A larger run that pulled credit rules from a policy document.",
+        "kind": "customer_guidance",
+        "team": "Customer Service",
+        "delivered_to": null
+      },
+      "made_with": [{ "tool": "ChatGPT", "used_for": "Drafted memos" }],
+      "sources": { "missing": true, "reason": "Prompts point to a credit policy file nobody can find now." },
+      "risk_tier": { "missing": true, "reason": "No tier was set." },
+      "checks": { "missing": true, "reason": "No record of any check on this batch." },
+      "approved_by": { "missing": true, "reason": "No record of anyone signing this." },
+      "cost": { "total_usd": 4800, "tool_fees_usd": 3200, "hours": 30, "private": false },
+      "outcome": { "missing": true, "reason": "No record of how many drafts were used." },
+      "next": { "missing": true, "reason": "No next step was written down." },
+      "stamp": null
+    },
+    {
+      "spec_version": "0.1",
+      "id": "rb-204",
+      "created_at": "2026-09-08T11:00:00-04:00",
+      "provenance": "rebuilt",
+      "status": "needs_fix",
+      "work": {
+        "title": "Pilot progress update for leadership",
+        "summary": "A slide summary of the pilot. It reported activity, not results.",
+        "kind": "internal_briefing",
+        "team": "Customer Service",
+        "delivered_to": null
+      },
+      "made_with": { "missing": true, "reason": "The slides don't say which tools helped write them." },
+      "sources": [
+        { "title": "Pilot slide deck, September", "url": "https://larkmoor.example/service/pilot-update", "checked": false, "private": false }
+      ],
+      "risk_tier": { "missing": true, "reason": "No tier was set." },
+      "checks": [],
+      "approved_by": { "missing": true, "reason": "No record of anyone signing this." },
+      "cost": { "total_usd": 180, "hours": 3, "private": false },
+      "outcome": { "missing": true, "reason": "The pilot had no target, so the update had nothing to measure." },
+      "next": { "missing": true, "reason": "The update ended with no decision and no owner." },
+      "stamp": null
+    },
+    {
+      "spec_version": "0.1",
+      "id": "rb-205",
+      "created_at": "2026-09-26T16:00:00-04:00",
+      "provenance": "rebuilt",
+      "status": "needs_fix",
+      "work": {
+        "title": "Last recorded run",
+        "summary": "A final batch of test memos, eight days after the sponsor left. Nothing has happened since.",
+        "kind": "customer_guidance",
+        "team": "Customer Service",
+        "delivered_to": null
+      },
+      "made_with": [{ "tool": "ChatGPT", "used_for": "Drafted memos" }],
+      "sources": { "missing": true, "reason": "Same missing credit policy file." },
+      "risk_tier": { "missing": true, "reason": "No tier was set." },
+      "checks": { "missing": true, "reason": "No record of any check on this batch." },
+      "approved_by": { "missing": true, "reason": "The sponsor had left, and nobody else could sign." },
+      "cost": { "total_usd": 2400, "tool_fees_usd": 2400, "private": false },
+      "outcome": { "missing": true, "reason": "Nobody reviewed this run." },
+      "next": { "missing": true, "reason": "Nobody owned the pilot by this point." },
+      "stamp": null
+    }
+  ]
+}

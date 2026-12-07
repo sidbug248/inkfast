@@ -1,0 +1,10 @@
+# Windows batch files need Windows line endings to run reliably.
+*.cmd text eol=crlf
+
+# CSV is written with Windows line endings, as Excel expects (RFC 4180). The pilot log template and the test
+# fixtures stay that way on every computer, so the tests read the same bytes on Windows, Mac and Linux.
+*.csv text eol=crlf
+
+
+# The contributor agreement is kept exactly as approved, byte for byte, on every computer.
+CLA.md -text

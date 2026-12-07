@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://inkfast.example/spec/agent-draft-v0.2.json",
+  "title": "A draft receipt filed by an AI agent, v0.2",
+  "description": "What an AI agent sends to file a draft, through the local MCP server or as a .json file in the drop folder (desk-data/inbox). The desk turns it into an open receipt that waits for a named person. Nothing here can set a risk tier, a status, a signature or a stamp: policy and people do that. Sizes are limits, and anything longer is refused, not cut.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "asked"
+  ],
+  "properties": {
+    "agent": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "description": "Only in a drop-folder file: who is filing it. Through MCP the agent's own name is used."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "description": "What was made, in one line."
+    },
+    "asked": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "description": "What the agent was asked to do."
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "kind": {
+      "type": "string",
+      "maxLength": 60,
+      "description": "One of the kinds read_policy lists. Left out, it's \"not sure yet\", which counts as high risk until a person picks. To file a test, or check the connection, send \"test\"."
+    },
+    "team": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "asked_by": {
+      "type": "string",
+      "maxLength": 120,
+      "description": "The person who asked, if the agent knows. Kept only if they're on the desk's list of people."
+    },
+    "model": {
+      "type": "string",
+      "maxLength": 120,
+      "description": "The model the agent used, like claude-opus-5-5 or qwen3:8b."
+    },
+    "used_for": {
+      "type": "string",
+      "maxLength": 300
+    },
+    "work_text": {
+      "type": "string",
+      "maxLength": 200000,
+      "description": "The work itself, as text. Kept on the desk as a private file."
+    },
+    "output_url": {
+      "type": "string",
+      "maxLength": 2000,
+      "description": "A full http or https address for the work."
+    },
+    "sources": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "private": {
+            "type": "boolean"
+          },
+          "path": {
+            "type": "string",
+            "maxLength": 1000,
+            "description": "A full path to the source file on this computer. Inkfast fingerprints it when the draft is signed, and says if it changes later."
+          }
+        }
+      },
+      "description": "What the work was based on. A person checks sources: an agent can't mark one as checked."
+    },
+    "checks": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "result"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "result": {
+            "enum": [
+              "passed",
+              "failed",
+              "not_run",
+              "not_applicable"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "evidence": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "What backs this check: the output itself as text (kept on the desk as a private file), or a link to it. With evidence attached, the check reads as verified; without, as the agent's claim.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "maxLength": 120
+              },
+              "text": {
+                "type": "string",
+                "maxLength": 200000
+              },
+              "url": {
+                "type": "string",
+                "maxLength": 2000
+              }
+            }
+          }
+        }
+      },
+      "description": "Checks the agent ran. Each is recorded as run by the agent, by name."
+    },
+    "cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "total_usd": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "tokens": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000000
+        },
+        "tool_fees_usd": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1000000
+        },
+        "rough": {
+          "type": "boolean"
+        }
+      }
+    },
+    "suggested_risk": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "description": "The risk you think applies. If it is higher than the policy's tier for this kind of work, the tier is raised to it. It can never lower a tier."
+    },
+    "suggested_reason": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "given": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      },
+      "description": "What the agent was given: files, data, instructions."
+    },
+    "inferred": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      },
+      "description": "What the agent worked out or assumed that it wasn't told."
+    },
+    "changed": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500
+      },
+      "description": "What the agent changed: files edited, records updated, messages sent."
+    },
+    "parent_receipt": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,63}$",
+      "description": "The id of a receipt on this desk that this work continues. A draft naming one the desk doesn't have is refused. It never sets or changes a risk tier."
+    },
+    "handed_to": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "description": "Who, or which AI agent, the work goes to next. Shown on the receipt as what the agent reported."
+    }
+  }
+}

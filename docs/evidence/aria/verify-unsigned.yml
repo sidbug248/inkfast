@@ -1,0 +1,75 @@
+- link "Skip to main content":
+  - /url: "#main"
+- banner:
+  - text: Inkfast
+  - button "Use dark theme"
+- main:
+  - region "Not yet. Nobody has signed it.":
+    - paragraph: Sample data. Larkmoor Provisions is a made-up company.
+    - paragraph: Can I rely on this work?
+    - heading "Not yet. Nobody has signed it." [level=1]
+    - paragraph: You don't need an account to check this.
+    - switch "Plain language"
+    - text: Plain language
+    - list:
+      - listitem: Ask Larkmoor Provisions before you rely on this work.
+      - listitem: Their policy rates this work as high risk. No AI tool can change that.
+      - listitem: "Checks: 1 pass, 1 unknown."
+      - listitem: A check shows as a pass only with evidence attached. Without it, it shows as unknown.
+      - listitem: Larkmoor Provisions kept some details private. They aren't on this page at all.
+  - article "Holiday demand forecast":
+    - paragraph: Larkmoor Provisions
+    - heading "Holiday demand forecast" [level=2]
+    - paragraph: Receipt R-1039. Opened Nov 5, 2026.
+    - term: Work
+    - definition:
+      - text: A week-by-week forecast of holiday demand for the top 40 products, built to set buying orders.
+      - paragraph: Finance. Made by Tomás Herrera.
+      - paragraph:
+        - link "Open the work itself":
+          - /url: https://larkmoor.example/finance/holiday-forecast-2026
+    - term: Made with
+    - definition:
+      - list:
+        - listitem:
+          - text: Microsoft Copilot in Excel
+          - paragraph: Built the forecast model
+        - listitem:
+          - text: Claude Sonnet 5.5
+          - paragraph: Reviewed assumptions and wrote the summary
+    - term: Sources
+    - definition:
+      - list:
+        - listitem:
+          - link "Holiday sales by product, 2023 to 2025":
+            - /url: https://larkmoor.example/finance/holiday-sales
+          - text: Checked by Tomás Herrera.
+        - listitem:
+          - link "Open purchase orders, November":
+            - /url: https://larkmoor.example/ops/open-pos
+          - text: Checked by Dele Adeyemi.
+      - paragraph: 1 private source hidden by Larkmoor Provisions. It was checked.
+    - term: Risk tier
+    - definition:
+      - text: High
+      - paragraph: Financial forecasts are high risk. Set by the Standard policy. No AI tool can change it.
+    - term: Checks
+    - definition:
+      - list:
+        - listitem: "Pass: Totals tie back to the sales ledger Checked by Tomás Herrera. Evidence is attached. Evidence attached (private). Attached by Tomás Herrera, Nov 5, 2026."
+        - listitem: "Unknown: Last year's forecast tested against actual sales Within 4 percent on the top 40 products. It's marked passed, but no evidence is attached, so it counts as unknown. Checked by Grace Lindqvist."
+    - term: Approved by
+    - definition: Not signed yet
+    - term: Cost
+    - definition:
+      - text: $18.60
+      - paragraph: 84,000 tokens, $12 in tool fees, 6 hours of people's time. People's hours aren't in the dollars.
+    - term: Outcome
+    - definition: Forecast of 18,400 cases for the holiday period, up 7 percent on last year.
+    - term: Next
+    - definition: Whoever signs sets this.
+    - term: Stamp
+    - definition: Not stamped yet.
+- contentinfo:
+  - paragraph: Questions about this work? Ask Larkmoor Provisions. Inkfast is free and open source under the Apache 2.0 license.
+- alert
