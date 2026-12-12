@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { deskPost } from "@/lib/desk-api";
+import { Mascot } from "./Mascot";
 
 /** A fresh desk opens here, not on someone else's sample. */
 export function FirstRun() {
@@ -14,6 +15,7 @@ export function FirstRun() {
   return (
     <div className="home">
       <section className="home-verdict" aria-labelledby="answer">
+        <Mascot pose="pose-hello" size="lg" />
         <div>
           <p className="question">Can I trust what AI did this week?</p>
           <h1 id="answer" className="answer">
@@ -41,7 +43,10 @@ export function FirstRun() {
               Still open
             </h2>
             <div className="rail-bar" aria-hidden />
-            <p className="rail-empty">Nothing hangs here yet. Open work hangs on this rail until someone signs it.</p>
+            <div className="empty-state">
+              <Mascot pose="main-mascot-footprints" />
+              <p className="rail-empty">Nothing hangs here yet. Open work hangs on this rail until someone signs it.</p>
+            </div>
           </section>
         </div>
       </div>

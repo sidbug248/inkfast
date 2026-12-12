@@ -11,6 +11,8 @@ import type { Week } from "@/lib/week";
 import { verdictFor, type Verdict } from "@/lib/verdict";
 import { waitingOn, waitingWords } from "@/lib/waiting";
 import { HomeRail, WithdrawnList } from "./HomeRail";
+import { Mascot } from "./Mascot";
+import { CountUp } from "./CountUp";
 import { AlertShape, StatusMark, StatusShape, TierMark, TestMark } from "./Marks";
 
 function Line({ receipt, alerts }: { receipt: Receipt; alerts: DeskAlerts }) {
@@ -69,36 +71,36 @@ function Roll({ verdict, open, total, companyName, week, alerts }: { verdict: Ve
       <dl className="totals" aria-label="Totals">
         <div>
           <dt>Stamped</dt>
-          <dd>{compact(verdict.stamped.filter((r) => !isTest(r)).length)}</dd>
+          <dd><CountUp value={verdict.stamped.filter((r) => !isTest(r)).length} /></dd>
         </div>
         <div>
           <dt>Waiting for a stamp</dt>
-          <dd>{compact(verdict.waiting.filter((r) => !isTest(r)).length)}</dd>
+          <dd><CountUp value={verdict.waiting.filter((r) => !isTest(r)).length} /></dd>
         </div>
         <div>
           <dt>Needs a fix</dt>
-          <dd>{compact(verdict.needsFix.filter((r) => !isTest(r)).length)}</dd>
+          <dd><CountUp value={verdict.needsFix.filter((r) => !isTest(r)).length} /></dd>
         </div>
         {verdict.pulled.length > 0 && (
           <div>
             <dt>Withdrawn after signing</dt>
-            <dd>{compact(verdict.pulled.length)}</dd>
+            <dd><CountUp value={verdict.pulled.length} /></dd>
           </div>
         )}
         {verdict.dropped.length > 0 && (
           <div>
             <dt>Withdrawn before signing</dt>
-            <dd>{compact(verdict.dropped.length)}</dd>
+            <dd><CountUp value={verdict.dropped.length} /></dd>
           </div>
         )}
         <div>
           <dt>All receipts this week</dt>
-          <dd>{compact(total - tests)}</dd>
+          <dd><CountUp value={total - tests} /></dd>
         </div>
         {tests > 0 && (
           <div data-testid="tally-tests">
             <dt>Test receipts, not counted</dt>
-            <dd>{compact(tests)}</dd>
+            <dd><CountUp value={tests} /></dd>
           </div>
         )}
       </dl>
@@ -263,6 +265,7 @@ export function HomeScreen({ receipts: week, companyName, week: weekRange, alert
         </div>
         {state.mine && names.length > 0 && preset && (
           <div className="home-mine">
+            <Mascot pose="pose-reviewing" size="sm" />
             <div className="field-group field-group--small">
               <label htmlFor="mine-who">Who you are</label>
               <select id="mine-who" className="input" value={me} onChange={(event) => demo.setWho(event.target.value)}>

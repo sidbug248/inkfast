@@ -10,6 +10,7 @@ import { AlertShape, ShareShape, Wordmark } from "./Marks";
 import { PinnedPanels } from "./PinnedPanels";
 import { ShortcutHelp } from "./ShortcutHelp";
 import { ThemeToggle } from "./ThemeToggle";
+import { Toaster } from "./Toaster";
 
 // A go or no-go receipt has an ordinary receipt address, so the layout says when one belongs under Pilot rescue.
 const NAV = [
@@ -115,6 +116,7 @@ export function DeskShell({ children, sample, companyName, timeZone, sharingUrl,
       <main id="main" className="desk-main" tabIndex={-1}>
         {children}
       </main>
+      <Toaster />
       <footer className="desk-footer no-print">
         {sample && (
           <>

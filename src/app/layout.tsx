@@ -7,11 +7,17 @@ import "./screens.css";
 import "./home.css";
 import "./rescue.css";
 import "./forms.css";
+import "./brand.css";
 import { printScript } from "@/lib/print-once";
 import { envOf } from "@/lib/env.mjs";
 
-// Fetched early, so a page doesn't redraw when its type arrives. The display face only sets verdicts and titles.
-const FIRST_FONTS = ["atkinson-next-latin", "atkinson-mono-latin", "bricolage-latin"];
+// Fetched early, so a page doesn't redraw when its type arrives. The display face, Fredoka, sets the wordmark,
+// titles, big numbers and the stamp.
+const FIRST_FONTS = [
+  { href: "/fonts/atkinson-next-latin.woff2", type: "font/woff2" },
+  { href: "/fonts/atkinson-mono-latin.woff2", type: "font/woff2" },
+  { href: "/fonts/fredoka-latin.ttf", type: "font/ttf" },
+];
 
 export const metadata: Metadata = {
   metadataBase: new URL(envOf("URL") ?? "http://localhost:3000"),
@@ -33,8 +39,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {FIRST_FONTS.map((name) => (
-          <link key={name} rel="preload" href={`/fonts/${name}.woff2`} as="font" type="font/woff2" crossOrigin="" />
+        {FIRST_FONTS.map((font) => (
+          <link key={font.href} rel="preload" href={font.href} as="font" type={font.type} crossOrigin="" />
         ))}
         <script dangerouslySetInnerHTML={{ __html: `${themeScript};${printScript}` }} />
       </head>

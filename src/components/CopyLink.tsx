@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { toast } from "@/lib/toast";
 
 export function CopyLink({ path, base }: { path: string; base?: string }) {
   const [message, setMessage] = useState("");
@@ -10,6 +11,7 @@ export function CopyLink({ path, base }: { path: string; base?: string }) {
     try {
       await navigator.clipboard.writeText(url);
       setMessage("Verify link copied.");
+      toast("Link copied");
     } catch {
       setMessage(`Couldn't reach the clipboard. The link is ${url}`);
     }

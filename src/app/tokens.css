@@ -22,8 +22,14 @@
   --rail: #a87854; /* Copper */
   --grain-opacity: 0.14;
   --grain-blend: multiply;
+  /* The brand kit. The logo mark, and clay: the colour a stamp turns at the moment it stamps, and only then.
+     Clay ink is the kit's clay outline on paper (5.7:1), with the lighter clay for the bloom. */
+  --logo-square: #1f2742; /* Ink navy */
+  --logo-drop: #fbf7f0; /* Cream */
+  --clay: #d39a5e; /* Clay */
+  --clay-ink: #8a5a2e; /* Clay dark */
 
-  --font-display: var(--font-bricolage), var(--font-sans), "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font-display: var(--font-fredoka), var(--font-sans), "Atkinson Hyperlegible", system-ui, sans-serif;
   --font-body: var(--font-sans), "Atkinson Hyperlegible", system-ui, sans-serif;
   --font-figure: var(--font-mono), ui-monospace, "Cascadia Mono", Consolas, monospace;
 
@@ -58,6 +64,9 @@
     --rail: #786048; /* Bronze */
     --grain-opacity: 0.1;
     --grain-blend: soft-light;
+    --logo-square: #f4efe6; /* Cream, inverted */
+    --logo-drop: #0e1b29; /* Navy, inverted */
+    --clay-ink: #d39a5e; /* Clay reads on carbon (6.6:1) */
   }
 }
 
@@ -80,4 +89,7 @@
   --rail: #786048;
   --grain-opacity: 0.1;
   --grain-blend: soft-light;
+  --logo-square: #f4efe6;
+  --logo-drop: #0e1b29;
+  --clay-ink: #d39a5e;
 }

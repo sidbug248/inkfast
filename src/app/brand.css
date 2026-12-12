@@ -1,0 +1,290 @@
+/* The brand pass (Dec 11, 2026). Fredoka is the brand voice: the wordmark, titles, big numbers and the stamp.
+   Atkinson stays for reading: body, forms, buttons, receipt fields and tables. Clay is the stamped moment only. */
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.answer {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.receipt-head h1,
+.receipt-head h2,
+.paper-title {
+  font-weight: 600;
+}
+
+/* The verdict is still the one huge thing. Fredoka sets wider than the old face, so it steps down a touch. */
+:root {
+  --text-xl: 1.625rem;
+  --text-2xl: clamp(2.4rem, 1.5rem + 3.3vw, 4.2rem);
+}
+
+.seal text,
+.mini-seal text {
+  font-family: var(--font-display);
+}
+
+.seal__name {
+  font-weight: 600;
+}
+
+.seal__small {
+  font-weight: 500;
+}
+
+.totals dd {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
+/* ---- The mascot ---- */
+
+.mascot {
+  display: block;
+  height: auto;
+  flex: none;
+  pointer-events: none;
+}
+
+.mascot--sm {
+  width: 6.5rem;
+}
+
+.mascot--md {
+  width: 10rem;
+}
+
+.mascot--lg {
+  width: 13rem;
+}
+
+.empty-state {
+  display: grid;
+  justify-items: start;
+  gap: 0.25rem;
+}
+
+.title-with-mascot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.home-mine {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0 1rem;
+}
+
+.home-mine > .mascot {
+  grid-row: span 2;
+}
+
+.rescue-next > .mascot {
+  margin-bottom: 0.25rem;
+}
+
+
+@media print {
+  .mascot {
+    display: none !important;
+  }
+}
+
+/* ---- Count-up ---- */
+
+/* The real number stays in the text. While it counts, it goes clear and the rolling digits draw over it,
+   with empty alt text so assistive tech never hears them. */
+.count-up {
+  position: relative;
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
+.count-up[data-shown] .count-up__n {
+  opacity: 0;
+}
+
+.count-up[data-shown]::after {
+  content: attr(data-shown);
+  content: attr(data-shown) / "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .count-up[data-shown] .count-up__n {
+    opacity: 1;
+  }
+  .count-up[data-shown]::after {
+    content: none;
+  }
+}
+
+/* ---- Paper you can pick up ---- */
+
+/* Real depth: a close contact shadow under a soft ambient one. Tickets lift a little toward the hand or the focus. */
+.ticket {
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.14)) drop-shadow(0 6px 10px var(--shadow));
+  transition:
+    transform 180ms cubic-bezier(0.2, 0.7, 0.3, 1),
+    filter 180ms ease;
+}
+
+.ticket:has(.ticket-title:hover),
+.ticket:has(:focus-visible) {
+  transform: translateY(-3px) rotate(var(--tilt, 0deg));
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.16)) drop-shadow(0 12px 18px var(--shadow));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticket {
+    transition: none;
+  }
+  .ticket:has(.ticket-title:hover),
+  .ticket:has(:focus-visible) {
+    transform: rotate(var(--tilt, 0deg));
+  }
+}
+
+/* ---- The stamp, in clay ---- */
+
+/* The stamp comes down, the ink blooms out, and the seal settles in clay before it dries to the stamp's colour.
+   Clay ink is the kit's clay outline on paper and the lighter clay on carbon, so the words on the seal stay readable. */
+.seal--landing {
+  animation:
+    seal-press 560ms cubic-bezier(0.32, 0, 0.18, 1) both,
+    seal-clay 2600ms 300ms ease-in both;
+}
+
+.seal--landing .seal__halo {
+  animation:
+    halo-in 420ms ease-out 300ms both,
+    halo-clay 2600ms 300ms ease-in both;
+}
+
+.mini-seal--landing {
+  animation:
+    mini-press 420ms cubic-bezier(0.32, 0, 0.18, 1) both,
+    seal-clay 2000ms 200ms ease-in both;
+}
+
+@keyframes seal-clay {
+  0%,
+  40% {
+    color: var(--clay-ink);
+  }
+  100% {
+    color: var(--stamp);
+  }
+}
+
+@keyframes halo-clay {
+  0%,
+  40% {
+    color: var(--clay);
+  }
+  100% {
+    color: var(--stamp-halo);
+  }
+}
+
+.ink-bloom {
+  position: absolute;
+  inset: -12%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, transparent 58%, color-mix(in srgb, var(--clay) 55%, transparent) 72%, transparent 100%);
+  opacity: 0;
+  pointer-events: none;
+  animation: ink-bloom 900ms 290ms cubic-bezier(0.1, 0.6, 0.3, 1) both;
+}
+
+@keyframes ink-bloom {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.55);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seal--landing {
+    animation: seal-fade 120ms linear both;
+  }
+  .seal--landing .seal__halo,
+  .mini-seal--landing {
+    animation: none;
+  }
+  .ink-bloom {
+    display: none;
+  }
+}
+
+/* ---- Toasts ---- */
+
+.toast-host {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 1.5rem;
+  z-index: 60;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.toast {
+  max-width: min(28rem, calc(100vw - 2rem));
+  padding: 0.6rem 1.1rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  font-weight: 700;
+  filter: drop-shadow(0 8px 14px var(--shadow));
+  animation:
+    toast-in 220ms cubic-bezier(0.2, 0.7, 0.3, 1) both,
+    toast-out 300ms ease-in 3700ms both;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes toast-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}
+
+@media print {
+  .toast-host {
+    display: none;
+  }
+}

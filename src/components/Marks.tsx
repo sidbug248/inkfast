@@ -186,17 +186,22 @@ export function BrokenSeal() {
   );
 }
 
-export function Wordmark() {
+/**
+ * The ink-drop mark: a navy square with a cream drop. Drawn inline so it follows the theme; dark mode inverts it
+ * (cream square, navy drop) through --logo-square and --logo-drop.
+ */
+export function LogoMark({ className = "logo-mark" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 18 24" aria-hidden focusable={false}>
-      <path
-        d="M1 1h16v20l-2.67-2-2.67 2L9 19l-2.67 2-2.66-2L1 21Z"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      <path d="M5 7h8M5 11h8" stroke="currentColor" strokeWidth="2" />
+    <svg className={className} viewBox="0 0 100 100" aria-hidden focusable={false} data-testid="logo-mark">
+      <rect x="9.5" y="9.5" width="81" height="81" rx="17.55" fill="var(--logo-square)" />
+      <rect x="16.25" y="16.25" width="67.5" height="67.5" rx="12.15" fill="none" stroke="var(--logo-drop)" strokeWidth="2.7" opacity="0.9" />
+      <path d="M50 27.05C59.45 43.25 68.9 54.05 68.9 62.15 68.9 72.95 60.8 79.7 50 79.7S31.1 72.95 31.1 62.15C31.1 54.05 40.55 43.25 50 27.05Z" fill="var(--logo-drop)" />
+      <circle cx="23" cy="77" r="1.89" fill="var(--logo-drop)" opacity="0.55" />
+      <circle cx="74.3" cy="24.35" r="1.49" fill="var(--logo-drop)" opacity="0.5" />
     </svg>
   );
+}
+
+export function Wordmark() {
+  return <LogoMark />;
 }

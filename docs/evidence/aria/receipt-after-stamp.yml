@@ -101,7 +101,7 @@
     - term: Stamp
     - definition:
       - 'img "Stamp: signed by P. Raman on Nov 6, 2026"': Signed P. Raman Nov 6, 2026
-      - paragraph: "Tamper-evident fingerprint: 380d2d0b 9d01d24a 37ac6c5a"
+      - paragraph: "Tamper-evident fingerprint: a2b14bb6 42b847a0 6320cd28"
   - complementary "What to do with this receipt":
     - status: "Stamped. Approved by Priya Raman on Nov 6, 2026 at 3:42 PM. Next: Share the forecast with the buying team and lock holiday orders. Tomás Herrera owns this, due Nov 10, 2026."
     - heading "Stamped by Priya Raman" [level=2]
@@ -110,7 +110,7 @@
     - paragraph: Tomás Herrera owns this. Due Nov 10, 2026.
     - button "Mark it done"
     - link "Open the verify page":
-      - /url: /verify/r-1039?fp=380d2d0b9d01d24a37ac6c5acee0f60ce69cd3564b1dbb2a5aa8e44db06ff5e7
+      - /url: /verify/r-1039?fp=a2b14bb642b847a06320cd28be0c76697b7157663ee2158c2899cba3478f506d
     - button "Copy the verify link"
     - paragraph: This link opens on this computer. To share it with people on your network, turn on sharing in Setup.
     - 'link "Next: Allergen FAQ for retail partners"':

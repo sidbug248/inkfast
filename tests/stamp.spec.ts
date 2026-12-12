@@ -39,7 +39,9 @@ test("the seal lands heavily with motion allowed", async ({ page }) => {
   await page.getByRole("button", { name: "Approve and stamp" }).click();
   const seal = page.getByTestId("seal");
   await expect(seal).toBeVisible();
-  expect(await seal.evaluate((el) => getComputedStyle(el).animationName)).toBe("seal-press");
+  // It presses down, and the ink settles in clay before it dries to the stamp's colour, with a bloom where it hit.
+  expect(await seal.evaluate((el) => getComputedStyle(el).animationName)).toBe("seal-press, seal-clay");
+  expect(await page.locator(".ink-bloom").evaluate((el) => getComputedStyle(el).animationName)).toBe("ink-bloom");
   expect(await page.getByTestId("receipt").evaluate((el) => getComputedStyle(el).animationName)).toBe("paper-hit");
 });
 

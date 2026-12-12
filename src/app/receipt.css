@@ -6,7 +6,8 @@
   padding: 1.75rem 1.5rem 2rem;
   margin-block: var(--tooth);
   max-width: 40rem;
-  filter: drop-shadow(0 10px 14px var(--shadow)) drop-shadow(0 1px 1px rgb(0 0 0 / 0.12));
+  /* Real depth: a close contact shadow, a soft middle one and a wide ambient one. */
+  filter: drop-shadow(0 14px 22px var(--shadow)) drop-shadow(0 4px 6px rgb(0 0 0 / 0.06)) drop-shadow(0 1px 1px rgb(0 0 0 / 0.12));
   container-type: inline-size;
 }
 

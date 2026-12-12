@@ -23,6 +23,7 @@ export function Seal({ stamp, landing = false, cancelled = false, test = false }
   return (
     <span className="seal-wrap">
       {landing && <span className="stamp-shadow" aria-hidden />}
+      {landing && <span className="ink-bloom" aria-hidden />}
       <svg
         className={`seal${landing ? " seal--landing" : ""}`}
         viewBox="0 0 160 160"

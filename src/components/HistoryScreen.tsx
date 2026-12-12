@@ -1,5 +1,6 @@
 import { TestMark } from "./Marks";
 import Link from "next/link";
+import { Mascot } from "./Mascot";
 import { countWord, plural } from "@/lib/format";
 import type { Group, HistoryDay } from "@/lib/history";
 import type { Week } from "@/lib/week";
@@ -126,9 +127,12 @@ export function HistoryScreen({ week, isCurrent, days, total, count, people, who
 
       <section className="paper history-roll" aria-label={`What happened ${when}`}>
         {days.length === 0 ? (
+          <div className="empty-state">
+          <Mascot pose="pose-paper-trail" />
           <p className="field-main" data-testid="history-empty">
             {filtered ? `Nothing ${when} matches. Choose Everyone, Everything and Anyone to see it all.` : `Nothing was recorded ${when}.${earlier ? " The week before has more." : ""}`}
           </p>
+          </div>
         ) : (
           days.map((day) => (
             <section key={day.day} aria-labelledby={`day-${day.day}`} className="history-day">

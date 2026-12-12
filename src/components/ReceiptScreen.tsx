@@ -1,6 +1,8 @@
 "use client";
 
 import { isNetworkPath } from "@/lib/local-path";
+import { Mascot } from "./Mascot";
+import { toast } from "@/lib/toast";
 import { verifyPath } from "@/lib/verify-link";
 import { isTest } from "@/lib/policies";
 import Link from "next/link";
@@ -219,6 +221,7 @@ export function ReceiptScreen({ receipt: base, companyName, preset, people, just
 
     const nextWords = isStep(step) ? `Next: ${step.action}${/[.!?]$/.test(step.action) ? "" : "."} ${step.owner} owns this, ${step.by ? `due ${dateOnly(step.by)}` : "with no date set"}.` : "This work is finished. Nothing happens next.";
     setAnnouncement(`Stamped. Approved by ${signed_.name} on ${dateTime(signed_.at)}. ${nextWords}`);
+    toast(`Stamped by ${signed_.name}`);
     return null;
   };
 
@@ -372,6 +375,7 @@ export function ReceiptScreen({ receipt: base, companyName, preset, people, just
 
           {receipt.status === "stamped" && !pulled && (
             <>
+              <Mascot pose="pose-approved" size="sm" />
               <h2 className="rail-title" tabIndex={-1} ref={afterHeading}>
                 <StatusMark status="stamped" label={!isGap(receipt.approved_by) && receipt.approved_by ? `${isTest(receipt) ? "Signed as a test by" : "Stamped by"} ${receipt.approved_by.name}` : "Stamped"} />
               </h2>

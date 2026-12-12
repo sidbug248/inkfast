@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Mascot } from "./Mascot";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { useDemo } from "@/lib/demo-store";
@@ -166,6 +167,7 @@ export function RescueReport({ rescue, receipts, report, people, approvers = [],
           </div>
         ) : decision ? (
           <div className="rescue-next" data-testid="decision-banner">
+            {decision.choice === "no_go" && <Mascot pose="pose-no-ink-no-go" size="sm" />}
             <p className="rail-label">The decision</p>
             <p className="field-main">
               {decision.choice === "go" ? "Go." : decision.choice === "no_go" ? "No-go." : ""} {decision.why}
@@ -432,9 +434,12 @@ export function RescueReport({ rescue, receipts, report, people, approvers = [],
 
         {breaks.length > 0 && (
           <section className="paper" aria-labelledby="breaks-title">
-            <h2 id="breaks-title" className="paper-title">
-              Where it broke
-            </h2>
+            <div className="title-with-mascot">
+              <h2 id="breaks-title" className="paper-title">
+                Where it broke
+              </h2>
+              <Mascot pose="pose-missing-evidence" size="sm" />
+            </div>
             {frozen ? (
               <p className="field-note" data-testid="fixed-count">
                 {report.fixed} of {breaks.length} {report.fixed === 1 ? "was" : "were"} fixed when the rescue {decision ? "closed with its decision" : "was set aside"}. The rest were still open, and nobody is working on them now.

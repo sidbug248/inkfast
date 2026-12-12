@@ -9,6 +9,8 @@ import { playTickSound, prepareAudio } from "@/lib/stamp-feedback";
 import type { DeskAlerts } from "@/lib/alerts";
 import { isGap, type Receipt } from "@/lib/types";
 import { AlertShape, StatusMark, TierMark, TestMark } from "./Marks";
+import { Mascot } from "./Mascot";
+import { CountUp } from "./CountUp";
 import { MiniSeal } from "./Seal";
 
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -207,7 +209,10 @@ export function HomeRail({ open, stamped, pulled, dropped, total, companyName, w
         </h2>
         <div className="rail-bar" aria-hidden />
         {onRail.length === 0 ? (
-          <p className="rail-empty">{pulled.length + dropped.length > 0 ? "Nothing hangs here. Nothing is waiting for a stamp." : "Nothing hangs here. Every receipt this week is stamped."}</p>
+          <div className="empty-state">
+            <Mascot pose="pose-off-duty" />
+            <p className="rail-empty">{pulled.length + dropped.length > 0 ? "Nothing hangs here. Nothing is waiting for a stamp." : "Nothing hangs here. Every receipt this week is stamped."}</p>
+          </div>
         ) : (
           <ul className="tickets">
             {shown.map((receipt) => (
@@ -269,36 +274,36 @@ export function HomeRail({ open, stamped, pulled, dropped, total, companyName, w
           <dl className="totals" aria-label="Totals">
             <div>
               <dt>Stamped</dt>
-              <dd>{compact(stamped.filter((r) => !isTest(r)).length)}</dd>
+              <dd><CountUp value={stamped.filter((r) => !isTest(r)).length} /></dd>
             </div>
             <div>
               <dt>Waiting for a stamp</dt>
-              <dd>{compact(waiting)}</dd>
+              <dd><CountUp value={waiting} /></dd>
             </div>
             <div>
               <dt>Needs a fix</dt>
-              <dd>{compact(needsFix)}</dd>
+              <dd><CountUp value={needsFix} /></dd>
             </div>
             {pulled.length > 0 && (
               <div>
                 <dt>Withdrawn after signing</dt>
-                <dd>{compact(pulled.length)}</dd>
+                <dd><CountUp value={pulled.length} /></dd>
               </div>
             )}
             {dropped.length > 0 && (
               <div>
                 <dt>Withdrawn before signing</dt>
-                <dd>{compact(dropped.length)}</dd>
+                <dd><CountUp value={dropped.length} /></dd>
               </div>
             )}
             <div>
               <dt>All receipts this week</dt>
-              <dd>{compact(total - tests)}</dd>
+              <dd><CountUp value={total - tests} /></dd>
             </div>
             {tests > 0 && (
               <div data-testid="tally-tests">
                 <dt>Test receipts, not counted</dt>
-                <dd>{compact(tests)}</dd>
+                <dd><CountUp value={tests} /></dd>
               </div>
             )}
           </dl>
