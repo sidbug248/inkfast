@@ -51,6 +51,19 @@
       "maxLength": 120,
       "description": "The model the agent used, like claude-opus-5-5 or qwen3:8b."
     },
+    "provider": {
+      "type": "string",
+      "maxLength": 120,
+      "description": "Who provides the model, like Anthropic, OpenAI or Ollama. Optional."
+    },
+    "ran_in": {
+      "enum": [
+        "provider_cloud",
+        "this_computer",
+        "unknown"
+      ],
+      "description": "Where the model ran: in its provider's cloud, on this computer, or unknown. Optional."
+    },
     "used_for": {
       "type": "string",
       "maxLength": 300

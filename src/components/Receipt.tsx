@@ -1,5 +1,6 @@
 import { compact, dateOnly, dateTime, fingerprint, listOf, money, ownerLine, sentences } from "@/lib/format";
 import { isFinished, isGap, nextStepDone, withdrawnAfterSigning, type Addendum, type Cost, type FieldKey, type Gap, type Outcome, type PlainEntry, type PublicReceipt, type Receipt as ReceiptType, type SourceChange, type Update, type Check } from "@/lib/types";
+import { hasOrigin, originWords } from "@/lib/model-origin";
 import { kinds, isTest } from "@/lib/policies";
 import { NOT_SURE } from "@/lib/policy";
 import { listOfChanges, type ChangedField } from "@/lib/verification";
@@ -383,6 +384,11 @@ export function Receipt({
                 {receipt.made_with.map((tool) => (
                   <li key={tool.tool}>
                     <span className="field-main">{tool.model ?? tool.tool}</span>
+                    {hasOrigin(tool) && (
+                      <p className="field-note" data-testid="model-origin">
+                        {originWords(tool, companyName)}
+                      </p>
+                    )}
                     {tool.used_for && <p className="field-note">{tool.used_for}</p>}
                   </li>
                 ))}

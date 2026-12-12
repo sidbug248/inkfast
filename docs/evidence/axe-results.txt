@@ -25,8 +25,8 @@ home, light: 0 violations, 48 rules passed, 1 needing review
     not measurable: li[data-ticket="r-1038"] > .mini-seal[viewBox="0 0 160 160"][data-testid="mini-seal"] > text: bgOverlap
     not measurable: li[data-ticket="r-1034"] > .mini-seal[viewBox="0 0 160 160"][data-testid="mini-seal"] > text: bgOverlap
 receipt-waiting, light: 0 violations, 47 rules passed, 1 needing review
-  review: color-contrast on 55 node(s)
-  contrast: 97 nodes measured and passed, 0 failed, 0 not measurable
+  review: color-contrast on 57 node(s)
+  contrast: 99 nodes measured and passed, 0 failed, 0 not measurable
 receipt-needs-fix, light: 0 violations, 46 rules passed, 1 needing review
   review: color-contrast on 53 node(s)
   contrast: 81 nodes measured and passed, 0 failed, 0 not measurable
@@ -61,8 +61,8 @@ setup, light: 0 violations, 49 rules passed, 1 needing review
   review: color-contrast on 50 node(s)
   contrast: 68 nodes measured and passed, 0 failed, 0 not measurable
 new-receipt, light: 0 violations, 46 rules passed, 1 needing review
-  review: color-contrast on 69 node(s)
-  contrast: 94 nodes measured and passed, 0 failed, 0 not measurable
+  review: color-contrast on 73 node(s)
+  contrast: 98 nodes measured and passed, 0 failed, 0 not measurable
 verify-signed, light: 0 violations, 46 rules passed, 1 needing review
   review: color-contrast on 54 node(s)
   contrast: 70 nodes measured and passed, 0 failed, 3 not measurable
@@ -70,17 +70,17 @@ verify-signed, light: 0 violations, 46 rules passed, 1 needing review
     not measurable: .seal__name: bgOverlap
     not measurable: text[y="102"]: bgOverlap
 verify-unsigned, light: 0 violations, 44 rules passed, 1 needing review
-  review: color-contrast on 43 node(s)
-  contrast: 57 nodes measured and passed, 0 failed, 0 not measurable
+  review: color-contrast on 45 node(s)
+  contrast: 59 nodes measured and passed, 0 failed, 0 not measurable
 receipt just stamped, light: 0 violations, 47 rules passed, 1 needing review
-  review: color-contrast on 59 node(s)
-  contrast: 86 nodes measured and passed, 0 failed, 4 not measurable
+  review: color-contrast on 61 node(s)
+  contrast: 88 nodes measured and passed, 0 failed, 4 not measurable
     not measurable: text[y="62"]: bgOverlap
     not measurable: .seal__name: bgOverlap
     not measurable: text[y="102"]: bgOverlap
     not measurable: .stamp-row > dd > .field-note: bgOverlap
 rescue, patches on, light: 0 violations, 43 rules passed, 1 needing review
-  review: color-contrast on 84 node(s)
+  review: color-contrast on 87 node(s)
   contrast: 102 nodes measured and passed, 0 failed, 8 not measurable
     not measurable: div[data-break="owner"] > dd > .hole-label: bgOverlap
     not measurable: div[data-break="owner"] > dd > .patch: elmPartiallyObscuring
@@ -149,20 +149,20 @@ verify held to the light, light: 0 violations, 46 rules passed, 1 needing review
     not measurable: .stamp-row > dd > .field-note: imgNode
     not measurable: .field-note > .figure: imgNode
 verify after stamping, light: 0 violations, 46 rules passed, 1 needing review
-  review: color-contrast on 49 node(s)
-  contrast: 65 nodes measured and passed, 0 failed, 3 not measurable
+  review: color-contrast on 51 node(s)
+  contrast: 67 nodes measured and passed, 0 failed, 3 not measurable
     not measurable: text[y="62"]: bgOverlap
     not measurable: .seal__name: bgOverlap
     not measurable: text[y="102"]: bgOverlap
 approve form errors, light: 0 violations, 47 rules passed, 1 needing review
-  review: color-contrast on 55 node(s)
-  contrast: 98 nodes measured and passed, 0 failed, 0 not measurable
+  review: color-contrast on 57 node(s)
+  contrast: 100 nodes measured and passed, 0 failed, 0 not measurable
 plain language on, light: 0 violations, 46 rules passed, 1 needing review
   review: color-contrast on 52 node(s)
   contrast: 80 nodes measured and passed, 0 failed, 0 not measurable
 waiting on me, light: 0 violations, 48 rules passed, 1 needing review
-  review: color-contrast on 15 node(s)
-  contrast: 48 nodes measured and passed, 0 failed, 0 not measurable
+  review: color-contrast on 14 node(s)
+  contrast: 51 nodes measured and passed, 0 failed, 0 not measurable
 history waiting on, light: 0 violations, 45 rules passed, 1 needing review
   review: color-contrast on 43 node(s)
   contrast: 73 nodes measured and passed, 0 failed, 0 not measurable
@@ -225,8 +225,8 @@ home, dark: 0 violations, 48 rules passed, 1 needing review
     not measurable: li[data-ticket="r-1038"] > .mini-seal[viewBox="0 0 160 160"][data-testid="mini-seal"] > text: bgOverlap
     not measurable: li[data-ticket="r-1034"] > .mini-seal[viewBox="0 0 160 160"][data-testid="mini-seal"] > text: bgOverlap
 receipt-waiting, dark: 0 violations, 47 rules passed, 1 needing review
-  review: color-contrast on 55 node(s)
-  contrast: 97 nodes measured and passed, 0 failed, 0 not measurable
+  review: color-contrast on 57 node(s)
+  contrast: 99 nodes measured and passed, 0 failed, 0 not measurable
 receipt-needs-fix, dark: 0 violations, 46 rules passed, 1 needing review
   review: color-contrast on 53 node(s)
   contrast: 81 nodes measured and passed, 0 failed, 0 not measurable
@@ -261,8 +261,8 @@ setup, dark: 0 violations, 49 rules passed, 1 needing review
   review: color-contrast on 50 node(s)
   contrast: 68 nodes measured and passed, 0 failed, 0 not measurable
 new-receipt, dark: 0 violations, 46 rules passed, 1 needing review
-  review: color-contrast on 69 node(s)
-  contrast: 94 nodes measured and passed, 0 failed, 0 not measurable
+  review: color-contrast on 73 node(s)
+  contrast: 98 nodes measured and passed, 0 failed, 0 not measurable
 verify-signed, dark: 0 violations, 46 rules passed, 1 needing review
   review: color-contrast on 54 node(s)
   contrast: 70 nodes measured and passed, 0 failed, 3 not measurable
@@ -270,16 +270,17 @@ verify-signed, dark: 0 violations, 46 rules passed, 1 needing review
     not measurable: .seal__name: bgOverlap
     not measurable: text[y="102"]: bgOverlap
 verify-unsigned, dark: 0 violations, 44 rules passed, 1 needing review
-  review: color-contrast on 43 node(s)
-  contrast: 57 nodes measured and passed, 0 failed, 0 not measurable
+  review: color-contrast on 45 node(s)
+  contrast: 59 nodes measured and passed, 0 failed, 0 not measurable
 receipt just stamped, dark: 0 violations, 47 rules passed, 1 needing review
-  review: color-contrast on 59 node(s)
-  contrast: 87 nodes measured and passed, 0 failed, 3 not measurable
+  review: color-contrast on 61 node(s)
+  contrast: 88 nodes measured and passed, 0 failed, 4 not measurable
     not measurable: text[y="62"]: bgOverlap
     not measurable: .seal__name: bgOverlap
     not measurable: text[y="102"]: bgOverlap
+    not measurable: .stamp-row > dd > .field-note: bgOverlap
 rescue, patches on, dark: 0 violations, 43 rules passed, 1 needing review
-  review: color-contrast on 84 node(s)
+  review: color-contrast on 87 node(s)
   contrast: 102 nodes measured and passed, 0 failed, 8 not measurable
     not measurable: div[data-break="owner"] > dd > .hole-label: bgOverlap
     not measurable: div[data-break="owner"] > dd > .patch: elmPartiallyObscuring
@@ -348,20 +349,20 @@ verify held to the light, dark: 0 violations, 46 rules passed, 1 needing review
     not measurable: .stamp-row > dd > .field-note: imgNode
     not measurable: .field-note > .figure: imgNode
 verify after stamping, dark: 0 violations, 46 rules passed, 1 needing review
-  review: color-contrast on 49 node(s)
-  contrast: 65 nodes measured and passed, 0 failed, 3 not measurable
+  review: color-contrast on 51 node(s)
+  contrast: 67 nodes measured and passed, 0 failed, 3 not measurable
     not measurable: text[y="62"]: bgOverlap
     not measurable: .seal__name: bgOverlap
     not measurable: text[y="102"]: bgOverlap
 approve form errors, dark: 0 violations, 47 rules passed, 1 needing review
-  review: color-contrast on 55 node(s)
-  contrast: 98 nodes measured and passed, 0 failed, 0 not measurable
+  review: color-contrast on 57 node(s)
+  contrast: 100 nodes measured and passed, 0 failed, 0 not measurable
 plain language on, dark: 0 violations, 46 rules passed, 1 needing review
   review: color-contrast on 52 node(s)
   contrast: 80 nodes measured and passed, 0 failed, 0 not measurable
 waiting on me, dark: 0 violations, 48 rules passed, 1 needing review
-  review: color-contrast on 14 node(s)
-  contrast: 51 nodes measured and passed, 0 failed, 0 not measurable
+  review: color-contrast on 15 node(s)
+  contrast: 48 nodes measured and passed, 0 failed, 0 not measurable
 history waiting on, dark: 0 violations, 45 rules passed, 1 needing review
   review: color-contrast on 43 node(s)
   contrast: 73 nodes measured and passed, 0 failed, 0 not measurable
@@ -424,8 +425,8 @@ home, 320px: 0 violations, 48 rules passed, 1 needing review
     not measurable: li[data-ticket="r-1038"] > .mini-seal[viewBox="0 0 160 160"][data-testid="mini-seal"] > text: bgOverlap
     not measurable: li[data-ticket="r-1034"] > .mini-seal[viewBox="0 0 160 160"][data-testid="mini-seal"] > text: bgOverlap
 receipt-waiting, 320px: 0 violations, 47 rules passed, 1 needing review
-  review: color-contrast on 55 node(s)
-  contrast: 97 nodes measured and passed, 0 failed, 0 not measurable
+  review: color-contrast on 57 node(s)
+  contrast: 99 nodes measured and passed, 0 failed, 0 not measurable
 receipt-needs-fix, 320px: 0 violations, 46 rules passed, 1 needing review
   review: color-contrast on 53 node(s)
   contrast: 81 nodes measured and passed, 0 failed, 0 not measurable
@@ -465,8 +466,8 @@ setup, 320px: 0 violations, 49 rules passed, 1 needing review
   review: color-contrast on 50 node(s)
   contrast: 68 nodes measured and passed, 0 failed, 0 not measurable
 new-receipt, 320px: 0 violations, 46 rules passed, 1 needing review
-  review: color-contrast on 69 node(s)
-  contrast: 94 nodes measured and passed, 0 failed, 0 not measurable
+  review: color-contrast on 73 node(s)
+  contrast: 98 nodes measured and passed, 0 failed, 0 not measurable
 verify-signed, 320px: 0 violations, 45 rules passed, 1 needing review
   review: color-contrast on 54 node(s)
   contrast: 70 nodes measured and passed, 0 failed, 3 not measurable
@@ -474,5 +475,5 @@ verify-signed, 320px: 0 violations, 45 rules passed, 1 needing review
     not measurable: .seal__name: bgOverlap
     not measurable: text[y="102"]: bgOverlap
 verify-unsigned, 320px: 0 violations, 44 rules passed, 1 needing review
-  review: color-contrast on 43 node(s)
-  contrast: 57 nodes measured and passed, 0 failed, 0 not measurable
+  review: color-contrast on 45 node(s)
+  contrast: 59 nodes measured and passed, 0 failed, 0 not measurable

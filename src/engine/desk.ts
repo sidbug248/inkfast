@@ -1,5 +1,6 @@
 // The engine: every change to a receipt goes through here. Runs only on the server.
 import { createHash, randomBytes } from "node:crypto";
+import { hasOrigin, isModelHost } from "@/lib/model-origin";
 import type { DatabaseSync } from "node:sqlite";
 import { COST_PARTS, costOf } from "@/lib/costs";
 import { DECISION_KIND, kinds, presetById, TEST_KIND } from "@/lib/policies";
@@ -416,6 +417,14 @@ function cleanDraft(input: unknown, people: PersonRow[]): Draft {
   else if (!Array.isArray(rawTools)) errors.made_with = "List the tools, or leave this blank.";
   else {
     const named = rawTools.filter((t) => text(t?.tool) || text(t?.used_for)).map((t) => ({ ...t, tool: text(t.tool) || "Tool not named" }));
+    // A model's origin is optional. Blank parts are left out, so a tool without one seals exactly as before.
+    for (const tool of named) {
+      const provider = text(tool.provider);
+      if (provider) tool.provider = provider.slice(0, 120);
+      else delete tool.provider;
+      if (tool.ran_in === undefined || (tool.ran_in as unknown) === "") delete tool.ran_in;
+      else if (!isModelHost(tool.ran_in)) errors.made_with = "Say where the model ran: the provider's cloud, this computer, or not known.";
+    }
     if (named.length) madeWith = named;
   }
 
@@ -507,7 +516,8 @@ export type AgentFiling = { asked?: string; filed_by?: FiledBy; account?: AgentA
 function toDoc(draft: Draft, id: string, createdAt: string, filing: AgentFiling = {}): Stored {
   const { title, summary, kind, team, made_by, output_url, output, delivered_to, replaces, decides, decision, made_with, sources, checks, cost, outcome, next } = draft;
   return {
-    spec_version: "0.3",
+    // v0.5 only when a tool carries its model's origin. Every other receipt is written exactly as before.
+    spec_version: Array.isArray(made_with) && made_with.some(hasOrigin) ? "0.5" : "0.3",
     id,
     created_at: createdAt,
     provenance: "live",

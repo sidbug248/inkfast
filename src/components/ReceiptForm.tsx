@@ -1,6 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { HOST_CHOICE, MODEL_HOSTS } from "@/lib/model-origin";
+import type { ModelHost } from "@/lib/types";
 import { useEffect, useRef, useState } from "react";
 import { fileNameOf, looksLikePath, toPath } from "@/lib/local-path";
 import { deskPost } from "@/lib/desk-api";
@@ -12,7 +14,7 @@ type Person = { name: string; role: string | null; can_sign: boolean };
 type Kind = { id: string; label: string };
 
 type SourceRow = { key: number; text: string; url?: string; file?: SourceFile; checked: boolean; checkedBy: string; private: boolean };
-type ToolRow = { key: number; tool: string; usedFor: string };
+type ToolRow = { key: number; tool: string; usedFor: string; provider: string; ranIn: ModelHost | "" };
 type CheckRow = { key: number; name: string; result: "passed" | "failed" | "not_run" | "not_applicable"; by: string; note?: string };
 
 type Props = {
@@ -87,7 +89,7 @@ export function ReceiptForm({ preset, kinds, people, companyName, existing, pref
   const [dropNote, setDropNote] = useState(start?.work.output?.name ? `${start.work.output.name} is attached.` : "");
 
   const madeWith = start && !isGap(start.made_with) ? start.made_with : null;
-  const [tools, setTools] = useState<ToolRow[]>(() => (madeWith?.length ? madeWith : [{ tool: "", used_for: "" }]).map((t) => ({ key: nextKey(), tool: t.model ?? t.tool, usedFor: t.used_for ?? "" })));
+  const [tools, setTools] = useState<ToolRow[]>(() => (madeWith?.length ? madeWith : [{ tool: "", used_for: "" }]).map((t) => ({ key: nextKey(), tool: t.model ?? t.tool, usedFor: t.used_for ?? "", provider: t.provider ?? "", ranIn: t.ran_in ?? "" })));
 
   const startSources = start && !isGap(start.sources) ? start.sources : [];
   const [sources, setSources] = useState<SourceRow[]>(() =>
@@ -189,7 +191,9 @@ export function ReceiptForm({ preset, kinds, people, companyName, existing, pref
       ...(prefill?.replaces ? { replaces: prefill.replaces.id } : {}),
       ...(output ? { output: { ...output, private: workPrivate } } : {}),
       ...(pasted.trim() ? { pasted: { text: pasted, private: workPrivate } } : {}),
-      made_with: tools.filter((t) => t.tool.trim() || t.usedFor.trim()).map((t) => ({ tool: t.tool.trim(), ...(t.usedFor.trim() ? { used_for: t.usedFor.trim() } : {}) })),
+      made_with: tools
+        .filter((t) => t.tool.trim() || t.usedFor.trim())
+        .map((t) => ({ tool: t.tool.trim(), ...(t.provider.trim() ? { provider: t.provider.trim() } : {}), ...(t.ranIn ? { ran_in: t.ranIn } : {}), ...(t.usedFor.trim() ? { used_for: t.usedFor.trim() } : {}) })),
       sources: liveSources.length
         ? sources
             .filter((s) => s.text.trim())
@@ -370,7 +374,8 @@ export function ReceiptForm({ preset, kinds, people, companyName, existing, pref
             <dt>Made with</dt>
             <dd className="form-stack">
               {tools.map((row, index) => (
-                  <div className="form-inline" key={row.key}>
+                  <div className="form-stack" key={row.key}>
+                  <div className="form-inline">
                     <div className="field-group field-group--small">
                       <label htmlFor={`d-tool-${row.key}`}>AI tool</label>
                       <input
@@ -386,10 +391,28 @@ export function ReceiptForm({ preset, kinds, people, companyName, existing, pref
                       <input id={`d-use-${row.key}`} className="input" value={row.usedFor} onChange={(e) => setTools((rows) => rows.map((r) => (r.key === row.key ? { ...r, usedFor: e.target.value } : r)))} />
                     </div>
                   </div>
+                  <div className="form-inline">
+                    <div className="field-group field-group--small">
+                      <label htmlFor={`d-provider-${row.key}`}>Model provider (optional)</label>
+                      <input id={`d-provider-${row.key}`} className="input" value={row.provider} placeholder="Anthropic, Ollama" onChange={(e) => setTools((rows) => rows.map((r) => (r.key === row.key ? { ...r, provider: e.target.value } : r)))} />
+                    </div>
+                    <div className="field-group field-group--small">
+                      <label htmlFor={`d-ran-${row.key}`}>Where it ran (optional)</label>
+                      <select id={`d-ran-${row.key}`} className="input" value={row.ranIn} onChange={(e) => setTools((rows) => rows.map((r) => (r.key === row.key ? { ...r, ranIn: e.target.value as ModelHost | "" } : r)))}>
+                        <option value="">Not said</option>
+                        {MODEL_HOSTS.map((host) => (
+                          <option key={host} value={host}>
+                            {HOST_CHOICE[host]}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+                  </div>
                 ))}
               <FieldError id="d-tool-error" message={errors.made_with} />
               <div>
-                <button type="button" className="text-button" onClick={() => setTools((rows) => [...rows, { key: nextKey(), tool: "", usedFor: "" }])}>
+                <button type="button" className="text-button" onClick={() => setTools((rows) => [...rows, { key: nextKey(), tool: "", usedFor: "", provider: "", ranIn: "" }])}>
                   Add another tool
                 </button>
               </div>

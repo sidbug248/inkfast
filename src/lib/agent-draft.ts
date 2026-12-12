@@ -1,4 +1,6 @@
 import { isNetworkPath, looksLikePath } from "./local-path";
+import { isModelHost } from "./model-origin";
+import type { ModelHost } from "./types";
 
 // What an AI agent sends to file a draft, checked against spec/agent-draft-v0.2.json by hand, so nothing it
 // says can reach the desk unread. Pure: no storage, no network. The engine then checks the draft as it checks
@@ -17,6 +19,10 @@ export type AgentDraft = {
   team?: string;
   asked_by?: string;
   model?: string;
+  /** Who provides the model, like Anthropic or Ollama. */
+  provider?: string;
+  /** Where the model ran. */
+  ran_in?: ModelHost;
   used_for?: string;
   work_text?: string;
   output_url?: string;
@@ -43,6 +49,7 @@ const LIMITS: Record<string, number> = {
   team: 80,
   asked_by: 120,
   model: 120,
+  provider: 120,
   used_for: 300,
   work_text: 200000,
   output_url: 2000,
@@ -186,13 +193,13 @@ export type Read<T> = { ok: true; value: T } | { ok: false; problems: string[] }
 export function readAgentDraft(raw: unknown, fromFile = false): Read<AgentDraft> {
   const problems: Problems = [];
   if (!isObject(raw)) return { ok: false, problems: ["A draft must be a JSON object."] };
-  const keys = ["title", "asked", "summary", "kind", "team", "asked_by", "model", "used_for", "work_text", "output_url", "sources", "checks", "cost", "suggested_risk", "suggested_reason", "given", "inferred", "changed", "parent_receipt", "handed_to", ...(fromFile ? ["agent"] : [])];
+  const keys = ["title", "asked", "summary", "kind", "team", "asked_by", "model", "provider", "ran_in", "used_for", "work_text", "output_url", "sources", "checks", "cost", "suggested_risk", "suggested_reason", "given", "inferred", "changed", "parent_receipt", "handed_to", ...(fromFile ? ["agent"] : [])];
   only(raw, keys, "", problems);
   const draft: AgentDraft = {
     title: text(raw, "title", problems, true) ?? "",
     asked: text(raw, "asked", problems, true) ?? "",
   };
-  for (const key of ["agent", "summary", "kind", "team", "asked_by", "model", "used_for", "work_text", "output_url", "suggested_reason", "parent_receipt", "handed_to"] as const) {
+  for (const key of ["agent", "summary", "kind", "team", "asked_by", "model", "provider", "used_for", "work_text", "output_url", "suggested_reason", "parent_receipt", "handed_to"] as const) {
     if (key === "agent" && !fromFile) continue;
     const value = text(raw, key, problems, key === "agent");
     if (value !== undefined) draft[key] = value;
@@ -207,6 +214,10 @@ export function readAgentDraft(raw: unknown, fromFile = false): Read<AgentDraft>
   if (checks) draft.checks = checks;
   Object.assign(draft, accountOf(raw, problems));
   if (cost && Object.keys(cost).length) draft.cost = cost;
+  if (raw.ran_in !== undefined) {
+    if (!isModelHost(raw.ran_in)) problems.push("ran_in must be provider_cloud, this_computer or unknown.");
+    else draft.ran_in = raw.ran_in;
+  }
   if (raw.suggested_risk !== undefined) {
     if (raw.suggested_risk !== "low" && raw.suggested_risk !== "medium" && raw.suggested_risk !== "high") problems.push("suggested_risk must be low, medium or high.");
     else draft.suggested_risk = raw.suggested_risk;

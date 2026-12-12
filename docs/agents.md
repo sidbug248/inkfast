@@ -27,6 +27,15 @@ A draft can say where its work came from and where it goes next:
 
 Both are sealed with the work when a person signs, and both show on the receipt as what the agent reported. Neither one sets or changes a risk tier, and neither is a next step: a person still writes that when they sign. Drafts that leave them out work as before.
 
+## Where the model came from
+
+A draft can say its model's origin:
+
+- `provider`: who provides the model, like `Anthropic`, `OpenAI` or `Ollama`.
+- `ran_in`: where the model ran. One of `provider_cloud` (the provider's cloud), `this_computer` (the computer the agent runs on, inside the company) or `unknown`.
+
+Both are optional. They're listed under "Made with" on the receipt, on its verify page and on a stamped PDF, and they're sealed with the work when a person signs. A receipt whose tools say their origin is written as format v0.5 (`spec/receipt-v0.5.json`). Receipts without one are written exactly as before, and every receipt already on a desk still checks unchanged. Like everything an agent sends, the origin can't set or lower a risk tier.
+
 ## When a next step is done
 
 An agent can't mark a signed receipt's next step done. If its work finished that step, it says so in its draft, for example with `parent_receipt` naming the signed receipt and a summary saying what was done. A person at the desk then marks the step done on that receipt. The mark is dated, names who made it, and is chained onto the seal, so what was signed doesn't change.
@@ -85,6 +94,8 @@ Save a `.json` file in `desk-data/inbox` inside your Inkfast folder. It must say
   "title": "Supplier email summary",
   "asked": "Summarize this week's supplier emails for the buyer.",
   "model": "qwen3:8b",
+  "provider": "Ollama",
+  "ran_in": "this_computer",
   "sources": [{ "title": "Supplier inbox, Nov 16 to 20" }],
   "checks": [{ "name": "Every supplier named in the inbox appears", "result": "passed" }],
   "cost": { "tokens": 4200 },
@@ -113,7 +124,7 @@ The MCP server puts a new draft in the drop folder, and it lands the next time I
 ## What the agent's words become
 
 - **What it was asked** is sealed with the work when a person signs. It is never shown on a verify link.
-- **The model** is listed under "Made with".
+- **The model** is listed under "Made with", with its provider and where it ran when the agent says them.
 - **Sources** arrive unchecked. A person checks them. A `path` to a file on another computer, like `\\server\share\a.xlsx` or `file://server/a.xlsx`, is refused with a reason, because opening it would send this computer's Windows sign-in to that computer. Copy the file to this computer and name that path instead.
 - **Checks** are recorded as run by the agent, by name, and read as the agent's **claim** until evidence is attached. Send it with the check (`"evidence": { "name": "test-log.txt", "text": "..." }` or `{ "url": "..." }`), add it later with `add_to_draft` (`"evidence": [{ "check": "<the check's name>", "text": "..." }]`), or a person attaches a file on the receipt. With evidence, the check reads as **verified**: there's something to look at. A person still decides whether it's enough, and still signs. Evidence an agent sends is private: a verify link says only that it's attached. An agent can't make it public.
 - **What it was given, inferred and changed** are three separate lists (`given`, `inferred`, `changed`), up to 30 lines each. The receipt shows them apart, so nobody mistakes a guess for an input or misses a change. They're sealed with the work and never shown on a verify link.

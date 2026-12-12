@@ -62,7 +62,7 @@ test("the outside checker uses the same frozen tags, and agrees with the server'
 test("the verify page's how-to-check text and every spec name the frozen tags", () => {
   const how = read("src/engine/verify.ts");
   for (const tag of [LEAF, ROOT, ADDENDUM]) expect(how).toContain(tag);
-  for (const path of ["spec/receipt-v0.1.json", "spec/receipt-v0.2.json", "spec/receipt-v0.3.json", "spec/receipt-v0.4.json"]) {
+  for (const path of ["spec/receipt-v0.1.json", "spec/receipt-v0.2.json", "spec/receipt-v0.3.json", "spec/receipt-v0.4.json", "spec/receipt-v0.5.json"]) {
     const spec = read(path);
     for (const tag of [LEAF, ROOT, ADDENDUM]) expect(spec).toContain(tag);
     expect(spec).toContain('"const": "salted-fields-v1"');

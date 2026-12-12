@@ -12,6 +12,7 @@ const schema = read("spec/receipt-v0.1.json");
 const schema2 = read("spec/receipt-v0.2.json");
 const schema3 = read("spec/receipt-v0.3.json");
 const schema4 = read("spec/receipt-v0.4.json");
+const schema5 = read("spec/receipt-v0.5.json");
 const live = read("data/receipts.json");
 const rescue = read("data/rescue.json");
 const plain = read("data/plain-language.json");
@@ -23,6 +24,7 @@ const validate = ajv.compile(schema);
 const validate2 = ajv.compile(schema2);
 const validate3 = ajv.compile(schema3);
 const validate4 = ajv.compile(schema4);
+const validate5 = ajv.compile(schema5);
 const draftSchema = ajv.compile(read("spec/agent-draft-v0.2.json"));
 
 let failures = 0;
@@ -33,6 +35,12 @@ const fail = (message) => {
 
 const all = [...live, ...rescue.receipts];
 for (const receipt of all) {
+  if (!validate5(receipt)) {
+    fail(`${receipt.id} is a v${receipt.spec_version} receipt that v0.5 doesn't accept`);
+    console.error(validate5.errors);
+  }
+  // Only a receipt whose tools say their model's origin is written as 0.5; older formats needn't know it.
+  if (receipt.spec_version === "0.5") continue;
   if (!validate4(receipt)) {
     fail(`${receipt.id} is a v${receipt.spec_version} receipt that v0.4 doesn't accept`);
     console.error(validate4.errors);

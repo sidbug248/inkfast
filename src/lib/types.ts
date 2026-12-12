@@ -5,7 +5,10 @@ export type TierLevel = "low" | "medium" | "high";
 export type Status = "recorded" | "waiting" | "needs_fix" | "stamped" | "withdrawn";
 
 export type Person = { name: string; role?: string };
-export type Tool = { tool: string; model?: string; used_for?: string };
+/** Where a model ran: in its provider's cloud, on the desk's own computer, or nobody knows. */
+export type ModelHost = "provider_cloud" | "this_computer" | "unknown";
+/** A tool that made the work. provider and ran_in are its model's origin, sealed with it (spec v0.5). */
+export type Tool = { tool: string; model?: string; provider?: string; ran_in?: ModelHost; used_for?: string };
 export type SourceFile = { sha256: string; name?: string; media_type?: string; size: number };
 /** A source that is a file on the desk's own computer. Fingerprinted at signing; the path never reaches a verify link. */
 /** A source that is a file. not_read: it is on another computer, and the signer chose not to open it over the network. */
@@ -88,7 +91,7 @@ export type Addendum = { field: "outcome" | "cost" | "update" | "withdrawal" | "
 export type FiledBy = { agent: string; via: "mcp" | "inbox"; at: string; suggested_risk?: TierLevel; suggested_reason?: string };
 
 export type Receipt = {
-  spec_version: "0.1" | "0.2" | "0.3";
+  spec_version: "0.1" | "0.2" | "0.3" | "0.5";
   id: string;
   created_at: string;
   provenance: "live" | "rebuilt";

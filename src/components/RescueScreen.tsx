@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Mascot } from "./Mascot";
 import { useEffect, useRef, useState } from "react";
 import { demo, useDemo } from "@/lib/demo-store";
 import { dateOnly, money } from "@/lib/format";
@@ -190,9 +191,12 @@ export function RescueScreen({ rescue, receipts, policy }: { rescue: RescueFacts
         </section>
 
         <section className="paper" aria-labelledby="breaks-title">
-          <h2 id="breaks-title" className="paper-title">
-            Where it broke
-          </h2>
+          <div className="title-with-mascot">
+            <h2 id="breaks-title" className="paper-title">
+              Where it broke
+            </h2>
+            <Mascot pose="pose-missing-evidence" size="sm" />
+          </div>
           <ul>
             {breaks.map((item) => (
               <li key={item.id} className="break-point">

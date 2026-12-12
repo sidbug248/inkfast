@@ -377,3 +377,19 @@ test("an agent can say which receipt its work continues and who it goes to next,
   const scan = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
   expect(scan.violations.map((v) => v.id)).toEqual([]);
 });
+
+test("an agent can say its model's provider and where it ran, and a made-up place is refused", async ({ page }) => {
+  const agent = mcp();
+  await agent.request("initialize", { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "claude-code", version: "1" } });
+  const tools = await agent.request("tools/list");
+  const fileDraft = tools.result.tools.find((tool: { name: string }) => tool.name === "file_draft");
+  expect(fileDraft.inputSchema.properties.ran_in.enum).toEqual(["provider_cloud", "this_computer", "unknown"]);
+  const filed = await agent.callTool("file_draft", { ...DRAFT, kind: "internal_briefing", model: "qwen3:8b", provider: "Ollama", ran_in: "this_computer" });
+  expect(filed.isError).toBeUndefined();
+  const wrong = await agent.callTool("file_draft", { ...DRAFT, kind: "internal_briefing", ran_in: "the moon" });
+  expect(wrong.isError).toBe(true);
+  expect(wrong.content[0].text).toContain("ran_in must be provider_cloud, this_computer or unknown.");
+  agent.stop();
+  await go(page, `/receipts/${filed.structuredContent.id}`);
+  await expect(page.getByTestId("model-origin")).toHaveText("From Ollama. Ran on a computer at Fernhill Bakery, not in a provider's cloud.");
+});

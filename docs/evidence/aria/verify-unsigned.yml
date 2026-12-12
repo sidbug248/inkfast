@@ -33,9 +33,11 @@
       - list:
         - listitem:
           - text: Microsoft Copilot in Excel
+          - paragraph: From Microsoft. Ran in Microsoft's cloud.
           - paragraph: Built the forecast model
         - listitem:
           - text: Claude Sonnet 5.5
+          - paragraph: From Anthropic. Ran in Anthropic's cloud.
           - paragraph: Reviewed assumptions and wrote the summary
     - term: Sources
     - definition:

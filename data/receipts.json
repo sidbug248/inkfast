@@ -1,6 +1,6 @@
 [
   {
-    "spec_version": "0.2",
+    "spec_version": "0.5",
     "id": "r-1039",
     "created_at": "2026-11-05T16:20:00-05:00",
     "provenance": "live",
@@ -20,11 +20,15 @@
     "made_with": [
       {
         "tool": "Microsoft Copilot in Excel",
+        "provider": "Microsoft",
+        "ran_in": "provider_cloud",
         "used_for": "Built the forecast model"
       },
       {
         "tool": "Claude",
         "model": "Claude Sonnet 5.5",
+        "provider": "Anthropic",
+        "ran_in": "provider_cloud",
         "used_for": "Reviewed assumptions and wrote the summary"
       }
     ],

@@ -5,7 +5,7 @@
 // The salt is what stops guessing: nobody can test "was the cost $14.20?" without it, and the salts of
 // hidden fields never leave the server.
 //
-// The format is spelled out in spec/receipt-v0.4.json (v0.1, v0.2 and v0.3 receipts stay valid), so anyone can write their own checker.
+// The format is spelled out in spec/receipt-v0.5.json (v0.1, v0.2 and v0.3 receipts stay valid), so anyone can write their own checker.
 import { createHash } from "node:crypto";
 import { canonicalize } from "./canonical.mjs";
 

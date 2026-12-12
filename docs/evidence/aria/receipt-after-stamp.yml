@@ -52,9 +52,11 @@
       - list:
         - listitem:
           - text: Microsoft Copilot in Excel
+          - paragraph: From Microsoft. Ran in Microsoft's cloud.
           - paragraph: Built the forecast model
         - listitem:
           - text: Claude Sonnet 5.5
+          - paragraph: From Anthropic. Ran in Anthropic's cloud.
           - paragraph: Reviewed assumptions and wrote the summary
     - term: Sources
     - definition:
@@ -101,7 +103,7 @@
     - term: Stamp
     - definition:
       - 'img "Stamp: signed by P. Raman on Nov 6, 2026"': Signed P. Raman Nov 6, 2026
-      - paragraph: "Tamper-evident fingerprint: a2b14bb6 42b847a0 6320cd28"
+      - paragraph: "Tamper-evident fingerprint: ba7107c1 fd877ee0 342b7119"
   - complementary "What to do with this receipt":
     - status: "Stamped. Approved by Priya Raman on Nov 6, 2026 at 3:42 PM. Next: Share the forecast with the buying team and lock holiday orders. Tomás Herrera owns this, due Nov 10, 2026."
     - heading "Stamped by Priya Raman" [level=2]
@@ -110,7 +112,7 @@
     - paragraph: Tomás Herrera owns this. Due Nov 10, 2026.
     - button "Mark it done"
     - link "Open the verify page":
-      - /url: /verify/r-1039?fp=a2b14bb642b847a06320cd28be0c76697b7157663ee2158c2899cba3478f506d
+      - /url: /verify/r-1039?fp=ba7107c1fd877ee0342b7119c2842b5b48ab98b68de6b682bf41a63d8d934b3c
     - button "Copy the verify link"
     - paragraph: This link opens on this computer. To share it with people on your network, turn on sharing in Setup.
     - 'link "Next: Allergen FAQ for retail partners"':

@@ -150,7 +150,7 @@ function draftInput(db: DatabaseSync, name: string, draft: AgentDraft) {
     ...(askedBy ? { made_by: { name: askedBy } } : {}),
     ...(draft.output_url ? { output_url: draft.output_url } : {}),
     ...(draft.work_text ? { pasted: { text: draft.work_text, private: true } } : {}),
-    made_with: [{ tool: name, ...(draft.model ? { model: draft.model } : {}), ...(draft.used_for ? { used_for: draft.used_for } : {}) }],
+    made_with: [{ tool: name, ...(draft.model ? { model: draft.model } : {}), ...(draft.provider ? { provider: draft.provider } : {}), ...(draft.ran_in ? { ran_in: draft.ran_in } : {}), ...(draft.used_for ? { used_for: draft.used_for } : {}) }],
     // A source is checked by a person. An agent can name one; it arrives unchecked.
     sources: (draft.sources ?? []).map((source): Source => ({ title: source.title, ...(source.url ? { url: source.url } : {}), ...(source.path ? { local: { path: source.path } } : {}), checked: false, private: !!source.private })),
     // A check the agent ran is recorded as run by the agent, by name, and as its claim until evidence backs it.

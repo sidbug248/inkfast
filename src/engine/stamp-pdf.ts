@@ -4,6 +4,7 @@ import { isTest } from "@/lib/policies";
 // covers what's on the page. The receipt's id and fingerprint go into the PDF's own document information, so
 // "Check a file" can find them without reading the page. Runs only on the server, with nothing sent anywhere.
 import { createHash } from "node:crypto";
+import { hasOrigin, originShort } from "@/lib/model-origin";
 import { PDFDocument, PDFName, PDFString, rgb, StandardFonts, type PDFDict } from "pdf-lib";
 import qrcode from "qrcode-generator";
 import type { DatabaseSync } from "node:sqlite";
@@ -22,7 +23,7 @@ const STAMP = rgb(0.208, 0.373, 0.612); // EF Blue, the stamp's own colour.
 /** The standard PDF fonts only draw Latin-1. Anything else becomes a plain stand-in, so a title can't break the stamp. */
 const latin = (text: string) => text.normalize("NFC").replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/[\u2013\u2014]/g, "-").replace(/[^\u0020-\u007E\u00A0-\u00FF]/g, "?");
 
-export type StampFacts = { id: string; title: string; company: string; signer: string; signedAt: string; digest: string; link: string };
+export type StampFacts = { id: string; title: string; company: string; signer: string; signedAt: string; digest: string; link: string; models?: string };
 
 export async function stampPdf(bytes: Uint8Array, facts: StampFacts): Promise<Uint8Array> {
   let doc: PDFDocument;
@@ -87,6 +88,8 @@ export async function stampPdf(bytes: Uint8Array, facts: StampFacts): Promise<Ui
   page.drawText(fit(`${facts.company}: ${facts.title}`, 8.5), { x: textX, y: floor + BAND - 41, size: 8.5, font, color: INK });
   page.drawText(fit(`Receipt ${facts.id.toUpperCase()}. Fingerprint ${facts.digest.slice(0, 8)} ${facts.digest.slice(8, 16)}.`, 8), { x: textX, y: floor + BAND - 55, size: 8, font, color: INK });
   page.drawText(fit(`Check it: ${facts.link.replace(/\?fp=.*$/, "")} or scan the code`, 8), { x: textX, y: floor + BAND - 69, size: 8, font, color: STAMP });
+  // Only work whose tools carry their model's origin gets this line, so every other stamp looks as it always did.
+  if (facts.models) page.drawText(fit(`Made with ${facts.models}.`, 7.5), { x: textX, y: floor + BAND - 82, size: 7.5, font, color: INK });
 
   // The receipt's id and fingerprint, in the document information "Check a file" reads.
   // pdf-lib keeps the information dictionary private in its types; it is the standard /Info of the file.
@@ -110,7 +113,7 @@ export async function stampPdfFor(db: DatabaseSync, id: string, input: { name?: 
   if (bytes.length > MAX_PDF_BYTES) throw new Refused(422, "That PDF is bigger than 20 MB, so it wasn't stamped.");
   if (bytes.subarray(0, 5).toString("latin1") !== "%PDF-") throw new Refused(422, "That file isn't a PDF. Nothing was changed.");
   const signer = receipt.approved_by && !isGap(receipt.approved_by) ? receipt.approved_by : null;
-  const stamped = await stampPdf(new Uint8Array(bytes), { id, title: receipt.work.title, company, signer: signer?.name ?? "a named person", signedAt: signer?.at ?? receipt.stamp.stamped_at, digest: receipt.stamp.digest, link });
+  const stamped = await stampPdf(new Uint8Array(bytes), { id, title: receipt.work.title, company, signer: signer?.name ?? "a named person", signedAt: signer?.at ?? receipt.stamp.stamped_at, digest: receipt.stamp.digest, link, models: isGap(receipt.made_with) || !receipt.made_with.some(hasOrigin) ? undefined : receipt.made_with.map(originShort).join("; ") });
   const sha256 = createHash("sha256").update(stamped).digest("hex");
   const name = (typeof input.name === "string" ? input.name : "work.pdf").replace(/[^\w.\- ]+/g, "_").replace(/\.pdf$/i, "").slice(0, 100);
   logEvent(db, { receipt_id: id, at: nowOn(db), actor: by, type: "pdf_stamped", detail: { sha256, name: `${name}-stamped.pdf`, pages: (await PDFDocument.load(stamped)).getPageCount() } });

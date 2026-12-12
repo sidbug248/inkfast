@@ -314,7 +314,7 @@ setup (/setup): 26 stops
   25. input: Share verify links off
   26. button: Reset the sample data
 
-new-receipt (/receipts/new): 43 stops
+new-receipt (/receipts/new): 45 stops
   1. a: Skip to main content
   2. button: Back to your desk
   3. a: Inkfast, this week
@@ -338,26 +338,28 @@ new-receipt (/receipts/new): 43 stops
   21. input: Keep the work itself private on
   22. input: AI tool
   23. input: Used for
-  24. button: Add another tool
-  25. input: Source, or drop a file
-  26. input: Choose a file for source without a name yet
-  27. input: Checked off
-  28. input: Private off
-  29. button: Add another source
-  30. input: What was checked
-  31. select: Result
-  32. select: Checked by
-  33. button: Add another check
-  34. input: Total, in dollars
-  35. input: People's hours
-  36. input: Tokens, if you track them
-  37. input: Tool fees, if you track them
-  38. input: These are rough numbers off
-  39. input: Private off
-  40. select: What it produced
-  41. input: In a sentence
-  42. button: Save this receipt
-  43. button: Reset the sample data
+  24. input: Model provider (optional)
+  25. select: Where it ran (optional)
+  26. button: Add another tool
+  27. input: Source, or drop a file
+  28. input: Choose a file for source without a name yet
+  29. input: Checked off
+  30. input: Private off
+  31. button: Add another source
+  32. input: What was checked
+  33. select: Result
+  34. select: Checked by
+  35. button: Add another check
+  36. input: Total, in dollars
+  37. input: People's hours
+  38. input: Tokens, if you track them
+  39. input: Tool fees, if you track them
+  40. input: These are rough numbers off
+  41. input: Private off
+  42. select: What it produced
+  43. input: In a sentence
+  44. button: Save this receipt
+  45. button: Reset the sample data
 
 verify-signed (/verify/r-1038): 9 stops
   1. a: Skip to main content
